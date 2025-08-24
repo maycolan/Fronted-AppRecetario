@@ -2,11 +2,15 @@
 
 import { TestBed, async, inject } from '@angular/core/testing';
 import { IngredienteService } from './ingrediente.service';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('Service: Ingrediente', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [IngredienteService]
+      providers: [IngredienteService],
+      imports: [
+        HttpClientTestingModule
+      ]
     });
   });
 
