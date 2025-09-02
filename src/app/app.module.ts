@@ -11,6 +11,7 @@ import { UsuarioModule } from './usuario/usuario.module';
 import { RecetaModule } from './receta/receta.module';
 import { IngredienteModule } from './ingrediente/ingrediente.module';
 import { RecetaIngredienteModule } from './receta-ingrediente/receta-ingrediente.module';
+import { MenuModule } from './menu/menu.module';
 import { Proveedor } from './proveedor/proveedor';
 import { ProveedorModule } from './proveedor/proveedor.module';
 import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor-ingrediente.component';
@@ -27,6 +28,7 @@ import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor
     ReactiveFormsModule,
     UsuarioModule,
     RecetaModule,
+    MenuModule,
     IngredienteModule,
     RecetaIngredienteModule,
     ProveedorModule,

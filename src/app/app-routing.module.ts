@@ -8,10 +8,14 @@ import { RecetaEditarComponent } from './receta/receta-editar/receta-editar.comp
 import { IngredienteListaComponent } from './ingrediente/ingrediente-lista/ingrediente-lista.component';
 import { IngredienteCrearComponent } from './ingrediente/ingrediente-crear/ingrediente-crear.component';
 import { IngredienteEditarComponent } from './ingrediente/ingrediente-editar/ingrediente-editar.component';
+import { MenuListaComponent } from './menu/menu-lista/menu-lista.component';
+import { MenuCrearComponent } from './menu/menu-crear/menu-crear.component';
+import { MenuEditarComponent } from './menu/menu-editar/menu-editar.component';
 import { ProveedorListaComponent } from './proveedor/proveedor-lista/proveedor-lista.component';
 import { ProveedorCrearComponent } from './proveedor/proveedor-crear/proveedor-crear.component';
 import { ProveedorEditarComponent } from './proveedor/proveedor-editar/proveedor-editar.component';
 import { ProveedorDetalleComponent } from './proveedor/proveedor-detalle/proveedor-detalle.component';
+
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
@@ -19,6 +23,9 @@ const routes: Routes = [
   { path: 'recetas', component: RecetaListaComponent, pathMatch: 'full'},
   { path: 'receta/crear', component: RecetaCrearComponent, pathMatch: 'full'},
   { path: 'receta/editar/:id', component: RecetaEditarComponent, pathMatch: 'full'},
+  { path: 'menus', component: MenuListaComponent, pathMatch: 'full'},
+  { path: 'menu/crear', component: MenuCrearComponent, pathMatch: 'full'},
+  { path: 'menu/editar/:id', component: MenuEditarComponent, pathMatch: 'full'},
   { path: 'ingredientes', component: IngredienteListaComponent, pathMatch: 'full'},
   { path: 'ingrediente/crear', component: IngredienteCrearComponent, pathMatch: 'full'},
   { path: 'ingrediente/editar/:id', component: IngredienteEditarComponent, pathMatch: 'full'},
