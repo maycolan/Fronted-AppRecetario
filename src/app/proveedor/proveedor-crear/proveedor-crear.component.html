@@ -1,0 +1,140 @@
+<app-encabezado></app-encabezado>
+<h3>Nuevo proveedor</h3>
+
+<form
+  [formGroup]="proveedorForm"
+  (ngSubmit)="!proveedorForm.invalid && crearProveedor(proveedorForm.value)"
+>
+  <div class="row">
+    <div class="col col-6">
+      
+      <!-- Nombre -->
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          class="form-control"
+          formControlName="nombre"
+          placeholder="Nombre"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('nombre')!.hasError('required') && proveedorForm.get('nombre')!.touched"
+        >
+          Contenido requerido
+        </div>
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('nombre')!.hasError('minlength')"
+        >
+          Mínimo dos caracteres
+        </div>
+      </div>
+
+      <!-- Cédula -->
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="cedula">Cédula</label>
+        <input
+          id="cedula"
+          class="form-control"
+          formControlName="cedula"
+          placeholder="Cédula / NIT"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('cedula')!.hasError('required') && proveedorForm.get('cedula')!.touched"
+        >
+          Contenido requerido
+        </div>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="telefono">Teléfono</label>
+        <input
+          id="telefono"
+          class="form-control"
+          formControlName="telefono"
+          placeholder="Teléfono"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('telefono')!.hasError('required') && proveedorForm.get('telefono')!.touched"
+        >
+          Contenido requerido
+        </div>
+      </div>
+
+      <!-- Correo -->
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="correo">Correo</label>
+        <input
+          id="correo"
+          type="email"
+          class="form-control"
+          formControlName="correo"
+          placeholder="Correo"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('correo')!.hasError('required') && proveedorForm.get('correo')!.touched"
+        >
+          Contenido requerido
+        </div>
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('correo')!.hasError('email')"
+        >
+          Correo inválido
+        </div>
+      </div>
+
+      <!-- Dirección -->
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="direccion">Dirección</label>
+        <input
+          id="direccion"
+          class="form-control"
+          formControlName="direccion"
+          placeholder="Dirección"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('direccion')!.hasError('required') && proveedorForm.get('direccion')!.touched"
+        >
+          Contenido requerido
+        </div>
+      </div>
+
+      <!-- Calificación -->+
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="calificacion">Calificación</label>
+        <input
+          id="calificacion"
+          type="number"
+          class="form-control"
+          formControlName="calificacion"
+          placeholder="Calificación (1-5)"
+          min="1"
+          max="5"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('calificacion')!.hasError('required') && proveedorForm.get('calificacion')!.touched"
+        >
+          Contenido requerido
+        </div>
+        <div
+          class="alert alert-danger"
+          *ngIf="proveedorForm.get('calificacion')!.hasError('min') || proveedorForm.get('calificacion')!.hasError('max')"
+        >
+          La calificación debe estar entre 1 y 5.
+        </div>
+      </div> 
+
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="!proveedorForm.valid">Crear</button>&nbsp;
+  <button type="button" class="btn btn-danger ml-3" (click)="cancelarProveedor()">Cancelar</button>
+</form>

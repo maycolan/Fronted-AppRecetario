@@ -1,0 +1,43 @@
+<app-encabezado></app-encabezado>
+<h3>Detalle del proveedor: {{proveedor?.nombre}}</h3>
+
+<table class="table table-bordered">
+  <tbody>
+    <tr>
+      <th style="text-align: right;">Cédula:</th>
+      <td>{{proveedor?.cedula}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: right;">Teléfono:</th>
+      <td>{{proveedor?.telefono}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: right;">Correo:</th>
+      <td>{{proveedor?.correo}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: right;">Dirección:</th>
+      <td>{{proveedor?.direccion}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: right;">Calificación:</th>
+      <td>{{proveedor?.calificacion}}</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5>Ingredientes que provee</h5>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Ingrediente</th>
+      <th>Precio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let ingProv of proveedor?.ingredientes">
+      <td>{{ingProv.ingrediente.nombre}}</td>
+      <td style="text-align: center;">{{ingProv.precio | number:'1.2-2'}}</td>
+    </tr>
+  </tbody>
+</table>
