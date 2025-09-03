@@ -25,9 +25,6 @@ export class IngredienteCrearComponent implements OnInit {
     this.ingredienteForm = this.formBuilder.group({
       nombre: ["", [Validators.required, Validators.minLength(2)]],
       unidad: ["", [Validators.required, Validators.minLength(2)]],
-      costo: ["", Validators.required],
-      calorias: ["", Validators.required],
-      sitio: ["", [Validators.required, Validators.minLength(2)]]
     });
   }
 

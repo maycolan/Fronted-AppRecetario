@@ -44,8 +44,8 @@ beforeEach(() => {
   };
 
   component.listaIngredientes = [
-    { id: 10, nombre: 'Queso', unidad: 'gr', costo: 5000, calorias: 200, sitio: 'https://example.com/queso' },
-    { id: 11, nombre: 'Harina', unidad: 'kg', costo: 3000, calorias: 350, sitio: 'https://example.com/harina' }
+    { id: 10, nombre: 'Queso', unidad: '1', mejor_precio: null, mejor_proveedor:null },
+    { id: 11, nombre: 'Harina', unidad: '1', mejor_precio: null, mejor_proveedor:null }
   ];
 
   component.recetaForm = new FormGroup({

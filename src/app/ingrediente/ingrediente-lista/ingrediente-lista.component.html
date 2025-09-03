@@ -9,18 +9,16 @@
         <thead>
           <th>Ingrediente</th>
           <th>Unidad</th>
-          <th>Valor unitario</th>
-          <th>Calorías/unidad</th>
-          <th>Sitio de compra</th>
+          <th>Precio</th>
+          <th>Proveedor</th>
           <th>Acciones</th>
         </thead>
         <tbody>
           <tr *ngFor="let ingrediente of ingredientes">
             <td>{{ingrediente.nombre}}</td>
             <td>{{ingrediente.unidad}}</td>
-            <td>{{ingrediente.costo | number:'1.2-2'}}</td>
-            <td>{{ingrediente.calorias | number:'1.2-2'}}</td>
-            <td>{{ingrediente.sitio}}</td>
+            <td>{{ingrediente.mejor_precio}}</td>
+            <td>{{ingrediente.mejor_proveedor.nombre}}</td>
             <td>
               <button [disabled]="false" type="button" class="btn btn-primary" (click)="editarIngrediente(ingrediente.id)"><i class="bi bi-pencil"></i></button>&nbsp;
               <button [disabled]="false" type="button" class="btn btn-danger" (click)="borrarIngrediente(ingrediente.id)"><i class="bi bi-trash"></i></button>&nbsp;

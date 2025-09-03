@@ -10,7 +10,6 @@
           <th>Nombre</th>
           <th>Horas preparación</th>
           <th># personas</th>
-          <th>Calorías/Porción</th>
           <th>Acciones</th>
         </thead>
         <tbody>
@@ -18,7 +17,6 @@
             <td>{{receta.nombre}}</td>
             <td style="text-align: center;">{{receta.duracion | number:'1.1-1'}}</td>
             <td style="text-align: center;">{{receta.porcion | number:'1.0-0'}}</td>
-            <td style="text-align: center;">{{caloriasPorcion(receta) | number:'1.2-2'}}</td>
             <td>
               <button [disabled]="false" type="button" class="btn btn-primary" (click)="editarReceta(receta.id)"><i class="bi bi-pencil"></i></button>&nbsp;
               <button [disabled]="false" type="button" class="btn btn-danger" (click)="borrarReceta(receta.id)"><i class="bi bi-trash"></i></button>&nbsp;

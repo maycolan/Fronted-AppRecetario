@@ -37,14 +37,6 @@
        </td>
     </tr>
     <tr>
-      <th style="text-align: right;">Calorías por porción: </th>
-      <td>{{caloriasPorcion() | number:'1.2-2'}}</td>
-    </tr>
-    <tr>
-      <th style="text-align: right;">Costo aproximado de preparación: </th>
-      <td>{{costoPreparacion()}}</td>
-    </tr>
-    <tr>
       <th style="text-align: right;">Tiempo aproximado de preparación: </th>
       <td>{{recetaDetalle.duracion * factor | number:'1.2-2'}}</td>
     </tr>
@@ -59,18 +51,12 @@
     <th>Ingrediente</th>
     <th>Cantidad</th>
     <th>Unidad</th>
-    <th>Valor unitario</th>
-    <th>Sitio de compra</th>
-    <th>Calorías/Porción</th>
   </thead>
   <tbody>
     <tr *ngFor="let recetaIngrediente of recetaDetalle.ingredientes">
       <td>{{recetaIngrediente.ingrediente.nombre}}</td>
       <td>{{recetaIngrediente.cantidad * factor | number:'1.2-2'}}</td>
       <td style="text-align: center;">{{recetaIngrediente.ingrediente.unidad}}</td>
-      <td style="text-align: center;">{{recetaIngrediente.ingrediente.costo * factor}}</td>
-      <td style="text-align: center;">{{recetaIngrediente.ingrediente.sitio}}</td>
-      <td>{{recetaIngrediente.ingrediente.calorias | number:'1.2-2'}}</td>
     </tr>
   </tbody>
 </table>

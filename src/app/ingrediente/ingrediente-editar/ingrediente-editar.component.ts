@@ -31,9 +31,6 @@ export class IngredienteEditarComponent implements OnInit {
         id: [this.ingrediente.id, []],
         nombre: [this.ingrediente.nombre, [Validators.required, Validators.minLength(2)]],
         unidad: [this.ingrediente.unidad, [Validators.required, Validators.minLength(2)]],
-        costo: [Number(this.ingrediente.costo), Validators.required],
-        calorias: [Number(this.ingrediente.calorias), Validators.required],
-        sitio: [this.ingrediente.sitio, [Validators.required, Validators.minLength(2)]]
         });
     });
   }

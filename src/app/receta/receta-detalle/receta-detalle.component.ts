@@ -32,22 +32,4 @@ export class RecetaDetalleComponent implements OnInit {
     this.factor=porcion/this.recetaDetalle.porcion
   }
 
-  costoPreparacion():number {
-    let costo: number = 0
-    for (let i = 0; i < this.recetaDetalle.ingredientes.length; i++) {
-      costo = costo + this.recetaDetalle.ingredientes[i].ingrediente.costo * this.factor * this.recetaDetalle.ingredientes[i].cantidad
-    }
-
-    return(costo)
-  }
-
-  caloriasPorcion():number {
-    let calorias: number = 0
-    for (let i = 0; i < this.recetaDetalle.ingredientes.length; i++) {
-      calorias = calorias + this.recetaDetalle.ingredientes[i].cantidad * this.recetaDetalle.ingredientes[i].ingrediente.calorias
-    }
-
-    return(calorias)
-  }
-
 }

@@ -70,13 +70,4 @@ export class RecetaListaComponent implements OnInit {
     this.recetaElegida = recetaElegida
   }
 
-  caloriasPorcion(receta: Receta):number {
-    let calorias: number = 0
-    for (let i = 0; i < receta.ingredientes.length; i++) {
-      calorias = calorias + receta.ingredientes[i].cantidad * receta.ingredientes[i].ingrediente.calorias
-    }
-
-    return(calorias)
-  }
-
 }

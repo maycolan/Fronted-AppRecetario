@@ -1,19 +1,18 @@
+import { Proveedor } from "../proveedor/proveedor";
+
 export class Ingrediente {
   id: number;
   nombre: string;
   unidad: string;
-  costo: number;
-  calorias: number;
-  sitio: string;
+  mejor_precio: number;
+  mejor_proveedor: Proveedor;
 
-  public constructor(id: number, nombre: string, unidad: string, costo: number,
-    calorias: number, sitio: string) {
+  public constructor(id: number, nombre: string, unidad: string, mejor_precio: number, proveedor: Proveedor) {
     this.id = id;
     this.nombre = nombre;
     this.unidad = unidad;
-    this.costo = costo;
-    this.calorias = calorias;
-    this.sitio = sitio;
+    this.mejor_precio = mejor_precio || null;
+    this.mejor_proveedor = proveedor || null;
   }
 
 }

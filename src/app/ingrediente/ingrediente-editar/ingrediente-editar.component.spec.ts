@@ -36,10 +36,7 @@ describe('IngredienteEditarComponent', () => {
 
     component.ingredienteForm = new FormGroup({
       nombre: new FormControl('test'),
-      unidad: new FormControl('u'),
-      costo: new FormControl(100),
-      sitio: new FormControl('supermercado'),
-      calorias: new FormControl(50),
+      unidad: new FormControl('u')
     });
 
     fixture.detectChanges();
