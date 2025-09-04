@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { TablaComponent } from './tabla.component';
+import { By } from '@angular/platform-browser';
 
 describe('TablaComponent', () => {
   let component: TablaComponent;
@@ -19,5 +19,15 @@ describe('TablaComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should render the component in the DOM', () => {
+    const compiled = fixture.debugElement.nativeElement;
+    expect(compiled).toBeTruthy();
+  });
+
+  it('should contain the root element of the component', () => {
+    const element = fixture.debugElement.query(By.css('app-tabla'));
+    expect(element).toBeTruthy();
   });
 });

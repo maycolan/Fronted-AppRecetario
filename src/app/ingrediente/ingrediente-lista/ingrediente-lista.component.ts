@@ -15,12 +15,11 @@ export class IngredienteListaComponent implements OnInit {
   ingredientes: Array<Ingrediente> = [];
   ingredienteSeleccionado: Ingrediente | null = null;
   
-  // Configuración de las columnas para la tabla reutilizable
   columnasTabla: ColumnaConfig[] = [
     { campo: 'nombre', encabezado: 'Ingrediente', ordenable: true },
     { campo: 'unidad', encabezado: 'Unidad' },
     { campo: 'mejor_precio', encabezado: 'Precio', ordenable: true },
-    { campo: 'mejor_proveedor.nombre', encabezado: 'Proveedor', ordenable: true },
+    { campo: 'mejor_proveedor_nombre', encabezado: 'Proveedor', ordenable: true },
     { campo: 'accion', encabezado: 'Acciones', tipo: 'accion', clase: 'text-center' }
   ];
 
@@ -31,13 +30,15 @@ export class IngredienteListaComponent implements OnInit {
     private ingredienteService: IngredienteService
   ) { }
 
-  ngOnInit() {
-    this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
-      this.ingredientes = ingredientes;
-    });
-  }
+ngOnInit() {
+  this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
+    this.ingredientes = ingredientes.map(ing => ({
+      ...ing,
+      mejor_proveedor_nombre: ing.mejor_proveedor?.nombre ?? '' 
+    }));
+  });
+}
 
-  // Este método ahora maneja las acciones emitidas por la tabla reutilizable
   manejarAccion(evento: AccionTabla): void {
     switch (evento.accion) {
       case 'crear':
