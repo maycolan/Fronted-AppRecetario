@@ -9,6 +9,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IngredienteListaComponent } from './ingrediente-lista.component';
 import { EncabezadoComponent } from 'src/app/encabezado-app/encabezado/encabezado.component';
+import { TablaAppModule } from 'src/app/tabla-app/tabla-app.module';
 
 describe('IngredienteListaComponent', () => {
   let component: IngredienteListaComponent;
@@ -23,7 +24,8 @@ describe('IngredienteListaComponent', () => {
         ToastrModule.forRoot(),
         BrowserAnimationsModule,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+        TablaAppModule
       ]
     })
     .compileComponents();
