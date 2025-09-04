@@ -1,0 +1,102 @@
+<app-encabezado></app-encabezado>
+
+<div class="text-center my-3">
+  <h3 class="mb-3 fw-bold">Seleccione el tipo de reporte</h3>
+
+  <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+    <!-- Botón Historial de Precios -->
+    <button
+      (click)="generarHistorialPrecios()"
+      class="btn btn-gradient-primary shadow-sm py-2 px-3 rounded-3 d-flex flex-column align-items-center gap-2"
+      style="width: 180px; transition: transform 0.2s, box-shadow 0.2s"
+    >
+      <i class="bi bi-bar-chart-line-fill" style="font-size: 1.2rem"></i>
+      <span class="fw-semibold mt-1">Historial de precios</span>
+    </button>
+
+    <!-- Botón Ingrediente x Proveedor -->
+    <button
+      class="btn btn-gradient-danger shadow-sm py-2 px-3 rounded-3 d-flex flex-column align-items-center gap-2"
+      style="width: 180px; transition: transform 0.2s, box-shadow 0.2s"
+    >
+      <i class="bi bi-box-seam" style="font-size: 1.2rem"></i>
+      <span class="fw-semibold mt-1">Ingrediente x proveedor</span>
+    </button>
+  </div>
+</div>
+<div class="container mt-4">
+  <!-- Filtros -->
+  <div
+    class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2"
+  >
+    <div class="d-flex align-items-center gap-2">
+      <select
+        class="form-select form-select-sm w-auto"
+        [(ngModel)]="tamanoPagina"
+        (change)="cambiarTamanoPagina()"
+      >
+        <option [value]="10">10</option>
+        <option [value]="25">25</option>
+        <option [value]="50">50</option>
+      </select>
+      <span>Filas</span>
+
+      <input
+        type="text"
+        class="form-control form-control-sm ms-2"
+        placeholder="Buscar por ingrediente o proveedor..."
+        [(ngModel)]="textoBusqueda"
+        (input)="actualizarTabla()"
+      />
+    </div>
+  </div>
+
+  <!-- Tabla de historial -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Proveedor</th>
+          <th>Ingrediente</th>
+          <th>Precio</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let h of historialPaginado">
+          <td>{{ h.ingrediente_proveedor?.proveedor?.nombre }}</td>
+          <td>{{ h.ingrediente_proveedor?.ingrediente?.nombre }}</td>
+          <td>{{ h.precio | currency : "USD" }}</td>
+          <td>{{ h.fecha | date : "dd/MM/yyyy HH:mm:ss" }}</td>
+        </tr>
+        <tr *ngIf="historialPaginado.length === 0">
+          <td colspan="4" class="text-center">No hay datos</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación -->
+  <nav>
+    <ul class="pagination justify-content-end pagination-sm">
+      <li class="page-item" [class.disabled]="pagina === 1">
+        <a class="page-link" (click)="cambiarPagina(pagina - 1)">Anterior</a>
+      </li>
+      <li
+        class="page-item"
+        *ngFor="let p of paginasTotales"
+        [class.active]="pagina === p"
+      >
+        <a class="page-link" (click)="cambiarPagina(p)">{{ p }}</a>
+      </li>
+      <li
+        class="page-item"
+        [class.disabled]="
+          pagina === paginasTotales.length || paginasTotales.length === 0
+        "
+      >
+        <a class="page-link" (click)="cambiarPagina(pagina + 1)">Siguiente</a>
+      </li>
+    </ul>
+  </nav>
+</div>

@@ -1,9 +1,16 @@
 <app-encabezado></app-encabezado>
 <div class="row">
   <div class="col col-12">
-    <div class="card" style="width: 100%;">
+    <div class="card" style="width: 100%">
       <div class="card-header">
-        Ingredientes <button type="button" class="btn btn-warning" (click)="crearIngrediente()"><i class="bi bi-plus-circle"></i></button>
+        Ingredientes
+        <button
+          type="button"
+          class="btn btn-warning"
+          (click)="crearIngrediente()"
+        >
+          <i class="bi bi-plus-circle"></i>
+        </button>
       </div>
       <table class="table" border="1">
         <thead>
@@ -15,19 +22,33 @@
         </thead>
         <tbody>
           <tr *ngFor="let ingrediente of ingredientes">
-            <td>{{ingrediente.nombre}}</td>
-            <td>{{ingrediente.unidad}}</td>
-            <td>{{ingrediente.mejor_precio}}</td>
-            <td>{{ingrediente.mejor_proveedor.nombre}}</td>
+            <td>{{ ingrediente.nombre }}</td>
+            <td>{{ ingrediente.unidad }}</td>
+            <td>{{ ingrediente.mejor_precio }}</td>
+            <td>{{ ingrediente.mejor_proveedor.nombre }}</td>
             <td>
-              <button [disabled]="false" type="button" class="btn btn-primary" (click)="editarIngrediente(ingrediente.id)"><i class="bi bi-pencil"></i></button>&nbsp;
-              <button [disabled]="false" type="button" class="btn btn-danger" (click)="borrarIngrediente(ingrediente.id)"><i class="bi bi-trash"></i></button>&nbsp;
+              <button
+                [disabled]="false"
+                type="button"
+                class="btn btn-primary"
+                (click)="editarIngrediente(ingrediente.id)"
+              >
+                <i class="bi bi-pencil"></i></button
+              >&nbsp;
+              <button
+                [disabled]="false"
+                type="button"
+                class="btn btn-danger"
+                (click)="borrarIngrediente(ingrediente.id)"
+              >
+                <i class="bi bi-trash"></i></button
+              >&nbsp;
             </td>
           </tr>
         </tbody>
       </table>
     </div>
-      </div>
+  </div>
   <!--div class="col col-8">
     <div *ngIf="elegida">
       <div class="card" style="width: 100%;">
