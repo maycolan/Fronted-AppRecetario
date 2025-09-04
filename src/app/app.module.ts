@@ -16,6 +16,7 @@ import { Proveedor } from './proveedor/proveedor';
 import { ProveedorModule } from './proveedor/proveedor.module';
 import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor-ingrediente.component';
 
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -32,6 +33,7 @@ import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor
     IngredienteModule,
     RecetaIngredienteModule,
     ProveedorModule,
+    
     ToastrModule.forRoot({
       timeOut: 7000,
       positionClass: 'toast-bottom-right',
