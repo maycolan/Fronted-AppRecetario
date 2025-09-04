@@ -5,7 +5,7 @@ export interface ColumnaConfig {
   campo: string;
   encabezado: string;
   ordenable?: boolean;
-  tipo?: 'texto' | 'fecha' | 'accion';
+  tipo?: 'texto' | 'fecha' | 'accion' | 'calificacion';
   clase?: string;
   formato?: string;
 }
@@ -19,10 +19,9 @@ export interface AccionTabla {
 @Component({
   selector: 'tabla-app',
   templateUrl: './tabla.component.html',
-  styleUrls: ['./tabla.component.css']
+  styleUrls: ['./tabla.component.css'],
 })
 export class TablaComponent implements OnInit {
-
   // Propiedades de entrada y salida
   @Input() datos: any[] = [];
   @Input() columnas: ColumnaConfig[] = [];
@@ -37,7 +36,7 @@ export class TablaComponent implements OnInit {
   esOrdenAscendente: boolean = true;
   busqueda: string = '';
 
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {
     if (this.columnas.length > 0 && this.columnas[0].ordenable) {
@@ -50,8 +49,8 @@ export class TablaComponent implements OnInit {
     if (!this.busqueda) {
       return this.datos;
     }
-    return this.datos.filter(item =>
-      Object.values(item).some(val =>
+    return this.datos.filter((item) =>
+      Object.values(item).some((val) =>
         String(val).toLowerCase().includes(this.busqueda.toLowerCase())
       )
     );
@@ -69,7 +68,9 @@ export class TablaComponent implements OnInit {
       let valorB = b[this.campoOrden];
 
       if (typeof valorA === 'string' && typeof valorB === 'string') {
-        return this.esOrdenAscendente ? valorA.localeCompare(valorB) : valorB.localeCompare(valorA);
+        return this.esOrdenAscendente
+          ? valorA.localeCompare(valorB)
+          : valorB.localeCompare(valorA);
       }
 
       if (valorA < valorB) return this.esOrdenAscendente ? -1 : 1;
@@ -106,6 +107,9 @@ export class TablaComponent implements OnInit {
   manejarClickFila(fila: any) {
     this.accion.emit({ accion: 'detalle', datos: fila });
   }
+
+  getColor(valor: any): string {
+    const num = Number(valor);
+    return `c${num}`; // genera c1, c2, ..., c5 según el valor
+  }
 }
-
-

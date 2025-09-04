@@ -24,7 +24,7 @@ export class ProveedorListaComponent implements OnInit {
     { campo: 'telefono', encabezado: 'Teléfono' },
     { campo: 'correo', encabezado: 'Correo' },
     { campo: 'direccion', encabezado: 'Dirección' },
-    { campo: 'calificacion', encabezado: 'Calificación', ordenable: true },
+    { campo: 'calificacion', encabezado: 'Calificación', tipo: 'calificacion', ordenable: true },
     {
       campo: 'accion',
       encabezado: 'Acciones',

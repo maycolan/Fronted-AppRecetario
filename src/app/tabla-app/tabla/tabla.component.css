@@ -83,3 +83,22 @@
   color: white !important;
   font-weight: 600;
 }
+
+.calificacion-circle {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  border-radius: 50%;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Colores por calificación */
+.c1 { background-color: #ff4d4f; }   /* 1 - rojo fuerte */
+.c2 { background-color: #ff7a45; }   /* 2 - naranja */
+.c3 { background-color: #ffa940; }   /* 3 - amarillo */
+.c4 { background-color: #52c41a; }   /* 4 - verde claro */
+.c5 { background-color: #237804; }   /* 5 - verde oscuro */
+

@@ -30,7 +30,7 @@
         <tr>
           <th
             *ngFor="let col of columnas"
-            [class.text-center]="col.tipo === 'accion'"
+            [class.text-center]="col.tipo === 'accion' || col.tipo === 'calificacion'"
             [attr.role]="col.ordenable ? 'button' : null"
             (click)="col.ordenable ? cambiarCriterioDeOrden(col.campo) : null"
           >
@@ -55,32 +55,58 @@
           class="table-row-custom"
           (click)="manejarClickFila(fila)"
         >
-          <td *ngFor="let col of columnas" [class]="col.clase">
+          <td
+            *ngFor="let col of columnas"
+            [class]="col.clase"
+            [class.text-center]="col.tipo === 'calificacion' || col.tipo === 'accion'"
+          >
             <ng-container [ngSwitch]="col.tipo">
               <ng-container *ngSwitchCase="'fecha'">
                 {{ fila[col.campo] | date : col.formato || "dd/MM/yyyy" }}
               </ng-container>
+
               <ng-container *ngSwitchCase="'accion'">
+                <!-- Los clicks de acción no disparan el click de la fila -->
                 <i
                   *ngIf="fila.id"
                   class="bi bi-pencil-square fs-5 me-3"
-                  (click)="accion.emit({ accion: 'editar', datos: fila })"
+                  (click)="
+                    $event.stopPropagation();
+                    accion.emit({ accion: 'editar', datos: fila })
+                  "
                 ></i>
                 <i
                   *ngIf="fila.id"
                   class="bi bi-trash fs-5"
-                  (click)="accion.emit({ accion: 'eliminar', datos: fila })"
+                  (click)="
+                    $event.stopPropagation();
+                    accion.emit({ accion: 'eliminar', datos: fila })
+                  "
                   data-bs-toggle="modal"
                   data-bs-target="#confirmDeleteModal"
                 ></i>
                 <button
                   *ngIf="fila.recetas"
                   class="btn-purpura"
-                  (click)="accion.emit({ accion: 'verRecetas', datos: fila })"
+                  (click)="
+                    $event.stopPropagation();
+                    accion.emit({ accion: 'verRecetas', datos: fila })
+                  "
                 >
                   Ver recetas
                 </button>
               </ng-container>
+
+              <!-- Calificación -->
+              <ng-container *ngSwitchCase="'calificacion'">
+                <span
+                  class="calificacion-circle"
+                  [ngClass]="getColor(fila[col.campo])"
+                >
+                  {{ fila[col.campo] }}
+                </span>
+              </ng-container>
+
               <ng-container *ngSwitchDefault>
                 {{ fila[col.campo] }}
               </ng-container>
