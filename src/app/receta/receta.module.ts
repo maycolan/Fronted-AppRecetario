@@ -6,13 +6,15 @@ import { RecetaListaComponent } from './receta-lista/receta-lista.component';
 import { RecetaDetalleComponent } from './receta-detalle/receta-detalle.component';
 import { RecetaCrearComponent } from './receta-crear/receta-crear.component';
 import { RecetaEditarComponent } from './receta-editar/receta-editar.component';
+import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
 
 @NgModule({
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    EncabezadoAppModule
-  ],
+    EncabezadoAppModule,
+    TablaAppModule
+],
   declarations: [
     RecetaListaComponent,
     RecetaDetalleComponent,

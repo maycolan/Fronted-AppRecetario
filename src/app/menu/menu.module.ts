@@ -7,6 +7,7 @@ import { MenuEditarComponent } from './menu-editar/menu-editar.component';
 import { EncabezadoAppModule } from '../encabezado-app/encabezado-app.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
 
 
 @NgModule({
@@ -20,8 +21,9 @@ import { FormsModule } from '@angular/forms';
     CommonModule,
     EncabezadoAppModule,
     ReactiveFormsModule,
-    FormsModule
-  ],
+    FormsModule,
+    TablaAppModule
+],
   exports: [
     MenuCrearComponent,
     MenuListaComponent,

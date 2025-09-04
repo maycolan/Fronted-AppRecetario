@@ -1,0 +1,76 @@
+::ng-deep .table-row-custom {
+  background-color: #faf7ff;
+}
+
+::ng-deep .table-row-custom:nth-child(even) {
+  background-color: #f5f2fc;
+}
+
+::ng-deep .btn-purpura {
+  background-color: #6c63ff;
+  border: none;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+::ng-deep .btn-purpura:hover {
+  background-color: #574dcf;
+}
+
+::ng-deep .text-purple {
+  color: #6c63ff;
+}
+
+::ng-deep .table .bi-pencil-square {
+  color: #6c63ff;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+::ng-deep .table .bi-pencil-square:hover {
+  color: #574dcf;
+}
+
+::ng-deep .table .bi-trash {
+  color: #c1121f;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+::ng-deep .table .bi-trash:hover {
+  color: #a00e1a;
+}
+
+::ng-deep .table th {
+  font-weight: 600;
+  color: #333;
+  background-color: #fff;
+  border-bottom: 2px solid #eee;
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+::ng-deep .pagination .page-link {
+  color: #6c63ff;
+  border-radius: 6px;
+  margin: 0 2px;
+  font-size: 0.8rem;
+}
+
+::ng-deep .pagination .page-item.active .page-link {
+  background-color: #6c63ff;
+  border-color: #6c63ff;
+  color: #fff;
+}
+
+::ng-deep .pagination .page-link:hover {
+  background-color: #f0edff;
+  color: #574dcf;
+}

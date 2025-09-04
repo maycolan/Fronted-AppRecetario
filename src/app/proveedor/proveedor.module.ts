@@ -6,6 +6,7 @@ import { ProveedorCrearComponent } from './proveedor-crear/proveedor-crear.compo
 import { ProveedorListaComponent } from './proveedor-lista/proveedor-lista.component';
 import { ProveedorEditarComponent } from './proveedor-editar/proveedor-editar.component';
 import { ProveedorDetalleComponent } from './proveedor-detalle/proveedor-detalle.component';
+import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
 
 
 
@@ -13,8 +14,9 @@ import { ProveedorDetalleComponent } from './proveedor-detalle/proveedor-detalle
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    EncabezadoAppModule
-  ],
+    EncabezadoAppModule,
+    TablaAppModule
+],
   declarations: [
     ProveedorCrearComponent,
     ProveedorListaComponent,
