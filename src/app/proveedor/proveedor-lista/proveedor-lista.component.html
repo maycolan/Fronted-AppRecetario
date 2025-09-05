@@ -1,37 +1,29 @@
 <app-encabezado></app-encabezado>
-<div class="row">
-  <div class="col col-12">
-    <div class="card" style="width: 100%;">
-      <div class="card-header">
-        Proveedores 
-        <button type="button" class="btn btn-warning" (click)="crearProveedor()">
-          <i class="bi bi-plus-circle"></i>
-        </button>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col col-12">
+      <tabla-app
+        [datos]="proveedores"
+        [columnas]="columnasTabla"
+        (accion)="manejarAccion($event)">
+      </tabla-app>
+    </div>
+  </div>
+  <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-purpura text-white">
+        <h5 class="modal-title">Confirmar eliminación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-      <table class="table" border="1">
-        <thead>
-          <th>Nombre</th>
-          <th>Cédula</th>
-          <th>Teléfono</th>
-          <th>Correo</th>
-          <th>Dirección</th>
-          <th>Calificación</th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let proveedor of proveedores">
-            <td>{{proveedor.nombre}}</td>
-            <td>{{proveedor.cedula}}</td>
-            <td>{{proveedor.telefono}}</td>
-            <td>{{proveedor.correo}}</td>
-            <td>{{proveedor.direccion}}</td>
-            <td>{{proveedor.calificacion}}</td>
-            <td>
-                <button [disabled]="false" type="button" class="btn btn-primary" (click)="editarProveedor(proveedor.id)"><i class="bi bi-pencil"></i></button>&nbsp;
-                <button [disabled]="false" type="button" class="btn btn-info" (click)="verDetalleProveedor(proveedor.id)"><i class="bi bi-eye"></i></button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="modal-body">
+        ¿Estás seguro de eliminar el proveedor <strong>{{ proveedorSeleccionado?.nombre }}</strong>?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-purpura btn-sm" data-bs-dismiss="modal" (click)="confirmarBorrado()">Confirmar</button>
+      </div>
     </div>
   </div>
 </div>

@@ -5,13 +5,15 @@ import { EncabezadoAppModule } from '../encabezado-app/encabezado-app.module';
 import { IngredienteListaComponent } from './ingrediente-lista/ingrediente-lista.component';
 import { IngredienteCrearComponent } from './ingrediente-crear/ingrediente-crear.component';
 import { IngredienteEditarComponent } from './ingrediente-editar/ingrediente-editar.component';
+import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
 
 @NgModule({
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    EncabezadoAppModule
-  ],
+    EncabezadoAppModule,
+    TablaAppModule
+],
   declarations: [
     IngredienteListaComponent,
     IngredienteCrearComponent,

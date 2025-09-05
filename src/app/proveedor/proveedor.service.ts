@@ -43,11 +43,11 @@ export class ProveedorService {
     return this.http.put<Proveedor>(`${this.apiUrl}/proveedor/${proveedor.id}`, proveedor, { headers: headers });
   }
 
-  borrarProveedor(idProveedor: number): Observable<void> {
+  borrarProveedor(idProveedor: number): Observable<Proveedor> {
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${sessionStorage.getItem('token')}`
     });
-    return this.http.delete<void>(`${this.apiUrl}/proveedor/${idProveedor}`, { headers: headers });
+    return this.http.delete<Proveedor>(`${this.apiUrl}/proveedor/${idProveedor}`, { headers: headers })
   }
 
 }
