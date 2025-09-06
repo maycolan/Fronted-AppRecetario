@@ -12,7 +12,7 @@ export interface ColumnaConfig {
 
 // Ahora la interfaz incluye la acción 'detalle'
 export interface AccionTabla {
-  accion: 'editar' | 'eliminar' | 'verRecetas' | 'crear' | 'detalle';
+  accion: 'editar' | 'eliminar' | 'crear' | 'detalle';
   datos?: any;
 }
 

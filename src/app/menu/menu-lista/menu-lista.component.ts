@@ -1,9 +1,7 @@
-// menu-lista.component.ts (versión refactorizada)
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Menu } from '../menu';
 import { MenuService } from '../menu.service';
-// Importa las interfaces directamente del componente de la tabla
 import { AccionTabla, ColumnaConfig } from '../../tabla-app/tabla/tabla.component'
 
 @Component({
@@ -15,12 +13,11 @@ export class MenuListaComponent implements OnInit {
 
   menus: Menu[] = [];
   menuSeleccionado: Menu | null = null;
-  
+
   columnasTabla: ColumnaConfig[] = [
     { campo: 'nombre', encabezado: 'Nombre', ordenable: true },
     { campo: 'fechainicio', encabezado: 'Fecha inicio', ordenable: true, tipo: 'fecha' },
     { campo: 'fechafin', encabezado: 'Fecha fin', ordenable: true, tipo: 'fecha' },
-    { campo: 'recetas', encabezado: 'Recetas', tipo: 'accion' },
     { campo: 'accion', encabezado: 'Acción', tipo: 'accion', clase: 'text-center' }
   ];
 
@@ -55,8 +52,8 @@ export class MenuListaComponent implements OnInit {
       case 'eliminar':
         this.menuSeleccionado = evento.datos;
         break;
-      case 'verRecetas':
-        this.router.navigate(['/menu/editar', evento.datos.id]);
+      case 'detalle':
+        this.router.navigate(['/menu/detalle', evento.datos.id]);
         break;
     }
   }

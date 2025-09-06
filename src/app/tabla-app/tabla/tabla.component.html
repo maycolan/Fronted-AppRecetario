@@ -68,6 +68,14 @@
               <ng-container *ngSwitchCase="'accion'">
                 <!-- Los clicks de acción no disparan el click de la fila -->
                 <i
+                  *ngIf="fila.recetas"
+                  class="bi bi-eye fs-5 me-3"
+                  style="cursor: pointer;"
+                  role="button"
+                  tabindex="0"
+                  (click)="$event.stopPropagation(); accion.emit({ accion: 'detalle', datos: fila })"
+                ></i>
+                <i
                   *ngIf="fila.id"
                   class="bi bi-pencil-square fs-5 me-3"
                   (click)="
@@ -85,16 +93,6 @@
                   data-bs-toggle="modal"
                   data-bs-target="#confirmDeleteModal"
                 ></i>
-                <button
-                  *ngIf="fila.recetas"
-                  class="btn-purpura"
-                  (click)="
-                    $event.stopPropagation();
-                    accion.emit({ accion: 'verRecetas', datos: fila })
-                  "
-                >
-                  Ver recetas
-                </button>
               </ng-container>
 
               <!-- Calificación -->
@@ -118,7 +116,7 @@
   </div>
 
   <nav>
-    <ul class="pagination pagination-sm justify-content-end">
+    <ul class="pagination pagination-sm justify-content-center">
       <li class="page-item" [class.disabled]="pagina === 1">
         <a class="page-link" (click)="pagina = pagina - 1">Anterior</a>
       </li>

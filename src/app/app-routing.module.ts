@@ -15,6 +15,7 @@ import { ProveedorListaComponent } from './proveedor/proveedor-lista/proveedor-l
 import { ProveedorCrearComponent } from './proveedor/proveedor-crear/proveedor-crear.component';
 import { ProveedorEditarComponent } from './proveedor/proveedor-editar/proveedor-editar.component';
 import { ProveedorDetalleComponent } from './proveedor/proveedor-detalle/proveedor-detalle.component';
+import { MenuDetalleComponent } from './menu/menu-detalle/menu-detalle.component';
 import { ListarReportesComponent } from './reportes/listar-reportes/listar-reportes.component';
 
 const routes: Routes = [
@@ -29,6 +30,11 @@ const routes: Routes = [
   },
   { path: 'menus', component: MenuListaComponent, pathMatch: 'full' },
   { path: 'menu/crear', component: MenuCrearComponent, pathMatch: 'full' },
+  {
+    path: 'menu/detalle/:id',
+    component: MenuDetalleComponent,
+    pathMatch: 'full',
+  },
   {
     path: 'menu/editar/:id',
     component: MenuEditarComponent,
