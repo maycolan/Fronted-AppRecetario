@@ -15,12 +15,10 @@ import { MenuModule } from './menu/menu.module';
 import { Proveedor } from './proveedor/proveedor';
 import { ProveedorModule } from './proveedor/proveedor.module';
 import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor-ingrediente.component';
-
+import { ReportesModule } from './reportes/reportes.module';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -33,15 +31,15 @@ import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor
     IngredienteModule,
     RecetaIngredienteModule,
     ProveedorModule,
-    
+    ReportesModule,
     ToastrModule.forRoot({
       timeOut: 7000,
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
     }),
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

@@ -5,7 +5,8 @@
       <tabla-app
         [datos]="ingredientes"
         [columnas]="columnasTabla"
-        (accion)="manejarAccion($event)">
+        (accion)="manejarAccion($event)"
+      >
       </tabla-app>
     </div>
   </div>
@@ -16,14 +17,33 @@
     <div class="modal-content">
       <div class="modal-header bg-purpura text-white">
         <h5 class="modal-title">Confirmar eliminación</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
       </div>
       <div class="modal-body">
-        ¿Estás seguro de eliminar el ingrediente <strong>{{ ingredienteSeleccionado?.nombre }}</strong>?
+        ¿Estás seguro de eliminar el ingrediente
+        <strong>{{ ingredienteSeleccionado?.nombre }}</strong
+        >?
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
-        <button type="button" class="btn btn-purpura btn-sm" data-bs-dismiss="modal" (click)="confirmarBorrado()">Confirmar</button>
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          data-bs-dismiss="modal"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-purpura btn-sm"
+          data-bs-dismiss="modal"
+          (click)="confirmarBorrado()"
+        >
+          Confirmar
+        </button>
       </div>
     </div>
   </div>

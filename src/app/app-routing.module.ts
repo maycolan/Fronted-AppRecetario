@@ -16,29 +16,70 @@ import { ProveedorCrearComponent } from './proveedor/proveedor-crear/proveedor-c
 import { ProveedorEditarComponent } from './proveedor/proveedor-editar/proveedor-editar.component';
 import { ProveedorDetalleComponent } from './proveedor/proveedor-detalle/proveedor-detalle.component';
 import { MenuDetalleComponent } from './menu/menu-detalle/menu-detalle.component';
-
+import { ListarReportesComponent } from './reportes/listar-reportes/listar-reportes.component';
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
-  { path: 'registro', component: UsuarioRegistroComponent,  pathMatch: 'full' },
-  { path: 'recetas', component: RecetaListaComponent, pathMatch: 'full'},
-  { path: 'receta/crear', component: RecetaCrearComponent, pathMatch: 'full'},
-  { path: 'receta/editar/:id', component: RecetaEditarComponent, pathMatch: 'full'},
-  { path: 'menus', component: MenuListaComponent, pathMatch: 'full'},
-  { path: 'menu/crear', component: MenuCrearComponent, pathMatch: 'full'},
-  { path: 'menu/detalle/:id', component: MenuDetalleComponent, pathMatch: 'full'},
-  { path: 'menu/editar/:id', component: MenuEditarComponent, pathMatch: 'full'},
-  { path: 'ingredientes', component: IngredienteListaComponent, pathMatch: 'full'},
-  { path: 'ingrediente/crear', component: IngredienteCrearComponent, pathMatch: 'full'},
-  { path: 'ingrediente/editar/:id', component: IngredienteEditarComponent, pathMatch: 'full'},
-  { path: 'proveedores', component: ProveedorListaComponent, pathMatch: 'full'},
-  { path: 'proveedor/crear', component: ProveedorCrearComponent, pathMatch: 'full'},
-  { path: 'proveedor/editar/:id', component: ProveedorEditarComponent, pathMatch: 'full'},
-  { path: 'proveedor/detalle/:id', component: ProveedorDetalleComponent, pathMatch: 'full'}
+  { path: 'registro', component: UsuarioRegistroComponent, pathMatch: 'full' },
+  { path: 'recetas', component: RecetaListaComponent, pathMatch: 'full' },
+  { path: 'receta/crear', component: RecetaCrearComponent, pathMatch: 'full' },
+  {
+    path: 'receta/editar/:id',
+    component: RecetaEditarComponent,
+    pathMatch: 'full',
+  },
+  { path: 'menus', component: MenuListaComponent, pathMatch: 'full' },
+  { path: 'menu/crear', component: MenuCrearComponent, pathMatch: 'full' },
+  {
+    path: 'menu/detalle/:id',
+    component: MenuDetalleComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'menu/editar/:id',
+    component: MenuEditarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'ingredientes',
+    component: IngredienteListaComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'ingrediente/crear',
+    component: IngredienteCrearComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'ingrediente/editar/:id',
+    component: IngredienteEditarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'proveedores',
+    component: ProveedorListaComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'proveedor/crear',
+    component: ProveedorCrearComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'proveedor/editar/:id',
+    component: ProveedorEditarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'proveedor/detalle/:id',
+    component: ProveedorDetalleComponent,
+    pathMatch: 'full',
+  },
+  { path: 'reportes', component: ListarReportesComponent, pathMatch: 'full' },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

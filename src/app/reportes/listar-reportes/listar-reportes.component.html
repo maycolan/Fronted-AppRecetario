@@ -1,0 +1,39 @@
+<app-encabezado></app-encabezado>
+
+<div class="text-center my-3">
+  <h3 class="mb-3 fw-bold">Selecciona el tipo de reporte</h3>
+
+  <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+    <!-- Botón Historial de Precios -->
+    <button
+      data-testid="btn-historial"
+      (click)="mostrarHistorial()"
+      class="btn btn-gradient-primary shadow-sm py-2 px-3 rounded-3 d-flex flex-column align-items-center gap-2"
+      style="width: 180px; transition: transform 0.2s, box-shadow 0.2s"
+    >
+      <i class="bi bi-bar-chart-line-fill" style="font-size: 1.2rem"></i>
+      <span class="fw-semibold mt-1">Historial de precios</span>
+    </button>
+
+    <!-- Botón Ingrediente x Proveedor -->
+    <button
+      data-testid="btn-ingredientexproveedor"
+      (click)="mostrarIngredienteProveedor()"
+      class="btn btn-gradient-danger shadow-sm py-2 px-3 rounded-3 d-flex flex-column align-items-center gap-2"
+      style="width: 180px; transition: transform 0.2s, box-shadow 0.2s"
+    >
+      <i class="bi bi-box-seam" style="font-size: 1.2rem"></i>
+      <span class="fw-semibold mt-1">Ingrediente x proveedor</span>
+    </button>
+  </div>
+</div>
+<!-- Render condicional -->
+<div class="mt-4">
+  <app-tabla-historial-precios
+    *ngIf="reporteSeleccionado === 'historial'"
+  ></app-tabla-historial-precios>
+
+  <app-tabla-ingredientexproveedor
+    *ngIf="reporteSeleccionado === 'ingredientexproveedor'"
+  ></app-tabla-ingredientexproveedor>
+</div>

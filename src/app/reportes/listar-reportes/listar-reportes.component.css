@@ -1,0 +1,15 @@
+.btn-gradient-primary {
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: #fff;
+    font-size: 0.9rem;
+  }
+  .btn-gradient-danger {
+    background: linear-gradient(135deg, #dc3545, #fd7e14);
+    color: #fff;
+    font-size: 0.9rem;
+  }
+  .btn-gradient-primary:hover,
+  .btn-gradient-danger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  }
