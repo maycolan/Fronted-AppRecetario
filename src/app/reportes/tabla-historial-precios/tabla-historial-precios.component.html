@@ -28,12 +28,13 @@
 
   <!-- Encabezado -->
   <div class="mb-4">
-    <h4 class="fw-bold text-dark mb-1 d-flex align-items-center">
-      <i class="bi bi-graph-up-arrow text-primary me-2"></i>
+    <h4 class="fw-bold text-primary mb-2 d-flex align-items-center">
+      <i class="bi bi-graph-up-arrow me-2"></i>
       Historial de precios
     </h4>
     <p class="text-muted small mb-0">
-      📌 Consulta y analiza la evolución de precios por proveedor e ingrediente.
+      📌 Explora la evolución de los precios de los ingredientes en relación con
+      sus proveedores a lo largo del tiempo.
     </p>
   </div>
 
@@ -56,7 +57,7 @@
   <!-- Tabla de historial -->
   <div class="table-responsive shadow-sm rounded-3 border">
     <table class="table table-hover align-middle mb-0">
-      <thead class="table-primary text-center">
+      <thead class="table-gradient text-center">
         <tr>
           <th scope="col" (click)="ordenarPor('proveedor')" class="sortable">
             Proveedor
