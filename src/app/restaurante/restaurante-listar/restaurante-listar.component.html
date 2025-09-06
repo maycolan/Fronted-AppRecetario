@@ -1,0 +1,13 @@
+<app-encabezado></app-encabezado>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col col-12">
+      <tabla-app
+        [datos]="restaurantes"
+        [columnas]="columnasTabla"
+        (accion)="manejarAccion($event)"
+      >
+      </tabla-app>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+<form
+  [formGroup]="restauranteForm"
+  (ngSubmit)="
+    !restauranteForm.invalid && editarRestaurante(restauranteForm.value)
+  "
+>
+  <!-- Nombre -->
+  <div class="form-group mb-2">
+    <label for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      class="form-control"
+      formControlName="nombre"
+      placeholder="Nombre del restaurante"
+    />
+    <div
+      class="alert alert-danger"
+      *ngIf="
+        restauranteForm.get('nombre')!.hasError('required') &&
+        restauranteForm.get('nombre')!.touched
+      "
+    >
+      Contenido requerido
+    </div>
+  </div>
+
+  <!-- Dirección -->
+  <div class="form-group mb-2">
+    <label for="direccion">Dirección</label>
+    <input
+      id="direccion"
+      class="form-control"
+      formControlName="direccion"
+      placeholder="Dirección"
+    />
+  </div>
+
+  <!-- Teléfono -->
+  <div class="form-group mb-2">
+    <label for="telefono">Teléfono</label>
+    <input
+      id="telefono"
+      class="form-control"
+      formControlName="telefono"
+      placeholder="Teléfono"
+    />
+  </div>
+
+  <!-- Horario de atención -->
+  <div class="form-group mb-2">
+    <label for="horario_atencion">Horario de atención</label>
+    <input
+      id="horario_atencion"
+      class="form-control"
+      formControlName="horario_atencion"
+      placeholder="Ej: Lunes a Viernes 08:00 - 17:00"
+    />
+  </div>
+
+  <!-- Tipo de comida -->
+  <div class="form-group">
+    <label for="tipo_comida">Tipo de comida</label>
+    <select id="tipo_comida" class="form-control" formControlName="tipo_comida">
+      <option value="">Seleccione</option>
+      <option *ngFor="let tipo of tiposComida" [value]="tipo">
+        {{ tipo }}
+      </option>
+    </select>
+  </div>
+
+  <br />
+  <button
+    type="submit"
+    class="btn btn-primary"
+    [disabled]="!restauranteForm.valid"
+  >
+    Guardar
+  </button>
+  <button
+    type="button"
+    class="btn btn-danger ml-3"
+    (click)="cancelarRestaurante()"
+  >
+    Cancelar
+  </button>
+</form>
