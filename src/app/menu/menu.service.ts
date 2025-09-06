@@ -42,6 +42,19 @@ export class MenuService {
   }
 
   /**
+   * Crea un nuevo menú con foto y recetas.
+   * Usa FormData para permitir la subida de archivos.
+   * @param formData FormData con los datos del menú
+   * @returns Observable con la respuesta de la API
+   */
+  crearMenuConFoto(formData: FormData): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/menus`, formData, {
+      headers: this.getHeaders()
+    });
+  }
+
+
+  /**
    * Obtiene los datos de un menú específico por su ID.
    * @param idMenu ID del menú a consultar
    * @returns Observable con la respuesta de la API
@@ -66,11 +79,12 @@ export class MenuService {
 
   /**
    * Edita un menú existente.
+   * @param id ID del menú a editar
    * @param menu Objeto con los datos actualizados del menú (debe incluir el ID)
    * @returns Observable con la respuesta de la API
    */
-  editarMenu(menu: any): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/menu/${menu.id}`, menu, {
+  editarMenu(id: number, menu: any): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/menu/${id}`, menu, {
       headers: this.getHeaders()
     });
   }
