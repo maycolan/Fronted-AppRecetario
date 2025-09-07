@@ -58,6 +58,9 @@ export class IngredienteListaComponent implements OnInit {
       case 'editar':
         this.routerPath.navigate(['/ingrediente/editar/' + evento.datos.id]);
         break;
+      case 'detalle':
+        this.routerPath.navigate(['/ingrediente/detalle/' + evento.datos.id]);
+        break;
       case 'eliminar':
         this.ingredienteSeleccionado = evento.datos;
         break;

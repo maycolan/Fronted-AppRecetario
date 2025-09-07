@@ -6,6 +6,7 @@ import { IngredienteListaComponent } from './ingrediente-lista/ingrediente-lista
 import { IngredienteCrearComponent } from './ingrediente-crear/ingrediente-crear.component';
 import { IngredienteEditarComponent } from './ingrediente-editar/ingrediente-editar.component';
 import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
+import { IngredienteDetalleComponent } from './ingrediente-detalle/ingrediente-detalle.component';
 
 @NgModule({
   imports: [
@@ -17,7 +18,8 @@ import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
   declarations: [
     IngredienteListaComponent,
     IngredienteCrearComponent,
-    IngredienteEditarComponent
+    IngredienteEditarComponent,
+    IngredienteDetalleComponent
   ],
   exports: [
     IngredienteListaComponent,

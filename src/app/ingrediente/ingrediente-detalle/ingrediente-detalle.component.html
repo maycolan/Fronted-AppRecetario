@@ -1,0 +1,42 @@
+<h3>Detalle del ingrediente: {{ingrediente?.nombre}}</h3>
+
+<table class="table table-bordered">
+  <tbody>
+    <tr>
+      <th style="text-align: right;">Código:</th>
+      <td>{{ingrediente?.id}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: right;">Unidad de medida:</th>
+      <td>{{ingrediente?.unidad}}</td>
+    </tr>
+    <tr *ngIf="ingrediente?.mejor_proveedor">
+      <th style="text-align: right;">Mejor proveedor:</th>
+      <td>{{ingrediente.mejor_proveedor.nombre}} - ${{ingrediente.mejor_precio}}</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5>Proveedores que venden este ingrediente</h5>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Proveedor</th>
+      <th>Teléfono</th>
+      <th>Correo</th>
+      <th>Dirección</th>
+      <th>Precio</th>
+      <th>Calificación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let pi of listaProveedores">
+      <td>{{pi.proveedor.nombre}}</td>
+      <td>{{pi.proveedor.telefono}}</td>
+      <td>{{pi.proveedor.correo}}</td>
+      <td>{{pi.proveedor.direccion}}</td>
+      <td>${{pi.precio}}</td>
+      <td>{{pi.proveedor.calificacion}}</td>
+    </tr>
+  </tbody>
+</table>

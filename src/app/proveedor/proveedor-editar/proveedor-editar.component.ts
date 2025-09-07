@@ -31,34 +31,47 @@ export class ProveedorEditarComponent implements OnInit {
   ngOnInit() {
     const idProveedor = parseInt(this.router.snapshot.params['id']);
 
+    // Inicializamos el formulario vacío
+    this.ingredientesSubForm = this.formBuilder.array([]);
+    this.proveedorForm = this.formBuilder.group({
+      id: [0],
+      nombre: ['', Validators.required],
+      cedula: ['', Validators.required],
+      telefono: ['', Validators.required],
+      correo: ['', Validators.required],
+      direccion: ['', Validators.required],
+      calificacion: [1, Validators.required],
+      ingredientes: this.ingredientesSubForm,
+    });
+
+    // Traemos los ingredientes disponibles
     this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
       this.listaIngredientes = ingredientes;
+    });
 
-      this.proveedorService.darProveedor(idProveedor).subscribe((proveedor) => {
-        this.proveedor = proveedor;
-        this.ingredientesSubForm = this.formBuilder.array([]);
+    // Traemos los datos del proveedor
+    this.proveedorService.darProveedor(idProveedor).subscribe((proveedor) => {
+      this.proveedor = proveedor;
 
-        for (var proveedorIngrediente of this.proveedor.ingredientes) {
-          this.adicionarElemento(
-            proveedorIngrediente.id,
-            proveedorIngrediente.ingrediente.id,
-            proveedorIngrediente.precio
-          );
-        }
-
-        this.proveedorForm = this.formBuilder.group({
-          id: [this.proveedor.id],
-          nombre: [this.proveedor.nombre, Validators.required],
-          cedula: [this.proveedor.cedula, Validators.required],
-          telefono: [this.proveedor.telefono, Validators.required],
-          correo: [this.proveedor.correo, Validators.required],
-          direccion: [this.proveedor.direccion, Validators.required],
-          calificacion: [this.proveedor.calificacion, Validators.required],
-          ingredientes: this.ingredientesSubForm,
-        });
+      // Actualizamos los valores del formulario
+      this.proveedorForm.patchValue({
+        id: proveedor.id,
+        nombre: proveedor.nombre,
+        cedula: proveedor.cedula,
+        telefono: proveedor.telefono,
+        correo: proveedor.correo,
+        direccion: proveedor.direccion,
+        calificacion: proveedor.calificacion,
       });
+
+      // Limpiamos el FormArray y agregamos los ingredientes
+      this.ingredientesSubForm.clear();
+      for (const pi of proveedor.ingredientes) {
+        this.adicionarElemento(pi.id, pi.ingrediente.id, pi.precio);
+      }
     });
   }
+
 
   editarProveedor(cambioProveedor: Proveedor): void {
     console.log(cambioProveedor);
@@ -91,12 +104,13 @@ export class ProveedorEditarComponent implements OnInit {
 
   adicionarElemento(id: number, idIngrediente: number, precio: number): void {
     const filaNueva = this.formBuilder.group({
-      id: [id, Validators.required],
-      precio: [Number(precio), Validators.required],
-      idIngrediente: [idIngrediente, Validators.required],
+      id: [id],
+      precio: [precio ?? null, Validators.required],
+      idIngrediente: [idIngrediente ?? null, Validators.required],
     });
     this.ingredientesSubForm.push(filaNueva);
   }
+
 
   cancelarProveedor(): void {
     this.routerPath.navigate(['/proveedores']);
@@ -104,12 +118,13 @@ export class ProveedorEditarComponent implements OnInit {
 
   adicionarIngrediente(): void {
     const filaNueva = this.formBuilder.group({
-      id: [0, Validators.required],
-      precio: [0, Validators.required],
-      idIngrediente: [0, Validators.required],
+      id: [0],
+      precio: [null, Validators.required],
+      idIngrediente: [null, Validators.required],
     });
     this.ingredientesSubForm.push(filaNueva);
   }
+
 
   eliminarIngrediente(index: number): void {
     this.ingredientesSubForm.removeAt(index);

@@ -8,6 +8,7 @@ import { RecetaEditarComponent } from './receta/receta-editar/receta-editar.comp
 import { IngredienteListaComponent } from './ingrediente/ingrediente-lista/ingrediente-lista.component';
 import { IngredienteCrearComponent } from './ingrediente/ingrediente-crear/ingrediente-crear.component';
 import { IngredienteEditarComponent } from './ingrediente/ingrediente-editar/ingrediente-editar.component';
+import { IngredienteDetalleComponent } from './ingrediente/ingrediente-detalle/ingrediente-detalle.component';
 import { MenuListaComponent } from './menu/menu-lista/menu-lista.component';
 import { MenuCrearComponent } from './menu/menu-crear/menu-crear.component';
 import { MenuEditarComponent } from './menu/menu-editar/menu-editar.component';
@@ -57,6 +58,11 @@ const routes: Routes = [
     path: 'ingrediente/editar/:id',
     component: IngredienteEditarComponent,
     pathMatch: 'full',
+  },
+  {
+    path: 'ingrediente/detalle/:id',
+    component: IngredienteDetalleComponent,
+    pathMatch: 'full'
   },
   {
     path: 'proveedores',
