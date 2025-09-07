@@ -6,6 +6,7 @@ import { RestauranteEditarComponent } from './restaurante-editar/restaurante-edi
 import { EncabezadoAppModule } from '../encabezado-app/encabezado-app.module';
 import { TablaAppModule } from '../tabla-app/tabla-app.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RestauranteDetalleComponent } from './restaurante-detalle/restaurante-detalle.component';
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     RestauranteCrearComponent,
     RestauranteListarComponent,
     RestauranteEditarComponent,
+    RestauranteDetalleComponent,
   ],
 })
 export class RestauranteModule {}

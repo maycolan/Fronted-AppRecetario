@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import {
-  AccionTabla,
   ColumnaConfig,
 } from '../../tabla-app/tabla/tabla.component';
 import { Restaurante } from '../restaurante';
@@ -49,17 +48,11 @@ export class RestauranteListarComponent implements OnInit {
     });
   }
 
-  manejarAccion(evento: AccionTabla): void {
-    switch (evento.accion) {
-      case 'crear':
-        this.routerPath.navigate(['/restaurante/crear']);
-        break;
-      case 'editar':
-        this.routerPath.navigate(['/restaurante/editar', evento.datos.id]);
-        break;
-      case 'eliminar':
-        this.restauranteSeleccionado = evento.datos;
-        break;
-    }
+  crearRestaurante() {
+    this.routerPath.navigate(['/restaurante/crear']);
+  }
+
+  verRestaurante(id: string): void {
+    this.routerPath.navigate(['/restaurante/detalle', id]);
   }
 }

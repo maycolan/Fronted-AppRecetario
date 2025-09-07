@@ -11,8 +11,9 @@ import { Restaurante } from '../restaurante';
   styleUrls: ['./restaurante-editar.component.css'],
 })
 export class RestauranteEditarComponent implements OnInit {
-  restaurante: Restaurante;
+  restaurante!: Restaurante;
   restauranteForm: FormGroup = {} as FormGroup;
+
   tiposComida: string[] = [
     'Colombiana',
     'Italiana',
@@ -37,23 +38,35 @@ export class RestauranteEditarComponent implements OnInit {
   ngOnInit() {
     const idRestaurante = parseInt(this.route.snapshot.params['id']);
 
-    this.restauranteService
-      .darRestaurante(idRestaurante)
-      .subscribe((restaurante) => {
+    // Inicializamos el formulario vacío
+    this.restauranteForm = this.formBuilder.group({
+      id: [0],
+      nombre: ['', Validators.required],
+      direccion: ['', Validators.required],
+      telefono: ['', Validators.required],
+      horario_atencion: ['', Validators.required],
+      tipo_comida: ['', Validators.required],
+    });
+
+    // Traemos los datos del restaurante
+    this.restauranteService.darRestaurante(idRestaurante).subscribe({
+      next: (restaurante) => {
         this.restaurante = restaurante;
 
-        this.restauranteForm = this.formBuilder.group({
-          id: [this.restaurante.id],
-          nombre: [this.restaurante.nombre, Validators.required],
-          direccion: [this.restaurante.direccion, Validators.required],
-          telefono: [this.restaurante.telefono, Validators.required],
-          horario_atencion: [
-            this.restaurante.horario_atencion,
-            Validators.required,
-          ],
-          tipo_comida: [this.restaurante.tipo_comida, Validators.required],
+        // Actualizamos los valores del formulario
+        this.restauranteForm.patchValue({
+          id: restaurante.id,
+          nombre: restaurante.nombre,
+          direccion: restaurante.direccion,
+          telefono: restaurante.telefono,
+          horario_atencion: restaurante.horario_atencion,
+          tipo_comida: restaurante.tipo_comida,
         });
-      });
+      },
+      error: () => {
+        this.toastr.error('Error al cargar el restaurante', 'Error');
+      },
+    });
   }
 
   editarRestaurante(cambioRestaurante: Restaurante): void {

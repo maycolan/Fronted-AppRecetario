@@ -21,6 +21,7 @@ import { ListarReportesComponent } from './reportes/listar-reportes/listar-repor
 import { RestauranteListarComponent } from './restaurante/restaurante-listar/restaurante-listar.component';
 import { RestauranteCrearComponent } from './restaurante/restaurante-crear/restaurante-crear.component';
 import { RestauranteEditarComponent } from './restaurante/restaurante-editar/restaurante-editar.component';
+import { RestauranteDetalleComponent } from './restaurante/restaurante-detalle/restaurante-detalle.component';
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
@@ -98,6 +99,11 @@ const routes: Routes = [
   {
     path: 'restaurante/editar/:id',
     component: RestauranteEditarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'restaurante/detalle/:id',
+    component: RestauranteDetalleComponent,
     pathMatch: 'full',
   },
 ];
