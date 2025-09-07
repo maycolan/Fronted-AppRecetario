@@ -1,43 +1,51 @@
 <app-encabezado></app-encabezado>
-<h3>
-  Nuevo ingrediente
-</h3>
 
-<form
- [formGroup]="ingredienteForm"
- (ngSubmit)="!ingredienteForm.invalid && crearIngrediente(ingredienteForm.value)"
->
-  <div class="row">
-    <div class="col col-6">
-      <!--Nombre-->
-      <div class="form-group mx-sm-3 mb-2">
-        <label for="nombre">Nombre</label>
-        <input
-          novalidate
-          id="nombre"
-          class="form-control"
-          formControlName="nombre"
-          placeholder="Nombre"
-        />
-        <div
-          class="alert alert-danger alert-dismissible fade show"
-          *ngIf="
-            ingredienteForm.get('nombre')!.hasError('required') &&
-            ingredienteForm.get('nombre')!.touched
-          "
-        >
-          Contenido requerido
-        </div>
-        <div
-          class="alert alert-danger alert-dismissible fade show"
-          *ngIf="ingredienteForm.get('nombre')!.hasError('minlength')"
-        >
-          El contenido es muy corto, debe tener al menos dos caracteres.
-        </div>
+<div class="ingrediente-container">
+  <h2 class="titulo">Agregar ingrediente</h2>
+
+  <form
+    [formGroup]="ingredienteForm"
+    (ngSubmit)="!ingredienteForm.invalid && crearIngrediente(ingredienteForm.value)"
+    class="formulario"
+  >
+    <div class="form-group">
+      <label for="nombre">Nombre del ingrediente</label>
+      <input
+        id="nombre"
+        class="form-control"
+        formControlName="nombre"
+        placeholder="Nombre"
+      />
+      <div
+        class="alert alert-danger"
+        *ngIf="ingredienteForm.get('nombre')!.hasError('required') && ingredienteForm.get('nombre')!.touched"
+      >
+        Contenido requerido
+      </div>
+      <div
+        class="alert alert-danger"
+        *ngIf="ingredienteForm.get('nombre')!.hasError('minlength')"
+      >
+        Mínimo dos caracteres
       </div>
     </div>
-  </div>
 
-  <button type="submit" class="btn btn-primary" [disabled]="!ingredienteForm.valid">Crear</button>&nbsp;
-  <button type="button" class="btn btn-danger ml-3" (click)="cancelarIngrediente()">Cancelar</button>
-</form>
+    <!-- Botones -->
+    <div class="botones mt-3">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="!ingredienteForm.valid"
+      >
+        Agregar
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger ml-2"
+        (click)="cancelarIngrediente()"
+      >
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

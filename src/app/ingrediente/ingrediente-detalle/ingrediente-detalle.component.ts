@@ -7,7 +7,7 @@ import { ProveedorIngrediente } from 'src/app/proveedor-ingrediente/proveedor-in
 @Component({
   selector: 'app-ingrediente-detalle',
   templateUrl: './ingrediente-detalle.component.html',
-  styleUrls: ['./ingrediente-detalle.component.css']
+  styleUrls: ['./ingrediente-detalle.component.css'],
 })
 export class IngredienteDetalleComponent implements OnInit {
   ingrediente!: Ingrediente;
@@ -26,10 +26,18 @@ export class IngredienteDetalleComponent implements OnInit {
         ...ing,
         total_cantidad: ing.total_cantidad ?? 0,
         mejor_proveedor: ing.mejor_proveedor ?? null,
-        mejor_precio: ing.mejor_precio ?? null  
+        mejor_precio: ing.mejor_precio ?? null,
       };
 
       this.listaProveedores = ing.proveedores ?? [];
     });
+  }
+
+
+  getColor(calificacion: number | string | null | undefined): string {
+    const n = Number(calificacion);
+    if (isNaN(n)) return 'c3';
+    const v = Math.max(1, Math.min(5, Math.round(n)));
+    return `c${v}`;
   }
 }
