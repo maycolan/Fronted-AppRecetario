@@ -86,9 +86,10 @@ describe('ReportesService', () => {
       'Calle 1',
       5
     );
-    const ingrediente = new Ingrediente(1, 'Harina', 'kg', 10, proveedor);
+    const ingrediente = new Ingrediente(1, 'Harina', 10, proveedor);
+
     const mockResponse: ProveedorIngrediente[] = [
-      new ProveedorIngrediente(1, 10, ingrediente, proveedor),
+      new ProveedorIngrediente(1, 10, 10, ingrediente, proveedor), 
     ];
 
     service.darIngredientesProveedores().subscribe((res) => {

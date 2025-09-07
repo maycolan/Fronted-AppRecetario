@@ -19,13 +19,13 @@ export class IngredienteListaComponent implements OnInit {
 
   columnasTabla: ColumnaConfig[] = [
     { campo: 'nombre', encabezado: 'Ingrediente', ordenable: true },
-    { campo: 'unidad', encabezado: 'Unidad' },
     { campo: 'mejor_precio', encabezado: 'Precio', ordenable: true },
     {
       campo: 'mejor_proveedor_nombre',
       encabezado: 'Proveedor',
       ordenable: true,
     },
+    { campo: 'total_cantidad', encabezado: 'Cantidad total', ordenable: true }, 
     {
       campo: 'accion',
       encabezado: 'Acciones',
@@ -46,6 +46,7 @@ export class IngredienteListaComponent implements OnInit {
       this.ingredientes = ingredientes.map((ing) => ({
         ...ing,
         mejor_proveedor_nombre: ing.mejor_proveedor?.nombre ?? '',
+        total_cantidad: ing.total_cantidad ?? 0, 
       }));
     });
   }

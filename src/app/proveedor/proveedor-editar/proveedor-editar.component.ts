@@ -6,7 +6,6 @@ import { ProveedorService } from '../proveedor.service';
 import { Proveedor } from '../proveedor';
 import { Ingrediente } from 'src/app/ingrediente/ingrediente';
 import { IngredienteService } from 'src/app/ingrediente/ingrediente.service';
-import { ProveedorIngrediente } from 'src/app/proveedor-ingrediente/proveedor-ingrediente';
 
 @Component({
   selector: 'app-proveedor-editar',
@@ -67,16 +66,15 @@ export class ProveedorEditarComponent implements OnInit {
       // Limpiamos el FormArray y agregamos los ingredientes
       this.ingredientesSubForm.clear();
       for (const pi of proveedor.ingredientes) {
-        this.adicionarElemento(pi.id, pi.ingrediente.id, pi.precio);
+        this.adicionarElemento(pi.id, pi.ingrediente.id, pi.precio, pi.cantidad);
       }
     });
   }
 
-
   editarProveedor(cambioProveedor: Proveedor): void {
     console.log(cambioProveedor);
     this.proveedorService.editarProveedor(cambioProveedor).subscribe(
-      (proveedor) => {
+      () => {
         this.toastr.success(
           'El proveedor ha sido editado exitosamente',
           'Edición de proveedor'
@@ -102,15 +100,20 @@ export class ProveedorEditarComponent implements OnInit {
     );
   }
 
-  adicionarElemento(id: number, idIngrediente: number, precio: number): void {
+  adicionarElemento(
+    id: number,
+    idIngrediente: number,
+    precio: number,
+    cantidad: number
+  ): void {
     const filaNueva = this.formBuilder.group({
       id: [id],
       precio: [precio ?? null, Validators.required],
+      cantidad: [cantidad ?? null, [Validators.required, Validators.min(1)]],
       idIngrediente: [idIngrediente ?? null, Validators.required],
     });
     this.ingredientesSubForm.push(filaNueva);
   }
-
 
   cancelarProveedor(): void {
     this.routerPath.navigate(['/proveedores']);
@@ -120,11 +123,11 @@ export class ProveedorEditarComponent implements OnInit {
     const filaNueva = this.formBuilder.group({
       id: [0],
       precio: [null, Validators.required],
+      cantidad: [null, [Validators.required, Validators.min(1)]],
       idIngrediente: [null, Validators.required],
     });
     this.ingredientesSubForm.push(filaNueva);
   }
-
 
   eliminarIngrediente(index: number): void {
     this.ingredientesSubForm.removeAt(index);

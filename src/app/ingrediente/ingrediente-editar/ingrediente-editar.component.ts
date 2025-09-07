@@ -30,7 +30,6 @@ export class IngredienteEditarComponent implements OnInit {
       this.ingredienteForm = this.formBuilder.group({
         id: [this.ingrediente.id, []],
         nombre: [this.ingrediente.nombre, [Validators.required, Validators.minLength(2)]],
-        unidad: [this.ingrediente.unidad, [Validators.required, Validators.minLength(2)]],
         });
     });
   }

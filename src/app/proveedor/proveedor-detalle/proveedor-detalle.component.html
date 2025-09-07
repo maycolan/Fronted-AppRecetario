@@ -32,12 +32,14 @@
     <tr>
       <th>Ingrediente</th>
       <th>Precio</th>
+      <th>Cantidad</th>
     </tr>
   </thead>
   <tbody>
     <tr *ngFor="let ingProv of proveedor?.ingredientes">
       <td>{{ingProv.ingrediente.nombre}}</td>
       <td style="text-align: center;">{{ingProv.precio | number:'1.2-2'}}</td>
+      <td style="text-align: center;">{{ingProv.cantidad}}</td>
     </tr>
   </tbody>
 </table>

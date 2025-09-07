@@ -56,7 +56,6 @@
     <tr *ngFor="let recetaIngrediente of recetaDetalle.ingredientes">
       <td>{{recetaIngrediente.ingrediente.nombre}}</td>
       <td>{{recetaIngrediente.cantidad * factor | number:'1.2-2'}}</td>
-      <td style="text-align: center;">{{recetaIngrediente.ingrediente.unidad}}</td>
     </tr>
   </tbody>
 </table>

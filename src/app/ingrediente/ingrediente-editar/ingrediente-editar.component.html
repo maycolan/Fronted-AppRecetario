@@ -35,33 +35,6 @@
           El contenido es muy corto, debe tener al menos dos caracteres.
         </div>
       </div>
-
-      <!--Unidad-->
-      <div class="form-group mx-sm-3 mb-2">
-        <label for="apellido">Unidad</label>
-        <input
-          novalidate
-          id="unidad"
-          class="form-control"
-          formControlName="unidad"
-          placeholder="Unidad de medida"
-        />
-        <div
-          class="alert alert-danger alert-dismissible fade show"
-          *ngIf="
-            ingredienteForm.get('unidad')!.hasError('required') &&
-            ingredienteForm.get('unidad')!.touched
-          "
-        >
-          Contenido requerido
-        </div>
-        <div
-          class="alert alert-danger alert-dismissible fade show"
-          *ngIf="ingredienteForm.get('unidad')!.hasError('minlength')"
-        >
-          El contenido es muy corto, debe tener al menos dos caracteres.
-        </div>
-      </div>
     </div>
   </div>
 

@@ -32,14 +32,16 @@ describe('TablaIngredientexproveedorComponent', () => {
     4
   );
 
-  const ingrediente1 = new Ingrediente(1, 'Harina', 'kg', 10, proveedor1);
-  const ingrediente2 = new Ingrediente(2, 'Huevos', 'docena', 20, proveedor2);
-  const ingrediente3 = new Ingrediente(3, 'Fresas', 'kg', 5, proveedor2);
+  // Ingredientes (sin unidad, solo id, nombre, cantidad, proveedor)
+  const ingrediente1 = new Ingrediente(1, 'Harina', 10, proveedor1);
+  const ingrediente2 = new Ingrediente(2, 'Huevos', 20, proveedor2);
+  const ingrediente3 = new Ingrediente(3, 'Fresas', 5, proveedor2);
 
+  // ProveedorIngrediente (id, precio, cantidad, ingrediente, proveedor)
   const mockIngredientesProveedores: ProveedorIngrediente[] = [
-    new ProveedorIngrediente(1, 10, ingrediente1, proveedor1),
-    new ProveedorIngrediente(2, 20, ingrediente2, proveedor2),
-    new ProveedorIngrediente(3, 5, ingrediente3, proveedor2),
+    new ProveedorIngrediente(1, 10, 10, ingrediente1, proveedor1),
+    new ProveedorIngrediente(2, 20, 20, ingrediente2, proveedor2),
+    new ProveedorIngrediente(3, 5, 5, ingrediente3, proveedor2),
   ];
 
   beforeEach(async () => {

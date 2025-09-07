@@ -1,18 +1,14 @@
-<h3>Detalle del ingrediente: {{ingrediente?.nombre}}</h3>
+<h3>Detalle del ingrediente: {{ ingrediente?.nombre }}</h3>
 
 <table class="table table-bordered">
   <tbody>
-    <tr>
-      <th style="text-align: right;">Código:</th>
-      <td>{{ingrediente?.id}}</td>
-    </tr>
-    <tr>
-      <th style="text-align: right;">Unidad de medida:</th>
-      <td>{{ingrediente?.unidad}}</td>
-    </tr>
     <tr *ngIf="ingrediente?.mejor_proveedor">
       <th style="text-align: right;">Mejor proveedor:</th>
-      <td>{{ingrediente.mejor_proveedor.nombre}} - ${{ingrediente.mejor_precio}}</td>
+      <td>{{ ingrediente.mejor_proveedor.nombre }} - ${{ ingrediente.mejor_precio }}</td>
+    </tr>
+    <tr>
+      <th style="text-align: right;">Cantidad total:</th>
+      <td>{{ ingrediente?.total_cantidad }}</td>
     </tr>
   </tbody>
 </table>
@@ -25,18 +21,20 @@
       <th>Teléfono</th>
       <th>Correo</th>
       <th>Dirección</th>
-      <th>Precio</th>
+      <th>Precio/unidad</th>
+      <th>Cantidad</th>
       <th>Calificación</th>
     </tr>
   </thead>
   <tbody>
     <tr *ngFor="let pi of listaProveedores">
-      <td>{{pi.proveedor.nombre}}</td>
-      <td>{{pi.proveedor.telefono}}</td>
-      <td>{{pi.proveedor.correo}}</td>
-      <td>{{pi.proveedor.direccion}}</td>
-      <td>${{pi.precio}}</td>
-      <td>{{pi.proveedor.calificacion}}</td>
+      <td>{{ pi.proveedor.nombre }}</td>
+      <td>{{ pi.proveedor.telefono }}</td>
+      <td>{{ pi.proveedor.correo }}</td>
+      <td>{{ pi.proveedor.direccion }}</td>
+      <td>${{ pi.precio }}</td>
+      <td>{{ pi.cantidad }}</td>
+      <td>{{ pi.proveedor.calificacion }}</td>
     </tr>
   </tbody>
 </table>

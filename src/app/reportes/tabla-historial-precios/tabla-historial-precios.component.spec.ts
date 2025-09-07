@@ -33,25 +33,25 @@ describe('TablaHistorialPreciosComponent', () => {
     4
   );
 
-  const ingrediente1 = new Ingrediente(1, 'Harina', 'kg', 2, proveedor1);
-  const ingrediente2 = new Ingrediente(2, 'Huevos', 'docena', 20, proveedor2);
-  const ingrediente3 = new Ingrediente(3, 'Fresas', 'kg', 4, proveedor2);
+  const ingrediente1 = new Ingrediente(1, 'Harina', 2, proveedor1);
+  const ingrediente2 = new Ingrediente(2, 'Huevos', 20, proveedor2);
+  const ingrediente3 = new Ingrediente(3, 'Fresas', 4, proveedor2);
 
   const mockHistorial: IngredienteProveedorHistorial[] = [
     new IngredienteProveedorHistorial(
       '2025-09-05T05:22:31',
       '2',
-      new ProveedorIngrediente(1, 2, ingrediente1, proveedor1)
+      new ProveedorIngrediente(1, 2, 2, ingrediente1, proveedor1)
     ),
     new IngredienteProveedorHistorial(
       '2025-09-05T07:38:15',
       '20',
-      new ProveedorIngrediente(2, 20, ingrediente2, proveedor2)
+      new ProveedorIngrediente(2, 20, 20, ingrediente2, proveedor2)
     ),
     new IngredienteProveedorHistorial(
       '2025-09-05T19:16:13',
       '4',
-      new ProveedorIngrediente(3, 4, ingrediente3, proveedor2)
+      new ProveedorIngrediente(3, 4, 4, ingrediente3, proveedor2)
     ),
   ];
 
