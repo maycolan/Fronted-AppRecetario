@@ -17,6 +17,9 @@ import { ProveedorEditarComponent } from './proveedor/proveedor-editar/proveedor
 import { ProveedorDetalleComponent } from './proveedor/proveedor-detalle/proveedor-detalle.component';
 import { MenuDetalleComponent } from './menu/menu-detalle/menu-detalle.component';
 import { ListarReportesComponent } from './reportes/listar-reportes/listar-reportes.component';
+import { RestauranteListarComponent } from './restaurante/restaurante-listar/restaurante-listar.component';
+import { RestauranteCrearComponent } from './restaurante/restaurante-crear/restaurante-crear.component';
+import { RestauranteEditarComponent } from './restaurante/restaurante-editar/restaurante-editar.component';
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
@@ -76,6 +79,21 @@ const routes: Routes = [
     pathMatch: 'full',
   },
   { path: 'reportes', component: ListarReportesComponent, pathMatch: 'full' },
+  {
+    path: 'restaurantes',
+    component: RestauranteListarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'restaurante/crear',
+    component: RestauranteCrearComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'restaurante/editar/:id',
+    component: RestauranteEditarComponent,
+    pathMatch: 'full',
+  },
 ];
 
 @NgModule({
