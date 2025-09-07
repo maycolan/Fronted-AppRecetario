@@ -36,7 +36,8 @@ describe('IngredienteEditarComponent', () => {
 
     component.ingredienteForm = new FormGroup({
       nombre: new FormControl('test'),
-      unidad: new FormControl('u')
+      unidad: new FormControl('u'),
+      proveedorId: new FormControl(1),
     });
 
     fixture.detectChanges();

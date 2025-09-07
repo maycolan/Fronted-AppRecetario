@@ -101,7 +101,7 @@
           <div [formGroupName]="i" class="ingrediente-linea">
             <select formControlName="idIngrediente" class="form-control">
               <option [ngValue]="null" disabled>Elegir ingrediente</option>
-              <option *ngFor="let ingrediente of listaIngredientes" [ngValue]="ingrediente.id">
+              <option *ngFor="let ingrediente of getIngredientesDisponibles(i)" [ngValue]="ingrediente.id">
                 {{ ingrediente.nombre }}
               </option>
             </select>

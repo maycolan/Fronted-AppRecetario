@@ -132,4 +132,19 @@ export class ProveedorEditarComponent implements OnInit {
   eliminarIngrediente(index: number): void {
     this.ingredientesSubForm.removeAt(index);
   }
+
+  getIngredientesDisponibles(index: number): Ingrediente[] {
+  if (!this.listaIngredientes) return [];
+
+  // Ingredientes ya seleccionados en el formulario
+  const seleccionados = this.ingredientesSubForm.controls
+    .map((ctrl, i) => (i !== index ? ctrl.get('idIngrediente')?.value : null))
+    .filter((id) => id !== null);
+
+  // Filtrar los que no están seleccionados
+  return this.listaIngredientes.filter(
+    (ing) => !seleccionados.includes(ing.id)
+  );
+}
+
 }

@@ -30,6 +30,38 @@
       </div>
     </div>
 
+    <div class="form-group">
+      <label for="proveedor">Proveedor</label>
+
+      <select
+        id="proveedor"
+        class="form-control"
+        formControlName="proveedorId"
+      >
+        <option value="">Seleccione un proveedor</option>
+        <option *ngFor="let prov of proveedores" [value]="prov.id">
+          {{ prov.nombre }} 
+        </option>
+      </select>
+
+      <div class="mt-2 text-center">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-success"
+          (click)="seleccionarMasBarato()"
+        >
+          Elegir más barato
+        </button>
+      </div>
+
+      <div
+        class="alert alert-danger"
+        *ngIf="ingredienteForm.get('proveedorId')!.hasError('required') && ingredienteForm.get('proveedorId')!.touched"
+      >
+        Debe seleccionar un proveedor
+      </div>
+    </div>
+
     <!-- Botones -->
     <div class="botones mt-4">
       <button
