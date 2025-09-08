@@ -8,6 +8,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { ToastrModule } from 'ngx-toastr';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { EncabezadoComponent } from 'src/app/encabezado-app/encabezado/encabezado.component';
+import { TablaAppModule } from 'src/app/tabla-app/tabla-app.module';
 
 describe('RecetaListaComponent', () => {
   let component: RecetaListaComponent;
@@ -21,6 +22,7 @@ describe('RecetaListaComponent', () => {
         RouterTestingModule,
         BrowserAnimationsModule,
         ToastrModule.forRoot(),
+        TablaAppModule
       ]
     })
     .compileComponents();

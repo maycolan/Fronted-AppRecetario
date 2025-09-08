@@ -11,11 +11,15 @@ import { UsuarioModule } from './usuario/usuario.module';
 import { RecetaModule } from './receta/receta.module';
 import { IngredienteModule } from './ingrediente/ingrediente.module';
 import { RecetaIngredienteModule } from './receta-ingrediente/receta-ingrediente.module';
+import { MenuModule } from './menu/menu.module';
+import { Proveedor } from './proveedor/proveedor';
+import { ProveedorModule } from './proveedor/proveedor.module';
+import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor-ingrediente.component';
+import { ReportesModule } from './reportes/reportes.module';
+import { RestauranteModule } from './restaurante/restaurante.module';
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -24,16 +28,20 @@ import { RecetaIngredienteModule } from './receta-ingrediente/receta-ingrediente
     ReactiveFormsModule,
     UsuarioModule,
     RecetaModule,
+    MenuModule,
     IngredienteModule,
     RecetaIngredienteModule,
+    ProveedorModule,
+    ReportesModule,
+    RestauranteModule,
     ToastrModule.forRoot({
       timeOut: 7000,
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
     }),
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

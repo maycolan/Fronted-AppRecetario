@@ -1,6 +1,6 @@
 <app-encabezado></app-encabezado>
 <h3>
-  Editar receta: {{receta.nombre}}
+  Editar receta: {{receta?.nombre}}
 </h3>
 
 <form
@@ -129,7 +129,7 @@
                       class="form-control"
                       >
                       <option [ngValue]="null" disabled>Elegir ingrediente</option>
-                      <option *ngFor="let ingrediente of listaIngredientes" [ngValue]="ingrediente.id">{{ingrediente.nombre}} ({{ingrediente.unidad}})</option>
+                      <option *ngFor="let ingrediente of listaIngredientes" [ngValue]="ingrediente.id">{{ingrediente.nombre}}</option>
                       </select>
                       <div
                       class="alert alert-danger alert-dismissible fade show"

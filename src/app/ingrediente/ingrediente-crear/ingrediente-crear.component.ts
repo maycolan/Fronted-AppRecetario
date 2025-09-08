@@ -24,31 +24,32 @@ export class IngredienteCrearComponent implements OnInit {
   ngOnInit() {
     this.ingredienteForm = this.formBuilder.group({
       nombre: ["", [Validators.required, Validators.minLength(2)]],
-      unidad: ["", [Validators.required, Validators.minLength(2)]],
-      costo: ["", Validators.required],
-      calorias: ["", Validators.required],
-      sitio: ["", [Validators.required, Validators.minLength(2)]]
     });
   }
 
   crearIngrediente(ingrediente: Ingrediente): void {
-    this.ingredienteService.crearIngrediente(ingrediente).subscribe((ingrediente) => {
-      this.toastr.success("Confirmation", "Registro creado")
-      this.ingredienteForm.reset();
-      this.routerPath.navigate(['/ingredientes/']);
-    },
-    error => {
-      if (error.statusText === "UNAUTHORIZED") {
-        this.toastr.error("Error","Su sesión ha caducado, por favor vuelva a iniciar sesión.")
+    this.ingredienteService.crearIngrediente(ingrediente).subscribe(
+      (ingrediente) => {
+        this.toastr.success("Confirmación", "Ingrediente creado");
+        this.ingredienteForm.reset();
+        this.routerPath.navigate(['/ingredientes/']);
+      },
+      error => {
+        if (error.status === 400 && error.error.mensaje === "El ingrediente ya existe") {
+          // Aquí mostramos un mensaje bonito si ya existe el ingrediente
+          this.toastr.warning("Advertencia", "Ese ingrediente ya existe.");
+        }
+        else if (error.statusText === "UNAUTHORIZED") {
+          this.toastr.error("Error", "Su sesión ha caducado, por favor vuelva a iniciar sesión.");
+        }
+        else if (error.statusText === "UNPROCESSABLE ENTITY") {
+          this.toastr.error("Error", "No hemos podido identificarlo, por favor vuelva a iniciar sesión.");
+        }
+        else {
+          this.toastr.error("Error", "Ha ocurrido un error. " + error.message);
+        }
       }
-      else if (error.statusText === "UNPROCESSABLE ENTITY") {
-        this.toastr.error("Error","No hemos podido identificarlo, por favor vuelva a iniciar sesión.")
-      }
-      else {
-        this.toastr.error("Error","Ha ocurrido un error. " + error.message)
-      }
-    })
-
+    );
   }
 
   cancelarIngrediente(): void {

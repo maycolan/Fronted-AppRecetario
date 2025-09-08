@@ -1,0 +1,28 @@
+<app-encabezado></app-encabezado>
+
+<div class="detalle-restaurante" *ngIf="restaurante">
+  <!-- Información del restaurante -->
+  <div class="info">
+    <h1 class="nombre">{{ restaurante.nombre }}</h1>
+
+    <p><strong>Dirección:</strong> {{ restaurante.direccion }}</p>
+
+    <p><strong>Horario de atención:</strong></p>
+    <p class="horario">{{ restaurante.horario_atencion }}</p>
+
+    <p><strong>Tipo de comida:</strong> {{ restaurante.tipo_comida }}</p>
+
+    <p><strong>Teléfono:</strong> {{ restaurante.telefono }}</p>
+
+
+    <div class="acciones">
+      <button class="btn editar" (click)="editarRestaurante()">Editar</button>
+    </div>
+  </div>
+
+  <!-- Imagen del restaurante -->
+  <div class="imagen">
+    <!-- Aquí irá la imagen cuando se realicen los cambios en el backend -->
+    <div class="placeholder">Imagen del restaurante</div>
+  </div>
+</div>

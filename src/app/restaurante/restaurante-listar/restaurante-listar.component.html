@@ -1,0 +1,28 @@
+<app-encabezado></app-encabezado>
+
+<div class="restaurantes-container">
+  <!-- Encabezado -->
+  <div class="header">
+    <div>
+      <h2 class="titulo">Restaurantes</h2>
+      <p class="subtitulo">Selecciona el restaurante que deseas administrar</p>
+    </div>
+    <button class="btn-crear" (click)="crearRestaurante()">
+      Crear Restaurante
+    </button>
+  </div>
+
+  <!-- Lista de restaurantes -->
+  <div class="restaurantes-grid">
+    <div
+      class="restaurante-card"
+      *ngFor="let restaurante of restaurantes"
+      (click)="verRestaurante(restaurante.id)"
+      style="cursor: pointer"
+    >
+      <div class="imagen-placeholder"></div>
+      <h3 class="nombre">{{ restaurante.nombre }}</h3>
+      <p class="direccion">{{ restaurante.direccion }}</p>
+    </div>
+  </div>
+</div>
