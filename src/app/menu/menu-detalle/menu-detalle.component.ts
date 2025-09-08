@@ -4,7 +4,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MenuService } from '../menu.service';
 import { RecetaService } from 'src/app/receta/receta.service';
 import { Receta } from 'src/app/receta/receta';
-import { AccionTabla, ColumnaConfig } from 'src/app/tabla-app/tabla/tabla.component';
+import {
+  AccionTabla,
+  ColumnaConfig,
+} from 'src/app/tabla-app/tabla/tabla.component';
 
 /**
  * MenuDetalleComponent
@@ -14,7 +17,7 @@ import { AccionTabla, ColumnaConfig } from 'src/app/tabla-app/tabla/tabla.compon
 @Component({
   selector: 'app-menu-detalle',
   templateUrl: './menu-detalle.component.html',
-  styleUrls: ['./menu-detalle.component.css']
+  styleUrls: ['./menu-detalle.component.css'],
 })
 export class MenuDetalleComponent implements OnInit {
   /** Formulario reactivo para almacenar los datos del menú */
@@ -30,7 +33,12 @@ export class MenuDetalleComponent implements OnInit {
   /** Configuración de columnas para la tabla de recetas */
   columnasRecetas: ColumnaConfig[] = [
     { campo: 'nombreReceta', encabezado: 'Receta', ordenable: true },
-    { campo: 'personas', encabezado: 'Nº Personas', ordenable: true, clase: 'text-center' }
+    {
+      campo: 'personas',
+      encabezado: 'Nº Personas',
+      ordenable: true,
+      clase: 'text-center',
+    },
   ];
   /** Datos formateados para la tabla de recetas */
   recetasParaTabla: any[] = [];
@@ -57,7 +65,7 @@ export class MenuDetalleComponent implements OnInit {
       descripcion: [''],
       autor: [''],
       recetas: this.fb.array([]),
-      foto: [null]
+      foto: [null],
     });
   }
 
@@ -66,19 +74,19 @@ export class MenuDetalleComponent implements OnInit {
    */
   ngOnInit(): void {
     this.recetaService.darRecetas().subscribe({
-      next: recetas => this.recetasDisponibles = recetas,
-      error: () => {}
+      next: (recetas) => (this.recetasDisponibles = recetas),
+      error: () => {},
     });
 
     this.idMenu = Number(this.route.snapshot.paramMap.get('id'));
     this.menuService.darMenu(this.idMenu).subscribe({
-      next: menu => {
-        this.llenarFormulario(menu["menu"]);
+      next: (menu) => {
+        this.llenarFormulario(menu['menu']);
         this.prepararDatosDeRecetasParaTabla();
       },
       error: () => {
         this.errorMessage = 'No se pudo cargar el menú.';
-      }
+      },
     });
   }
 
@@ -86,10 +94,10 @@ export class MenuDetalleComponent implements OnInit {
    * Prepara los datos de las recetas para ser consumidos por la tabla.
    */
   prepararDatosDeRecetasParaTabla(): void {
-    this.recetasParaTabla = this.recetas.controls.map(control => ({
+    this.recetasParaTabla = this.recetas.controls.map((control) => ({
       nombreReceta: this.obtenerNombreReceta(control.get('idReceta')?.value),
       personas: control.get('personas')?.value,
-      datosOriginales: control.value
+      datosOriginales: control.value,
     }));
   }
 
@@ -121,7 +129,7 @@ export class MenuDetalleComponent implements OnInit {
         this.recetas.push(
           this.fb.group({
             idReceta: [r.id, Validators.required],
-            personas: [r.personas, Validators.required]
+            personas: [r.personas, Validators.required],
           })
         );
       });
@@ -132,7 +140,7 @@ export class MenuDetalleComponent implements OnInit {
       fechainicio: menu.fechainicio,
       fechafin: menu.fechafin,
       descripcion: menu.descripcion,
-      autor: menu.autor.nombre
+      autor: menu.autor.nombre,
     });
 
     if (menu.foto) {
@@ -146,7 +154,12 @@ export class MenuDetalleComponent implements OnInit {
    * @returns Nombre de la receta o 'Receta desconocida'
    */
   obtenerNombreReceta(id: number): string {
-    const receta = this.recetasDisponibles.find(r => r.id === id);
+    const receta = this.recetasDisponibles.find((r) => r.id === id);
     return receta ? receta.nombre : 'Receta desconocida';
+  }
+
+  private routerPath: Router;
+  calcularCompraMenu() {
+    this.router.navigate(['/reportecompra', this.idMenu]);
   }
 }
