@@ -1,0 +1,83 @@
+<app-encabezado></app-encabezado>
+
+<div class="restaurante-container" *ngIf="restauranteForm">
+  <!-- Encabezado -->
+  <div class="restaurante-header">
+    <h2>{{ restaurante?.id ? 'Editar restaurante' : 'Agregar restaurante' }}</h2>
+  </div>
+
+  <form
+    [formGroup]="restauranteForm"
+    (ngSubmit)="!restauranteForm.invalid && editarRestaurante(restauranteForm.value)"
+    class="formulario"
+  >
+    <!-- Grid de campos -->
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nombre">Nombre del restaurante</label>
+        <input
+          id="nombre"
+          class="form-control"
+          formControlName="nombre"
+          placeholder="Ingrese el nombre"
+        />
+        <div
+          class="alert alert-danger"
+          *ngIf="restauranteForm.get('nombre')!.hasError('required') && restauranteForm.get('nombre')!.touched"
+        >
+          Contenido requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Dirección</label>
+        <input
+          id="direccion"
+          class="form-control"
+          formControlName="direccion"
+          placeholder="Dirección"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input
+          id="telefono"
+          class="form-control"
+          formControlName="telefono"
+          placeholder="Teléfono"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="horario_atencion">Horario de atención</label>
+        <input
+          id="horario_atencion"
+          class="form-control"
+          formControlName="horario_atencion"
+          placeholder="Ej: Lunes a Viernes 08:00 - 17:00"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="tipo_comida">Tipo de comida</label>
+        <select id="tipo_comida" class="form-control" formControlName="tipo_comida">
+          <option value="">Seleccione</option>
+          <option *ngFor="let tipo of tiposComida" [value]="tipo">
+            {{ tipo }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="botones-centrados">
+      <button type="submit" class="btn-guardar" [disabled]="!restauranteForm.valid">
+        Guardar cambios
+      </button>
+      <button type="button" class="btn-cancelar" (click)="cancelarRestaurante()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

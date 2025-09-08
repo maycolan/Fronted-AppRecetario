@@ -22,11 +22,11 @@ export class IngredienteService {
     return this.http.get<Ingrediente[]>(`${this.apiUrl}/ingredientes`, { headers: headers })
   }
 
-  darIngrediente(id: number): Observable<Ingrediente> {
+  darIngrediente(idIngrediente: number): Observable<Ingrediente> {
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${sessionStorage.getItem('token')}`
     })
-    return this.http.get<Ingrediente>(`${this.apiUrl}/ingrediente/${id}`, { headers: headers })
+    return this.http.get<Ingrediente>(`${this.apiUrl}/ingrediente/${idIngrediente}`, { headers: headers })
   }
 
   crearIngrediente(ingrediente: Ingrediente): Observable<Ingrediente> {
