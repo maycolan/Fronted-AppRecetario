@@ -1,4 +1,4 @@
 export const environment = {
     production: false,
-    apiUrl: 'https://misw4201-backend-g10-a70a64afa698.herokuapp.com'
+    apiUrl: 'http://127.0.0.1:5000'
   };
