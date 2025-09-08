@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IngredienteProveedorHistorial } from './ingrediente-proveedor-historial';
 import { ProveedorIngrediente } from '../proveedor-ingrediente/proveedor-ingrediente';
+import { ReporteCompra } from './reporte-compra.model';
 
 @Injectable({
   providedIn: 'root',
@@ -29,6 +30,17 @@ export class ReportesService {
     });
     return this.http.get<ProveedorIngrediente[]>(
       `${this.apiUrl}/reporte-ingrediente-proveedor`,
+      { headers: headers }
+    );
+  }
+
+  darReporteCompra(idMenu: number): Observable<ReporteCompra> {
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+    });
+    return this.http.get<ReporteCompra>(
+      `${this.apiUrl}/reporte-compra/${idMenu}`,
       { headers: headers }
     );
   }
