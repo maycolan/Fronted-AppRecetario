@@ -5,6 +5,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { RestauranteDetalleComponent } from './restaurante-detalle.component';
 import { EncabezadoComponent } from 'src/app/encabezado-app/encabezado/encabezado.component';
+import { ToastrModule } from 'ngx-toastr';
 
 describe('Component: RestauranteDetalle', () => {
   let component: RestauranteDetalleComponent;
@@ -15,8 +16,9 @@ describe('Component: RestauranteDetalle', () => {
       declarations: [RestauranteDetalleComponent, EncabezadoComponent],
       imports: [
         RouterTestingModule,
-        HttpClientTestingModule
-      ]
+        HttpClientTestingModule,
+        ToastrModule.forRoot(),
+      ],
     }).compileComponents();
   }));
 

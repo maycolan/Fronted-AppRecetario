@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RestauranteService } from '../restaurante.service';
 import { Restaurante } from '../restaurante';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-restaurante-detalle',
   templateUrl: './restaurante-detalle.component.html',
-  styleUrls: ['./restaurante-detalle.component.css']
+  styleUrls: ['./restaurante-detalle.component.css'],
 })
 export class RestauranteDetalleComponent implements OnInit {
   restaurante: Restaurante | null = null;
@@ -14,11 +15,12 @@ export class RestauranteDetalleComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private restauranteService: RestauranteService
+    private restauranteService: RestauranteService,
+    private toastr: ToastrService,
+    private routerPath: Router
   ) {}
 
   ngOnInit(): void {
-
     const idRestaurante = parseInt(this.route.snapshot.params['id'], 10);
 
     this.restauranteService.darRestaurante(idRestaurante).subscribe(
@@ -35,5 +37,33 @@ export class RestauranteDetalleComponent implements OnInit {
     if (this.restaurante) {
       this.router.navigate(['/restaurante/editar', this.restaurante.id]);
     }
+  }
+
+  confirmarBorrado(): void {
+    const idRestaurante = parseInt(this.route.snapshot.params['id'], 10);
+    this.restauranteService.eliminarRestaurante(idRestaurante).subscribe(
+      () => {
+        this.toastr.success(
+          'El restaurante ha sido eliminado exitosamente',
+          'Eliminar restaurante'
+        );
+        this.routerPath.navigate(['/restaurantes']);
+      },
+      (error) => {
+        if (error.statusText === 'UNAUTHORIZED') {
+          this.toastr.error(
+            'Error',
+            'Su sesión ha caducado, por favor vuelva a iniciar sesión.'
+          );
+        } else if (error.statusText === 'UNPROCESSABLE ENTITY') {
+          this.toastr.error(
+            'Error',
+            'No hemos podido identificarlo, por favor vuelva a iniciar sesión.'
+          );
+        } else {
+          this.toastr.error('Error', 'Ha ocurrido un error. ' + error.message);
+        }
+      }
+    );
   }
 }

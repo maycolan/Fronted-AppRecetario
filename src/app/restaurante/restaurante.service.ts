@@ -52,4 +52,14 @@ export class RestauranteService {
       { headers: headers }
     );
   }
+
+  eliminarRestaurante(idRestaurante: number): Observable<Restaurante> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+    });
+    return this.http.delete<Restaurante>(
+      `${this.apiUrl}/restaurante/${idRestaurante}`,
+      { headers: headers }
+    );
+  }
 }
