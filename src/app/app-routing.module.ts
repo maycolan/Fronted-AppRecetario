@@ -23,6 +23,10 @@ import { RestauranteCrearComponent } from './restaurante/restaurante-crear/resta
 import { RestauranteEditarComponent } from './restaurante/restaurante-editar/restaurante-editar.component';
 import { RestauranteDetalleComponent } from './restaurante/restaurante-detalle/restaurante-detalle.component';
 import { ReporteCompraComponent } from './reportes/reporte-compra/reporte-compra.component';
+import { ChefListarComponent } from './chef/chef-listar/chef-listar.component';
+import { ChefCrearComponent } from './chef/chef-crear/chef-crear.component';
+import { ChefDetalleComponent } from './chef/chef-detalle/chef-detalle.component';
+import { ChefEditarComponent } from './chef/chef-editar/chef-editar.component';
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
@@ -84,6 +88,26 @@ const routes: Routes = [
   {
     path: 'proveedor/detalle/:id',
     component: ProveedorDetalleComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'chefs',
+    component: ChefListarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'chef/crear',
+    component: ChefCrearComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'chef/editar/:id',
+    component: ChefEditarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'chef/detalle/:id',
+    component: ChefDetalleComponent,
     pathMatch: 'full',
   },
   { path: 'reportes', component: ListarReportesComponent, pathMatch: 'full' },
