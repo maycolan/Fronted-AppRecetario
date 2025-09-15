@@ -1,11 +1,12 @@
 /* tslint:disable:no-unused-variable */
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
-import { DebugElement } from '@angular/core';
-import { ToastrModule } from 'ngx-toastr';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RecetaDetalleComponent } from './receta-detalle.component';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastrModule } from 'ngx-toastr';
+import { ActivatedRoute } from '@angular/router';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 describe('RecetaDetalleComponent', () => {
   let component: RecetaDetalleComponent;
@@ -13,34 +14,44 @@ describe('RecetaDetalleComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ RecetaDetalleComponent ],
-      imports: [ReactiveFormsModule,         BrowserAnimationsModule,
-              ToastrModule.forRoot(),]
-    })
-    .compileComponents();
+      declarations: [RecetaDetalleComponent],
+      imports: [
+        ReactiveFormsModule,
+        BrowserAnimationsModule,
+        ToastrModule.forRoot(),
+        HttpClientTestingModule
+      ],
+      providers: [
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: {
+                get: (key: string) => '1'  
+              }
+            }
+          }
+        }
+      ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA] 
+    }).compileComponents();
   }));
 
-    beforeEach(() => {
-      fixture = TestBed.createComponent(RecetaDetalleComponent);
-      component = fixture.componentInstance;
+  beforeEach(() => {
+    fixture = TestBed.createComponent(RecetaDetalleComponent);
+    component = fixture.componentInstance;
 
+    component.recetaDetalle = {
+      duracion: 10,
+      ingredientes: [],
+      preparacion: 'Paso a paso',
+      id: 1,
+      nombre: 'Receta 1',
+    };
 
-      component.recetaDetalle = {
-        duracion: 10,
-        ingredientes: [],
-        preparacion: 'Paso a paso',
-        id: 1,
-        nombre: 'Receta 1',
-        porcion: 1,
-      };
+    fixture.detectChanges();
 
-      component.porcionForm = new FormGroup({
-        porcion: new FormControl(1)
-      });
-
-      fixture.detectChanges();
-    });
-
+  });
 
   it('should create', () => {
     expect(component).toBeTruthy();

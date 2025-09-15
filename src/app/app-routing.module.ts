@@ -5,6 +5,7 @@ import { UsuarioRegistroComponent } from './usuario/usuario-registro/usuario-reg
 import { RecetaListaComponent } from './receta/receta-lista/receta-lista.component';
 import { RecetaCrearComponent } from './receta/receta-crear/receta-crear.component';
 import { RecetaEditarComponent } from './receta/receta-editar/receta-editar.component';
+import { RecetaDetalleComponent } from './receta/receta-detalle/receta-detalle.component';
 import { IngredienteListaComponent } from './ingrediente/ingrediente-lista/ingrediente-lista.component';
 import { IngredienteCrearComponent } from './ingrediente/ingrediente-crear/ingrediente-crear.component';
 import { IngredienteEditarComponent } from './ingrediente/ingrediente-editar/ingrediente-editar.component';
@@ -36,6 +37,11 @@ const routes: Routes = [
   {
     path: 'receta/editar/:id',
     component: RecetaEditarComponent,
+    pathMatch: 'full',
+  },
+  {
+    path: 'receta/detalle/:id',
+    component: RecetaDetalleComponent,
     pathMatch: 'full',
   },
   { path: 'menus', component: MenuListaComponent, pathMatch: 'full' },

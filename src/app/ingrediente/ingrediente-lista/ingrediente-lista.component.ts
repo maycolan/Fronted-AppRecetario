@@ -45,7 +45,7 @@ export class IngredienteListaComponent implements OnInit {
     this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
       this.ingredientes = ingredientes.map((ing) => ({
         ...ing,
-        mejor_proveedor_nombre: ing.mejor_proveedor?.nombre ?? '',
+        mejor_proveedor_nombre: ing.mejor_proveedor?.nombre ?? 'Sin asignar aún',
         total_cantidad: ing.total_cantidad ?? 0, 
       }));
     });

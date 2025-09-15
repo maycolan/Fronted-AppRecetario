@@ -37,7 +37,6 @@ export class RecetaCrearComponent implements OnInit {
     this.recetaForm = this.formBuilder.group({
       nombre: ["", [Validators.required, Validators.minLength(2)]],
       duracion: ["", Validators.required],
-      porcion: ["", Validators.required],
       ingredientes: this.ingredientesSubForm,
       preparacion: ["", [Validators.required, Validators.minLength(2)]]
     });
