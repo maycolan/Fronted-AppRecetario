@@ -4,6 +4,7 @@ import { MenuService } from '../menu.service';
 import { RecetaService } from 'src/app/receta/receta.service';
 import { Receta } from 'src/app/receta/receta';
 import { Toast } from 'bootstrap';
+import { Router } from '@angular/router';
 
 /**
  * Componente para la creación de un nuevo menú.
@@ -29,7 +30,8 @@ export class MenuCrearComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private menuService: MenuService,
-    private recetaService: RecetaService
+    private recetaService: RecetaService,
+    private router: Router
   ) {
     this.menuForm = this.fb.group({
       nombre: ['', Validators.required],
@@ -189,6 +191,9 @@ export class MenuCrearComponent implements OnInit {
         const toastEl = this.successToast.nativeElement;
         const toast = new Toast(toastEl);
         toast.show();
+        setTimeout(() => {
+          this.router.navigate(['/menus']);
+        }, 1000);
       },
       error: err => {
         console.error('Error al crear menú:', err);

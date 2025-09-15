@@ -28,16 +28,49 @@ import { ChefListarComponent } from './chef/chef-listar/chef-listar.component';
 import { ChefCrearComponent } from './chef/chef-crear/chef-crear.component';
 import { ChefDetalleComponent } from './chef/chef-detalle/chef-detalle.component';
 import { ChefEditarComponent } from './chef/chef-editar/chef-editar.component';
+import { RoleGuard } from './auth/role.guard';
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
   { path: 'registro', component: UsuarioRegistroComponent, pathMatch: 'full' },
-  { path: 'recetas', component: RecetaListaComponent, pathMatch: 'full' },
-  { path: 'receta/crear', component: RecetaCrearComponent, pathMatch: 'full' },
+
+  // --- Recetas ---
+  {
+    path: 'recetas',
+    component: RecetaListaComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
+  },
+  {
+    path: 'receta/crear',
+    component: RecetaCrearComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
+  },
   {
     path: 'receta/editar/:id',
     component: RecetaEditarComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
+  },
+
+  // --- Menús ---
+  {
+    path: 'menus',
+    component: MenuListaComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
+  },
+  {
+    path: 'menu/crear',
+    component: MenuCrearComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
   },
   {
     path: 'receta/detalle/:id',
@@ -50,98 +83,152 @@ const routes: Routes = [
     path: 'menu/detalle/:id',
     component: MenuDetalleComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
   },
   {
     path: 'menu/editar/:id',
     component: MenuEditarComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
   },
+
+  // --- Ingredientes ---
   {
     path: 'ingredientes',
     component: IngredienteListaComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
   },
   {
     path: 'ingrediente/crear',
     component: IngredienteCrearComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'ingrediente/editar/:id',
     component: IngredienteEditarComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'ingrediente/detalle/:id',
     component: IngredienteDetalleComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
+
+  // --- Proveedores ---
   {
     path: 'proveedores',
     component: ProveedorListaComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'proveedor/crear',
     component: ProveedorCrearComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'proveedor/editar/:id',
     component: ProveedorEditarComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'proveedor/detalle/:id',
     component: ProveedorDetalleComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
+
+  // --- Chefs ---
   {
     path: 'chefs',
     component: ChefListarComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'chef/crear',
     component: ChefCrearComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'chef/editar/:id',
     component: ChefEditarComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'chef/detalle/:id',
     component: ChefDetalleComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
-  { path: 'reportes', component: ListarReportesComponent, pathMatch: 'full' },
+
+  // --- Reportes ---
   {
-    path: 'restaurantes',
-    component: RestauranteListarComponent,
+    path: 'reportes',
+    component: ListarReportesComponent,
     pathMatch: 'full',
-  },
-  {
-    path: 'restaurante/crear',
-    component: RestauranteCrearComponent,
-    pathMatch: 'full',
-  },
-  {
-    path: 'restaurante/editar/:id',
-    component: RestauranteEditarComponent,
-    pathMatch: 'full',
-  },
-  {
-    path: 'restaurante/detalle/:id',
-    component: RestauranteDetalleComponent,
-    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
   {
     path: 'reportecompra/:id',
     component: ReporteCompraComponent,
     pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
   },
+
+  // --- Restaurantes ---
+  {
+    path: 'restaurantes',
+    component: RestauranteListarComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
+  },
+  {
+    path: 'restaurante/crear',
+    component: RestauranteCrearComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
+  },
+  {
+    path: 'restaurante/editar/:id',
+    component: RestauranteEditarComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
+  },
+  {
+    path: 'restaurante/detalle/:id',
+    component: RestauranteDetalleComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['admin'] }
+  }
 ];
 
 @NgModule({

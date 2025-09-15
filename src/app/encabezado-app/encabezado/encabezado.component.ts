@@ -9,15 +9,19 @@ import { filter } from 'rxjs/operators';
 })
 export class EncabezadoComponent {
   activeLink: string = '';
+  rol: string | null = null;
 
   constructor(private router: Router) {
-    // Cambios en la navegación
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         const urlPart = event.urlAfterRedirects.split('/')[1];
         this.activeLink = urlPart || '';
       });
+  }
+
+  ngOnInit() {
+    this.rol = sessionStorage.getItem('rol');
   }
 
   setActive(link: string) {

@@ -154,7 +154,7 @@ export class MenuDetalleComponent implements OnInit {
    * @returns Nombre de la receta o 'Receta desconocida'
    */
   obtenerNombreReceta(id: number): string {
-    const receta = this.recetasDisponibles.find((r) => r.id === id);
+    const receta = this.recetasDisponibles.find((r) => +r.id === id);
     return receta ? receta.nombre : 'Receta desconocida';
   }
 

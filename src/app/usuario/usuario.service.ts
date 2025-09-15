@@ -17,7 +17,8 @@ export class UsuarioService {
     return this.http.post<any>(`${this.apiUrl}/login`, { "usuario": usuario, "contrasena": contrasena });
   }
 
-  registro(usuario: string, contrasena: string): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/signin`, { "usuario": usuario, "contrasena": contrasena })  }
+  registro(nuevoUsuario: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/signin`, nuevoUsuario);
+  }
 
 }
