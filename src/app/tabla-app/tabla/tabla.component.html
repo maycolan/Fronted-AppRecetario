@@ -19,9 +19,13 @@
         (input)="pagina = 1"
       />
     </div>
-    <button class="btn-purpura" (click)="accion.emit({ accion: 'crear' })">
-      <i class="bi bi-plus"></i> Agregar
-    </button>
+      <button
+        *ngIf="mostrarBotonCrear"
+        class="btn-purpura"
+        (click)="accion.emit({ accion: 'crear' })"
+      >
+        <i class="bi bi-plus"></i> Agregar
+      </button>
   </div>
 
   <div class="tabla">
@@ -83,7 +87,7 @@
                   "
                 ></i>
                 <i
-                  *ngIf="fila.id"
+                  *ngIf="fila.id && mostrarBotonEliminar"
                   class="bi bi-trash fs-5"
                   (click)="
                     $event.stopPropagation();

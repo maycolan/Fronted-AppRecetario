@@ -62,4 +62,16 @@ export class RestauranteService {
       { headers: headers }
     );
   }
+
+    
+  actualizarChefsRestaurante(idRestaurante: number, chefIds: number[]): Observable<any> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+    });
+    return this.http.put(`${this.apiUrl}/restaurantes/${idRestaurante}/chefs`, {
+      chef_ids: chefIds
+    }
+    , { headers: headers });
+  }
+  
 }

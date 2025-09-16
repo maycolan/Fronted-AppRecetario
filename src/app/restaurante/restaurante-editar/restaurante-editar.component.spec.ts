@@ -2,12 +2,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
 
 import { RestauranteEditarComponent } from './restaurante-editar.component';
 import { RestauranteService } from '../restaurante.service';
 import { ToastrService } from 'ngx-toastr';
 
-import { Component } from '@angular/core';
 @Component({ selector: 'app-encabezado', template: '' })
 class MockEncabezadoComponent {}
 
@@ -19,9 +20,13 @@ describe('RestauranteEditarComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [
         RestauranteEditarComponent,
-        MockEncabezadoComponent 
+        MockEncabezadoComponent
       ],
-      imports: [ReactiveFormsModule, RouterTestingModule],
+      imports: [
+        ReactiveFormsModule,
+        RouterTestingModule,
+        HttpClientTestingModule   
+      ],
       providers: [
         {
           provide: RestauranteService,
@@ -32,6 +37,7 @@ describe('RestauranteEditarComponent', () => {
           useValue: { success: () => {}, error: () => {} },
         },
       ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA]
     }).compileComponents();
   });
 

@@ -27,6 +27,9 @@ export class TablaComponent implements OnInit {
   @Input() columnas: ColumnaConfig[] = [];
   @Input() tituloAccion: string = 'Acción';
 
+  @Input() mostrarBotonCrear: boolean = true;
+  @Input() mostrarBotonEliminar: boolean = true;
+
   @Output() accion = new EventEmitter<AccionTabla>();
 
   // Propiedades de paginación y ordenamiento

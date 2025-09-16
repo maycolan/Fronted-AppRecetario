@@ -1,9 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { RestauranteService } from '../restaurante.service';
 import { Restaurante } from '../restaurante';
+import { Chef } from '../../chef/chef';
+import { catchError, of, switchMap, tap } from 'rxjs';
+import { ChefService } from '../../chef/chef.service';
+import { ColumnaConfig } from '../../tabla-app/tabla/tabla.component';
+
+type AccionTabla = { accion: 'editar' | 'eliminar' | 'crear' | 'detalle', datos?: any };
 
 @Component({
   selector: 'app-restaurante-editar',
@@ -14,17 +20,23 @@ export class RestauranteEditarComponent implements OnInit {
   restaurante!: Restaurante;
   restauranteForm: FormGroup = {} as FormGroup;
 
+  // Chefs
+  chefs: Chef[] = [];
+  chefSearch = new FormControl<string>('');
+  selectedChefIds = new Set<number>(); // IDs seleccionados
+
+  // Columnas de la tabla
+  colsChefsTabla: ColumnaConfig[] = [
+    { encabezado: 'Nombre', campo: 'nombre', ordenable: true },
+    { encabezado: 'Especialidad', campo: 'especialidad', ordenable: true },
+    { encabezado: 'Correo', campo: 'correo', ordenable: true },
+    { encabezado: 'Teléfono', campo: 'telefono' },
+    { encabezado: 'Acciones', campo: 'acciones', tipo: 'accion' }
+  ];
+
   tiposComida: string[] = [
-    'Colombiana',
-    'Italiana',
-    'Mexicana',
-    'China',
-    'Japonesa',
-    'India',
-    'Vegetariana',
-    'Vegana',
-    'Rápida',
-    'Fusión',
+    'Colombiana', 'Italiana', 'Mexicana', 'China', 'Japonesa',
+    'India', 'Vegetariana', 'Vegana', 'Rápida', 'Fusión',
   ];
 
   constructor(
@@ -32,13 +44,13 @@ export class RestauranteEditarComponent implements OnInit {
     private route: ActivatedRoute,
     private routerPath: Router,
     private toastr: ToastrService,
-    private restauranteService: RestauranteService
+    private restauranteService: RestauranteService,
+    private chefService: ChefService
   ) {}
 
   ngOnInit() {
     const idRestaurante = parseInt(this.route.snapshot.params['id']);
 
-    // Inicializamos el formulario vacío
     this.restauranteForm = this.formBuilder.group({
       id: [0],
       nombre: ['', Validators.required],
@@ -48,12 +60,10 @@ export class RestauranteEditarComponent implements OnInit {
       tipo_comida: ['', Validators.required],
     });
 
-    // Traemos los datos del restaurante
-    this.restauranteService.darRestaurante(idRestaurante).subscribe({
-      next: (restaurante) => {
+    // 1) Traer datos del restaurante
+    this.restauranteService.darRestaurante(idRestaurante).pipe(
+      tap((restaurante) => {
         this.restaurante = restaurante;
-
-        // Actualizamos los valores del formulario
         this.restauranteForm.patchValue({
           id: restaurante.id,
           nombre: restaurante.nombre,
@@ -62,39 +72,111 @@ export class RestauranteEditarComponent implements OnInit {
           horario_atencion: restaurante.horario_atencion,
           tipo_comida: restaurante.tipo_comida,
         });
-      },
-      error: () => {
-        this.toastr.error('Error al cargar el restaurante', 'Error');
-      },
-    });
+
+        // Si el backend devuelve los chefs ya asociados:
+        const asociados = (restaurante as any)?.chefs as Chef[] | undefined;
+        if (asociados && asociados.length) {
+          asociados.forEach(c => this.selectedChefIds.add(Number(c.id)));
+        }
+      }),
+      // 2) Traer todos los chefs
+      switchMap(() => this.chefService.darChefs()),
+      tap((chefs) => {
+        this.chefs = chefs ?? [];
+      }),
+      catchError((err) => {
+        this.toastr.error('Error al cargar datos', 'Error');
+        return of(null);
+      })
+    ).subscribe();
+
+    // Filtrado local (si más tarde quieres aplicarlo, puedes usarlo en un getter)
+    this.chefSearch.valueChanges.subscribe();
   }
 
+  // --- Datos para la tabla: todos los chefs que NO están seleccionados
+  get tableChefs(): Chef[] {
+    if (!this.chefs?.length) return [];
+    const q = (this.chefSearch.value ?? '').trim().toLowerCase();
+    const base = this.chefs.filter(c => !this.selectedChefIds.has(Number(c.id)));
+    if (!q) return base;
+    return base.filter(c =>
+      (c.nombre ?? '').toLowerCase().includes(q) ||
+      (c.especialidad ?? '').toLowerCase().includes(q) ||
+      (c.correo ?? '').toLowerCase().includes(q)
+    );
+  }
+
+  // --- Chips (seleccionados)
+  get selectedChefs(): Chef[] {
+    const ids = new Set(Array.from(this.selectedChefIds));
+    return this.chefs.filter(c => ids.has(Number(c.id)));
+  }
+
+  // --- selección ---
+  addChef(id: number) {
+    this.selectedChefIds.add(Number(id));
+  }
+  removeChef(id: number) {
+    this.selectedChefIds.delete(Number(id));
+  }
+
+  // --- acciones de la tabla ---
+  onTablaAccion(evt: AccionTabla) {
+    const fila = evt?.datos as Chef | undefined;
+    if (!fila) return;
+
+    switch (evt.accion) {
+      case 'editar': 
+        if (!this.selectedChefIds.has(Number(fila.id))) {
+          this.addChef(fila.id);
+          this.toastr.success(`Chef "${fila.nombre}" agregado`, 'Asignación');
+        }
+        break;
+
+      case 'eliminar':
+        if (this.selectedChefIds.has(Number(fila.id))) {
+          this.removeChef(fila.id);
+          this.toastr.info(`Chef "${fila.nombre}" quitado`, 'Asignación');
+        }
+        break;
+
+      case 'detalle':
+      case 'crear':
+      default:
+        break;
+    }
+  }
+
+  // --- submit ---
   editarRestaurante(cambioRestaurante: Restaurante): void {
-    this.restauranteService.editarRestaurante(cambioRestaurante).subscribe(
-      () => {
-        this.toastr.success(
-          'El restaurante ha sido editado exitosamente',
-          'Edición de restaurante'
-        );
+    this.restauranteService.editarRestaurante(cambioRestaurante).pipe(
+      switchMap(() =>
+        this.restauranteService.actualizarChefsRestaurante(
+          Number(this.restauranteForm.get('id')?.value),
+          Array.from(this.selectedChefIds)
+        )
+      ),
+      tap(() => {
+        this.toastr.success('El restaurante ha sido editado exitosamente', 'Edición de restaurante');
         this.restauranteForm.reset();
         this.routerPath.navigate(['/restaurantes']);
-      },
-      (error) => {
+      }),
+      catchError((error) => {
         if (error.statusText === 'UNAUTHORIZED') {
-          this.toastr.error(
-            'Error',
-            'Su sesión ha caducado, por favor vuelva a iniciar sesión.'
-          );
+          this.toastr.error('Error', 'Su sesión ha caducado, por favor vuelva a iniciar sesión.');
         } else if (error.statusText === 'UNPROCESSABLE ENTITY') {
-          this.toastr.error(
-            'Error',
-            'No hemos podido identificarlo, por favor vuelva a iniciar sesión.'
-          );
+          this.toastr.error('Error', 'No hemos podido identificarlo, por favor vuelva a iniciar sesión.');
+        } else if (error?.error?.mensaje) {
+          this.toastr.error('Error', error.error.mensaje);
+        } else if (error?.message) {
+          this.toastr.error('Error', error.message);
         } else {
           this.toastr.error('Error', 'Ha ocurrido un error. ' + error.message);
         }
-      }
-    );
+        return of(null);
+      })
+    ).subscribe();
   }
 
   cancelarRestaurante(): void {
