@@ -73,5 +73,17 @@ export class RestauranteService {
     }
     , { headers: headers });
   }
+
+  asignarRecetaARestaurante(restauranteId: number, recetaId: number) {
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+    'Content-Type': 'application/json'
+  });
+  return this.http.post(
+    `${this.apiUrl}/restaurantes/${restauranteId}/recetas-asignadas`,
+    { receta_id: recetaId },
+    { headers }
+  );
+  }
   
 }

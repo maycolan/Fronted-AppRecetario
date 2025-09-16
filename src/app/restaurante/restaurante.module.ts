@@ -23,7 +23,9 @@ import { RestauranteDetalleComponent } from './restaurante-detalle/restaurante-d
     RestauranteListarComponent,
     RestauranteEditarComponent,
     RestauranteDetalleComponent,
-    
   ],
+  exports: [
+    RestauranteListarComponent,
+  ]
 })
 export class RestauranteModule {}

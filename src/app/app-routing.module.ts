@@ -29,6 +29,8 @@ import { ChefCrearComponent } from './chef/chef-crear/chef-crear.component';
 import { ChefDetalleComponent } from './chef/chef-detalle/chef-detalle.component';
 import { ChefEditarComponent } from './chef/chef-editar/chef-editar.component';
 import { RoleGuard } from './auth/role.guard';
+import { RecetaCompartirComponent } from './receta/receta-compartir/receta-compartir.component';
+
 
 const routes: Routes = [
   { path: '', component: UsuarioLoginComponent, pathMatch: 'full' },
@@ -228,6 +230,13 @@ const routes: Routes = [
     pathMatch: 'full',
     canActivate: [RoleGuard],
     data: { expectedRoles: ['admin'] }
+  },
+  {
+    path: 'receta/compartir/:id',
+    component: RecetaCompartirComponent,
+    pathMatch: 'full',
+    canActivate: [RoleGuard],
+    data: { expectedRoles: ['chef', 'admin'] }
   }
 ];
 

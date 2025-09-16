@@ -5,6 +5,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { ActivatedRoute } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing'; // 👈 IMPORTANTE
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
@@ -19,7 +20,8 @@ describe('RecetaDetalleComponent', () => {
         ReactiveFormsModule,
         BrowserAnimationsModule,
         ToastrModule.forRoot(),
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        RouterTestingModule, // 👈 AGREGA ESTO
       ],
       providers: [
         {
@@ -27,13 +29,13 @@ describe('RecetaDetalleComponent', () => {
           useValue: {
             snapshot: {
               paramMap: {
-                get: (key: string) => '1'  
-              }
-            }
-          }
-        }
+                get: (_: string) => '1',
+              },
+            },
+          },
+        },
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA] 
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   }));
 
@@ -42,15 +44,14 @@ describe('RecetaDetalleComponent', () => {
     component = fixture.componentInstance;
 
     component.recetaDetalle = {
+      id: 1,
+      nombre: 'Receta 1',
       duracion: 10,
       ingredientes: [],
       preparacion: 'Paso a paso',
-      id: 1,
-      nombre: 'Receta 1',
     };
 
     fixture.detectChanges();
-
   });
 
   it('should create', () => {

@@ -1,9 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import {
-  ColumnaConfig,
-} from '../../tabla-app/tabla/tabla.component';
+import { ColumnaConfig } from '../../tabla-app/tabla/tabla.component';
 import { Restaurante } from '../restaurante';
 import { RestauranteService } from '../restaurante.service';
 
@@ -13,6 +11,13 @@ import { RestauranteService } from '../restaurante.service';
   styleUrls: ['./restaurante-listar.component.css'],
 })
 export class RestauranteListarComponent implements OnInit {
+  @Input() modoSeleccion = false;
+  @Input() mostrarEncabezado: boolean = true;
+  @Input() titulo = 'Restaurantes';
+  @Input() subtitulo = 'Selecciona el restaurante que deseas administrar';
+
+  @Output() seleccionar = new EventEmitter<Restaurante>();
+
   restaurantes: Restaurante[] = [];
   restauranteSeleccionado: Restaurante | null = null;
 
@@ -22,12 +27,7 @@ export class RestauranteListarComponent implements OnInit {
     { campo: 'telefono', encabezado: 'Teléfono' },
     { campo: 'horario_atencion', encabezado: 'Horario' },
     { campo: 'tipo_comida', encabezado: 'Tipo de comida', ordenable: true },
-    {
-      campo: 'accion',
-      encabezado: 'Acciones',
-      tipo: 'accion',
-      clase: 'text-center',
-    },
+    { campo: 'accion', encabezado: 'Acciones', tipo: 'accion', clase: 'text-center' },
   ];
 
   constructor(
@@ -49,10 +49,26 @@ export class RestauranteListarComponent implements OnInit {
   }
 
   crearRestaurante() {
+    if (this.modoSeleccion) return; // en modo selección no mostramos/accionamos crear
     this.routerPath.navigate(['/restaurante/crear']);
+  }
+
+  // 👉 Unificamos el click: si está en modo selección, emitimos; si no, navegamos
+  clickCard(restaurante: Restaurante): void {
+    if (this.modoSeleccion) {
+      this.restauranteSeleccionado = restaurante;
+      this.seleccionar.emit(restaurante);
+    } else {
+      this.verRestaurante(restaurante.id as any);
+    }
   }
 
   verRestaurante(id: string): void {
     this.routerPath.navigate(['/restaurante/detalle', id]);
+  }
+
+  // 👉 Para marcar visualmente la card seleccionada en modo selección
+  isSeleccionado(r: Restaurante) {
+    return this.modoSeleccion && this.restauranteSeleccionado?.id === r.id;
   }
 }
