@@ -15,8 +15,14 @@ export class EncabezadoComponent {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: any) => {
-        const urlPart = event.urlAfterRedirects.split('/')[1];
-        this.activeLink = urlPart || '';
+        const seg = event.urlAfterRedirects.split('?')[0].split('/').filter(Boolean);
+        // seg[0] = 'restaurantes' | 'recetas' | 'ingredientes' | ...
+        // Si estamos dentro de /restaurantes/:id/xxx, el "tab" activo es seg[2]
+        if (seg[0] === 'restaurantes' && seg[1]) {
+          this.activeLink = seg[2] || 'restaurantes'; // cuando estás en detalle, seg[2] podría ser 'detalle'
+        } else {
+          this.activeLink = seg[0] || '';
+        }
       });
   }
 
@@ -24,13 +30,32 @@ export class EncabezadoComponent {
     this.rol = sessionStorage.getItem('rol');
   }
 
+  private getCurrentRestauranteId(): string | null {
+    const seg = this.router.url.split('?')[0].split('/').filter(Boolean);
+    return seg[0] === 'restaurantes' && seg[1] ? seg[1] : null;
+  }
+
   setActive(link: string) {
     this.activeLink = link;
 
-    if (link) {
-      this.router.navigate(['/' + link]);
-    } else {
+    // Salir → login
+    if (!link) {
       this.router.navigate(['/']);
+      return;
+    }
+
+    // Ir al listado de restaurantes SIEMPRE sin id
+    if (link === 'restaurantes') {
+      this.router.navigate(['/restaurantes']);
+      return;
+    }
+
+    // Si ya estás dentro de un restaurante, navega con su id
+    const rid = this.getCurrentRestauranteId();
+    if (rid) {
+      this.router.navigate(['/restaurantes', rid, link]);
+    } else {
+      this.router.navigate(['/restaurantes']);
     }
   }
 }

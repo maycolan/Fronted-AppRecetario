@@ -14,34 +14,31 @@ export class ReportesService {
 
   constructor(private http: HttpClient) {}
 
-  darHistorialPrecios(): Observable<IngredienteProveedorHistorial[]> {
-    const headers = new HttpHeaders({
+  private headers(): HttpHeaders {
+    return new HttpHeaders({
       Authorization: `Bearer ${sessionStorage.getItem('token')}`,
     });
+  }
+
+  darHistorialPrecios(): Observable<IngredienteProveedorHistorial[]> {
     return this.http.get<IngredienteProveedorHistorial[]>(
       `${this.apiUrl}/reporte-historial-precios`,
-      { headers: headers }
+      { headers: this.headers() }
     );
   }
 
   darIngredientesProveedores(): Observable<ProveedorIngrediente[]> {
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
-    });
     return this.http.get<ProveedorIngrediente[]>(
       `${this.apiUrl}/reporte-ingrediente-proveedor`,
-      { headers: headers }
+      { headers: this.headers() }
     );
   }
 
-  darReporteCompra(idMenu: number): Observable<ReporteCompra> {
-    const idUsuario = sessionStorage.getItem('idUsuario');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
-    });
+  
+  darReporteCompra(restauranteId: number, idMenu: number): Observable<ReporteCompra> {
     return this.http.get<ReporteCompra>(
-      `${this.apiUrl}/reporte-compra/${idMenu}`,
-      { headers: headers }
+      `${this.apiUrl}/restaurantes/${restauranteId}/reporte-compra/${idMenu}`,
+      { headers: this.headers() }
     );
   }
 }

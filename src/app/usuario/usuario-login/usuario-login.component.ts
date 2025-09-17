@@ -36,7 +36,7 @@ export class UsuarioLoginComponent implements OnInit {
         sessionStorage.setItem('idUsuario', res.id);
         sessionStorage.setItem('rol', res.rol);
         this.toastrService.success("Login ok", "Información", {closeButton: true});
-        this.router.navigate([`/recetas`])
+        this.router.navigate([`/restaurantes`]);
       },
         error => {
           this.error = "Usuario o contraseña incorrectos";

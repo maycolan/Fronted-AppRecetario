@@ -1,8 +1,9 @@
+// src/app/menu/menu-lista/menu-lista.component.ts
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Menu } from '../menu';
 import { MenuService } from '../menu.service';
-import { AccionTabla, ColumnaConfig } from '../../tabla-app/tabla/tabla.component'
+import { AccionTabla, ColumnaConfig } from '../../tabla-app/tabla/tabla.component';
 
 @Component({
   selector: 'app-menu-lista',
@@ -10,9 +11,10 @@ import { AccionTabla, ColumnaConfig } from '../../tabla-app/tabla/tabla.componen
   styleUrls: ['./menu-lista.component.css']
 })
 export class MenuListaComponent implements OnInit {
-
   menus: Menu[] = [];
   menuSeleccionado: Menu | null = null;
+
+  restauranteIdCtx: number | null = null;
 
   columnasTabla: ColumnaConfig[] = [
     { campo: 'nombre', encabezado: 'Nombre', ordenable: true },
@@ -23,50 +25,47 @@ export class MenuListaComponent implements OnInit {
 
   constructor(
     private menuService: MenuService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
+    this.restauranteIdCtx = Number(this.route.parent?.snapshot.paramMap.get('id'));
     this.cargarMenus();
   }
 
   cargarMenus() {
-    this.menuService.darMenus().subscribe({
-      next: (datos) => {
-        this.menus = datos["menus"];
-      },
-      error: (err) => {
-        console.error('❌ Error al cargar los menús', err);
-      }
+    if (!this.restauranteIdCtx) return;
+    this.menuService.darMenus(this.restauranteIdCtx).subscribe({
+      next: (datos) => { this.menus = datos["menus"]; },
+      error: (err) => { console.error('❌ Error al cargar los menús', err); }
     });
   }
 
   manejarAccion(evento: AccionTabla) {
+    if (!this.restauranteIdCtx) return;
+
     switch (evento.accion) {
       case 'crear':
-        this.router.navigate(['/menu/crear']);
+        this.router.navigate(['/restaurantes', this.restauranteIdCtx, 'menu', 'crear']);
         break;
       case 'editar':
-        this.router.navigate(['/menu/editar', evento.datos.id]);
+        this.router.navigate(['/restaurantes', this.restauranteIdCtx, 'menu', 'editar', evento.datos.id]);
         break;
       case 'eliminar':
         this.menuSeleccionado = evento.datos;
         break;
       case 'detalle':
-        this.router.navigate(['/menu/detalle', evento.datos.id]);
+        this.router.navigate(['/restaurantes', this.restauranteIdCtx, 'menu', 'detalle', evento.datos.id]);
         break;
     }
   }
 
   confirmarEliminar() {
-    if (this.menuSeleccionado) {
-      this.menuService.borrarMenu(this.menuSeleccionado.id).subscribe({
-        next: () => {
-          this.cargarMenus();
-        },
-        error: (err) => {
-          console.error('❌ Error al eliminar el menú', err);
-        }
+    if (this.menuSeleccionado && this.restauranteIdCtx) {
+      this.menuService.borrarMenu(this.restauranteIdCtx, this.menuSeleccionado.id).subscribe({
+        next: () => this.cargarMenus(),
+        error: (err) => console.error('❌ Error al eliminar el menú', err)
       });
     }
   }

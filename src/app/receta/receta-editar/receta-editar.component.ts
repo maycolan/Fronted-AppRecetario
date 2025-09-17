@@ -6,7 +6,6 @@ import { RecetaService } from '../receta.service';
 import { IngredienteService } from 'src/app/ingrediente/ingrediente.service';
 import { Receta } from '../receta';
 import { Ingrediente } from 'src/app/ingrediente/ingrediente';
-import { RecetaIngrediente } from 'src/app/receta-ingrediente/receta-ingrediente';
 
 @Component({
   selector: 'app-receta-editar',
@@ -20,6 +19,9 @@ export class RecetaEditarComponent implements OnInit {
   ingredientesSubForm: FormArray = {} as FormArray;
   listaIngredientes: Ingrediente[];
 
+  // id del restaurante en contexto
+  restauranteIdCtx: string | null = null;
+
   constructor(
     private formBuilder: FormBuilder,
     private router: ActivatedRoute,
@@ -31,11 +33,10 @@ export class RecetaEditarComponent implements OnInit {
 
   ngOnInit() {
     const idReceta = parseInt(this.router.snapshot.params['id']);
+    this.restauranteIdCtx = this.router.parent?.snapshot.paramMap.get('id') ?? null;
 
-    // Inicializamos FormArray vacío
     this.ingredientesSubForm = this.formBuilder.array([]);
 
-    // Inicializamos FormGroup
     this.recetaForm = this.formBuilder.group({
       id: [0],
       nombre: ['', [Validators.required, Validators.minLength(2)]],
@@ -44,21 +45,17 @@ export class RecetaEditarComponent implements OnInit {
       preparacion: ['', [Validators.required, Validators.minLength(2)]]
     });
 
-    // Cargamos ingredientes disponibles
     this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
       this.listaIngredientes = ingredientes;
 
-      // Cargamos la receta después de los ingredientes
-      this.recetaService.darReceta(idReceta).subscribe((receta) => {
+      this.recetaService.darReceta(idReceta, Number(this.restauranteIdCtx)).subscribe((receta) => {
         this.receta = receta;
 
-        // Limpiamos y llenamos FormArray de ingredientes
         this.ingredientesSubForm.clear();
         for (const ri of receta.ingredientes) {
           this.adicionarElemento(ri.id, ri.ingrediente.id, ri.cantidad);
         }
 
-        // Actualizamos valores del formulario
         this.recetaForm.patchValue({
           id: receta.id,
           nombre: receta.nombre,
@@ -70,11 +67,11 @@ export class RecetaEditarComponent implements OnInit {
   }
 
   editarReceta(cambioReceta: Receta): void {
-    this.recetaService.editarReceta(cambioReceta).subscribe(
+    this.recetaService.editarReceta(cambioReceta, Number(this.restauranteIdCtx)).subscribe(
       () => {
         this.toastr.success("Registro editado", "Confirmación");
         this.recetaForm.reset();
-        this.routerPath.navigate(['/recetas/']);
+        this.routerPath.navigate(['/restaurantes', this.restauranteIdCtx, 'recetas']);
       },
       error => {
         if (error.statusText === "UNAUTHORIZED") {
@@ -111,7 +108,7 @@ export class RecetaEditarComponent implements OnInit {
   }
 
   cancelarReceta(): void {
-    this.routerPath.navigate(['/recetas/']);
+    this.routerPath.navigate(['/restaurantes', this.restauranteIdCtx, 'recetas']);
   }
 
   getIngredientesDisponibles(index: number): Ingrediente[] {

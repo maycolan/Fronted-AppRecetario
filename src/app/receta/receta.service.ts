@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { environment } from '../../environments/environment'
+import { Observable, throwError } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Receta } from './receta';
 
 @Injectable({
@@ -11,48 +11,82 @@ export class RecetaService {
 
   private apiUrl = environment.apiUrl;
 
-  constructor(
-    private http: HttpClient
-  ) { }
+  constructor(private http: HttpClient) {}
 
-
-  darRecetas(): Observable<Receta[]> {
-    const idUsuario = sessionStorage.getItem('idUsuario');
-    const headers = new HttpHeaders({
+  // === Helpers ===
+  private getHeaders(): HttpHeaders {
+    return new HttpHeaders({
       'Authorization': `Bearer ${sessionStorage.getItem('token')}`
-    })
-    return this.http.get<Receta[]>(`${this.apiUrl}/recetas/${idUsuario}`, { headers: headers })
+    });
   }
 
-  darReceta(idReceta: number): Observable<Receta> {
-    const idUsuario = sessionStorage.getItem('idUsuario');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${sessionStorage.getItem('token')}`
-    })
-    return this.http.get<Receta>(`${this.apiUrl}/receta/${idReceta}`, { headers: headers })
+  private getUserId(): string {
+    const id = sessionStorage.getItem('idUsuario');
+    if (!id) throw new Error('No hay usuario en sesión');
+    return id;
   }
 
-  crearReceta(receta: Receta): Observable<Receta> {
-    const idUsuario = sessionStorage.getItem('idUsuario');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${sessionStorage.getItem('token')}`
-    })
-    return this.http.post<Receta>(`${this.apiUrl}/recetas/${idUsuario}`, receta, { headers: headers })
+  private getRestauranteId(restauranteId?: number | string): string {
+    const id = restauranteId ?? sessionStorage.getItem('restauranteId');
+    if (id === null || id === undefined || id === '') {
+      throw new Error('No hay restaurante seleccionado');
+    }
+    return String(id);
   }
 
-  editarReceta(receta: Receta): Observable<Receta> {
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${sessionStorage.getItem('token')}`
-    })
-    return this.http.put<Receta>(`${this.apiUrl}/receta/${receta.id}`, receta, { headers: headers })
+  // === Recetas ===
+
+  // GET /restaurantes/:restauranteId/recetas/:idUsuario
+  darRecetas(restauranteId?: number): Observable<Receta[]> {
+    const uid = this.getUserId();
+    const rid = this.getRestauranteId(restauranteId);
+    const headers = this.getHeaders();
+    return this.http.get<Receta[]>(
+      `${this.apiUrl}/restaurantes/${rid}/recetas/${uid}`,
+      { headers }
+    );
   }
 
-
-  borrarReceta(idReceta: number): Observable<Receta> {
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${sessionStorage.getItem('token')}`
-    })
-    return this.http.delete<Receta>(`${this.apiUrl}/receta/${idReceta}`, { headers: headers })
+  // GET /restaurantes/:restauranteId/receta/:idReceta
+  darReceta(idReceta: number, restauranteId?: number): Observable<Receta> {
+    const rid = this.getRestauranteId(restauranteId);
+    const headers = this.getHeaders();
+    return this.http.get<Receta>(
+      `${this.apiUrl}/restaurantes/${rid}/receta/${idReceta}`,
+      { headers }
+    );
   }
 
+  // POST /restaurantes/:restauranteId/recetas/:idUsuario
+  crearReceta(receta: Receta, restauranteId?: number): Observable<Receta> {
+    const uid = this.getUserId();
+    const rid = this.getRestauranteId(restauranteId);
+    const headers = this.getHeaders();
+    return this.http.post<Receta>(
+      `${this.apiUrl}/restaurantes/${rid}/recetas/${uid}`,
+      receta,
+      { headers }
+    );
+  }
+
+  // PUT /restaurantes/:restauranteId/receta/:id
+  editarReceta(receta: Receta, restauranteId?: number): Observable<Receta> {
+    const rid = this.getRestauranteId(restauranteId);
+    const headers = this.getHeaders();
+    return this.http.put<Receta>(
+      `${this.apiUrl}/restaurantes/${rid}/receta/${receta.id}`,
+      receta,
+      { headers }
+    );
+  }
+
+  // DELETE /restaurantes/:restauranteId/receta/:idReceta
+  borrarReceta(idReceta: number, restauranteId?: number): Observable<void> {
+    const rid = this.getRestauranteId(restauranteId);
+    const headers = this.getHeaders();
+    return this.http.delete<void>(
+      `${this.apiUrl}/restaurantes/${rid}/receta/${idReceta}`,
+      { headers }
+    );
+  }
 }

@@ -35,9 +35,14 @@ export class RestauranteDetalleComponent implements OnInit {
 
   editarRestaurante(): void {
     if (this.restaurante) {
-      this.router.navigate(['/restaurante/editar', this.restaurante.id]);
+      this.router.navigate(['/restaurantes', this.restaurante.id, 'editar']);
     }
   }
+
+  verRestaurante(): void {
+  this.routerPath.navigate(['/restaurantes', this.restaurante.id, 'recetas']);
+  }
+
 
   confirmarBorrado(): void {
     const idRestaurante = parseInt(this.route.snapshot.params['id'], 10);

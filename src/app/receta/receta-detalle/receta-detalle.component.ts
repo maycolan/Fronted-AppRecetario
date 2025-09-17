@@ -1,3 +1,4 @@
+// receta-detalle.component.ts
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -12,27 +13,28 @@ import { RecetaService } from '../receta.service';
 export class RecetaDetalleComponent implements OnInit {
 
   recetaDetalle: Receta | null = null;
+  restauranteIdCtx: string | null = null;
 
   constructor(
     private toastr: ToastrService,
     private route: ActivatedRoute,
     private recetaService: RecetaService
-  ) { }
+  ) {}
 
   ngOnInit() {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    // 👇 aquí va 'rid' (como lo definiste en el routing)
+    const recetaId = Number(this.route.snapshot.paramMap.get('rid'));
+    // 👇 el id del restaurante sí es 'id' y viene del padre
+    this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
 
-    if (id) {
-      this.recetaService.darReceta(id).subscribe(
+    if (recetaId && this.restauranteIdCtx) {
+      this.recetaService.darReceta(recetaId, Number(this.restauranteIdCtx)).subscribe(
         (receta) => {
-          // Normalizamos los valores numéricos
           receta.duracion = Number(receta.duracion);
           receta.ingredientes = receta.ingredientes.map(i => ({
             ...i,
             cantidad: Number(i.cantidad)
           }));
-
-          // Asignamos la receta y formateamos la preparación
           this.recetaDetalle = receta;
           this.recetaDetalle.preparacion = this.recetaDetalle.preparacion.replace(/\n/g, '<br/>');
         },

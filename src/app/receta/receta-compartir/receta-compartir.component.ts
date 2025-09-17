@@ -11,6 +11,7 @@ import { Restaurante } from '../../restaurante/restaurante';
 })
 export class RecetaCompartirComponent implements OnInit {
   recetaId!: number;
+  restauranteIdCtx: string | null = null;
   seleccionado: Restaurante | null = null;
   cargando = false;
 
@@ -23,6 +24,7 @@ export class RecetaCompartirComponent implements OnInit {
 
   ngOnInit(): void {
     this.recetaId = Number(this.route.snapshot.paramMap.get('id'));
+    this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
   }
 
   onSeleccionRestaurante(restaurante: Restaurante) {
@@ -31,14 +33,15 @@ export class RecetaCompartirComponent implements OnInit {
 
   compartir() {
     if (!this.seleccionado || !this.recetaId) return;
-    const restauranteId = Number(this.seleccionado.id);
+    const restauranteDestinoId = Number(this.seleccionado.id);
 
     this.cargando = true;
-    this.restauranteService.asignarRecetaARestaurante(restauranteId, this.recetaId)
+    this.restauranteService.asignarRecetaARestaurante(restauranteDestinoId, this.recetaId)
       .subscribe({
         next: () => {
           this.toastr.success('Receta compartida correctamente');
-          this.router.navigate(['/receta/detalle', this.recetaId]);
+          const rid = this.restauranteIdCtx ?? String(restauranteDestinoId);
+          this.router.navigate(['/restaurantes', rid, 'receta', 'detalle', this.recetaId]);
         },
         error: (err) => {
           const msg = err?.error?.mensaje || 'No se pudo compartir la receta';
@@ -49,6 +52,10 @@ export class RecetaCompartirComponent implements OnInit {
   }
 
   cancelar() {
-    this.router.navigate(['/receta/detalle', this.recetaId]);
+    if (this.restauranteIdCtx) {
+      this.router.navigate(['/restaurantes', this.restauranteIdCtx, 'receta', 'detalle', this.recetaId]);
+    } else {
+      this.router.navigate(['/restaurantes']);
+    }
   }
 }

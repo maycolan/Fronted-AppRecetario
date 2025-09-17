@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Receta } from '../receta';
 import { RecetaService } from '../receta.service';
@@ -23,34 +23,35 @@ export class RecetaListaComponent implements OnInit {
   constructor(
     private routerPath: Router,
     private toastr: ToastrService,
-    private recetaService: RecetaService
+    private recetaService: RecetaService,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit() {
-    this.recetaService.darRecetas().subscribe(
+    const restauranteId = Number(this.route.parent?.snapshot.paramMap.get('id'));
+    this.recetaService.darRecetas(restauranteId).subscribe(
       (recetas) => {
-        // Normalizamos los valores numéricos para la tabla
         this.recetas = recetas.map(r => ({
           ...r,
           duracion: Number(r.duracion)
         }));
       },
-      (error) => {
-        this.manejarError(error);
-      }
+      (error) => this.manejarError(error)
     );
   }
 
   manejarAccion(evento: AccionTabla): void {
+    const restauranteId = this.route.parent?.snapshot.paramMap.get('id');
+
     switch (evento.accion) {
       case 'crear':
-        this.routerPath.navigate(['/receta/crear/']);
+        this.routerPath.navigate(['/restaurantes', restauranteId, 'receta', 'crear']);
         break;
       case 'editar':
-        this.routerPath.navigate(['/receta/editar/', evento.datos.id]);
+        this.routerPath.navigate(['/restaurantes', restauranteId, 'receta', 'editar', evento.datos.id]);
         break;
       case 'detalle':
-        this.routerPath.navigate(['/receta/detalle/', evento.datos.id]);
+        this.routerPath.navigate(['/restaurantes', restauranteId, 'receta', 'detalle', evento.datos.id]);
         break;
       case 'eliminar':
         this.recetaSeleccionada = evento.datos;
@@ -60,14 +61,13 @@ export class RecetaListaComponent implements OnInit {
 
   confirmarBorrado(): void {
     if (this.recetaSeleccionada) {
-      this.recetaService.borrarReceta(this.recetaSeleccionada.id).subscribe(
+      const restauranteId = Number(this.route.parent?.snapshot.paramMap.get('id'));
+      this.recetaService.borrarReceta(this.recetaSeleccionada.id, restauranteId).subscribe(
         () => {
           this.toastr.success('Confirmation', 'Registro eliminado de la lista');
           this.ngOnInit();
         },
-        (error) => {
-          this.manejarError(error);
-        }
+        (error) => this.manejarError(error)
       );
     }
   }
