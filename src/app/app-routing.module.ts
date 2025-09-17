@@ -101,13 +101,13 @@ const routes: Routes = [
             path: 'receta/crear',
             component: RecetaCrearComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin', 'chef'] }
           },
           {
             path: 'receta/editar/:rid',
             component: RecetaEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin', 'chef'] }
           },
           {
             path: 'receta/detalle/:rid',
@@ -117,7 +117,7 @@ const routes: Routes = [
             path: 'receta/compartir/:rid',
             component: RecetaCompartirComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['admin'] }
           },
 
           // --- Menús ---
@@ -169,7 +169,7 @@ const routes: Routes = [
             path: 'ingrediente/detalle/:iid',
             component: IngredienteDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin', 'chef'] }
           },
 
           // --- Proveedores ---

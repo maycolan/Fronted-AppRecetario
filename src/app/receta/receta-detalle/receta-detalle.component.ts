@@ -1,4 +1,3 @@
-// receta-detalle.component.ts
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -15,6 +14,8 @@ export class RecetaDetalleComponent implements OnInit {
   recetaDetalle: Receta | null = null;
   restauranteIdCtx: string | null = null;
 
+  private rol: string = '';
+
   constructor(
     private toastr: ToastrService,
     private route: ActivatedRoute,
@@ -22,9 +23,9 @@ export class RecetaDetalleComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    // 👇 aquí va 'rid' (como lo definiste en el routing)
+    this.rol = (sessionStorage.getItem('rol') || '').trim().toLowerCase();
+
     const recetaId = Number(this.route.snapshot.paramMap.get('rid'));
-    // 👇 el id del restaurante sí es 'id' y viene del padre
     this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
 
     if (recetaId && this.restauranteIdCtx) {
@@ -43,5 +44,8 @@ export class RecetaDetalleComponent implements OnInit {
         }
       );
     }
+  }
+  get isAdmin(): boolean {
+    return this.rol === 'admin';
   }
 }

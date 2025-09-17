@@ -1,6 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 
-// Definición de las interfaces dentro del mismo archivo
 export interface ColumnaConfig {
   campo: string;
   encabezado: string;
@@ -10,7 +9,6 @@ export interface ColumnaConfig {
   formato?: string;
 }
 
-// Ahora la interfaz incluye la acción 'detalle'
 export interface AccionTabla {
   accion: 'editar' | 'eliminar' | 'crear' | 'detalle';
   datos?: any;
@@ -22,24 +20,22 @@ export interface AccionTabla {
   styleUrls: ['./tabla.component.css'],
 })
 export class TablaComponent implements OnInit {
-  // Propiedades de entrada y salida
   @Input() datos: any[] = [];
   @Input() columnas: ColumnaConfig[] = [];
   @Input() tituloAccion: string = 'Acción';
 
+  // 🔑 Flags para visibilidad de botones (y columna de acciones)
   @Input() mostrarBotonCrear: boolean = true;
+  @Input() mostrarBotonEditar: boolean = true;
   @Input() mostrarBotonEliminar: boolean = true;
 
   @Output() accion = new EventEmitter<AccionTabla>();
 
-  // Propiedades de paginación y ordenamiento
   tamanoPagina: number = 10;
   pagina: number = 1;
   campoOrden: string = '';
   esOrdenAscendente: boolean = true;
   busqueda: string = '';
-
-  constructor() {}
 
   ngOnInit(): void {
     if (this.columnas.length > 0 && this.columnas[0].ordenable) {
@@ -47,24 +43,28 @@ export class TablaComponent implements OnInit {
     }
   }
 
-  // Lógica de filtrado
+  /** Filtra las columnas visibles según permisos */
+  get columnasVisibles(): ColumnaConfig[] {
+    return this.columnas.filter(col => {
+      if (col.tipo === 'accion') {
+        return this.mostrarBotonEditar || this.mostrarBotonEliminar;
+      }
+      return true;
+    });
+  }
+
   get datosFiltrados() {
-    if (!this.busqueda) {
-      return this.datos;
-    }
-    return this.datos.filter((item) =>
-      Object.values(item).some((val) =>
+    if (!this.busqueda) return this.datos;
+    return this.datos.filter(item =>
+      Object.values(item).some(val =>
         String(val).toLowerCase().includes(this.busqueda.toLowerCase())
       )
     );
   }
 
-  // Lógica de ordenamiento
   get datosOrdenados() {
     const ordenables = [...this.datosFiltrados];
-    if (!this.campoOrden) {
-      return ordenables;
-    }
+    if (!this.campoOrden) return ordenables;
 
     return ordenables.sort((a, b) => {
       let valorA = a[this.campoOrden];
@@ -82,20 +82,17 @@ export class TablaComponent implements OnInit {
     });
   }
 
-  // Lógica de paginación
   get datosPaginados() {
     const inicio = (this.pagina - 1) * this.tamanoPagina;
     return this.datosOrdenados.slice(inicio, inicio + this.tamanoPagina);
   }
 
-  // Lógica para el paginador
   get paginasTotales() {
     if (!this.datosFiltrados) return [];
     const pageCount = Math.ceil(this.datosFiltrados.length / this.tamanoPagina);
     return Array.from({ length: pageCount }, (_, i) => i + 1);
   }
 
-  // Métodos del componente
   cambiarCriterioDeOrden(campo: string) {
     if (this.campoOrden === campo) {
       this.esOrdenAscendente = !this.esOrdenAscendente;
@@ -106,13 +103,25 @@ export class TablaComponent implements OnInit {
     this.pagina = 1;
   }
 
-  // Nuevo método para manejar el clic en la fila
   manejarClickFila(fila: any) {
     this.accion.emit({ accion: 'detalle', datos: fila });
   }
 
   getColor(valor: any): string {
     const num = Number(valor);
-    return `c${num}`; // genera c1, c2, ..., c5 según el valor
+    return `c${num}`;
+  }
+
+
+  crear() {
+    this.accion.emit({ accion: 'crear' });
+  }
+
+  editar(fila: any) {
+    this.accion.emit({ accion: 'editar', datos: fila });
+  }
+
+  eliminar(fila: any) {
+    this.accion.emit({ accion: 'eliminar', datos: fila });
   }
 }

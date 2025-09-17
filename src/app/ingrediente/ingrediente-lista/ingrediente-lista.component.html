@@ -5,6 +5,9 @@
       <tabla-app
         [datos]="ingredientes"
         [columnas]="columnasTabla"
+        [mostrarBotonCrear]="isAdmin"
+        [mostrarBotonEditar]="isAdmin"
+        [mostrarBotonEliminar]="isAdmin"
         (accion)="manejarAccion($event)">
       </tabla-app>
     </div>

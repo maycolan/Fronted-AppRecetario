@@ -38,11 +38,10 @@ export class RecetaService {
 
   // GET /restaurantes/:restauranteId/recetas/:idUsuario
   darRecetas(restauranteId?: number): Observable<Receta[]> {
-    const uid = this.getUserId();
     const rid = this.getRestauranteId(restauranteId);
     const headers = this.getHeaders();
     return this.http.get<Receta[]>(
-      `${this.apiUrl}/restaurantes/${rid}/recetas/${uid}`,
+      `${this.apiUrl}/restaurantes/${rid}/recetas`,
       { headers }
     );
   }
@@ -57,13 +56,13 @@ export class RecetaService {
     );
   }
 
-  // POST /restaurantes/:restauranteId/recetas/:idUsuario
+  // POST /restaurantes/:restauranteId/recetas
   crearReceta(receta: Receta, restauranteId?: number): Observable<Receta> {
     const uid = this.getUserId();
     const rid = this.getRestauranteId(restauranteId);
     const headers = this.getHeaders();
     return this.http.post<Receta>(
-      `${this.apiUrl}/restaurantes/${rid}/recetas/${uid}`,
+      `${this.apiUrl}/restaurantes/${rid}/recetas`,
       receta,
       { headers }
     );

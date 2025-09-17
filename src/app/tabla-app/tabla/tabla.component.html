@@ -19,13 +19,15 @@
         (input)="pagina = 1"
       />
     </div>
-      <button
-        *ngIf="mostrarBotonCrear"
-        class="btn-purpura"
-        (click)="accion.emit({ accion: 'crear' })"
-      >
-        <i class="bi bi-plus"></i> Agregar
-      </button>
+
+    <!-- Botón Crear controlado por flag -->
+    <button
+      *ngIf="mostrarBotonCrear"
+      class="btn-purpura"
+      (click)="crear()"
+    >
+      <i class="bi bi-plus"></i> Agregar
+    </button>
   </div>
 
   <div class="tabla">
@@ -33,7 +35,7 @@
       <thead>
         <tr>
           <th
-            *ngFor="let col of columnas"
+            *ngFor="let col of columnasVisibles"
             [class.text-center]="col.tipo === 'accion' || col.tipo === 'calificacion'"
             [attr.role]="col.ordenable ? 'button' : null"
             (click)="col.ordenable ? cambiarCriterioDeOrden(col.campo) : null"
@@ -53,6 +55,7 @@
           </th>
         </tr>
       </thead>
+
       <tbody>
         <tr
           *ngFor="let fila of datosPaginados"
@@ -60,17 +63,18 @@
           (click)="manejarClickFila(fila)"
         >
           <td
-            *ngFor="let col of columnas"
+            *ngFor="let col of columnasVisibles"
             [class]="col.clase"
             [class.text-center]="col.tipo === 'calificacion' || col.tipo === 'accion'"
           >
             <ng-container [ngSwitch]="col.tipo">
+              <!-- Fecha -->
               <ng-container *ngSwitchCase="'fecha'">
-                {{ fila[col.campo] | date : col.formato || "dd/MM/yyyy" }}
+                {{ fila[col.campo] | date : col.formato || 'dd/MM/yyyy' }}
               </ng-container>
 
+              <!-- Acciones -->
               <ng-container *ngSwitchCase="'accion'">
-                <!-- Los clicks de acción no disparan el click de la fila -->
                 <i
                   *ngIf="fila.recetas"
                   style="cursor: pointer;"
@@ -79,20 +83,14 @@
                   (click)="$event.stopPropagation(); accion.emit({ accion: 'detalle', datos: fila })"
                 ></i>
                 <i
-                  *ngIf="fila.id"
+                  *ngIf="fila.id && mostrarBotonEditar"
                   class="bi bi-pencil-square fs-5 me-3"
-                  (click)="
-                    $event.stopPropagation();
-                    accion.emit({ accion: 'editar', datos: fila })
-                  "
+                  (click)="$event.stopPropagation(); editar(fila)"
                 ></i>
                 <i
                   *ngIf="fila.id && mostrarBotonEliminar"
                   class="bi bi-trash fs-5"
-                  (click)="
-                    $event.stopPropagation();
-                    accion.emit({ accion: 'eliminar', datos: fila })
-                  "
+                  (click)="$event.stopPropagation(); eliminar(fila)"
                   data-bs-toggle="modal"
                   data-bs-target="#confirmDeleteModal"
                 ></i>
@@ -100,14 +98,12 @@
 
               <!-- Calificación -->
               <ng-container *ngSwitchCase="'calificacion'">
-                <span
-                  class="calificacion-circle"
-                  [ngClass]="getColor(fila[col.campo])"
-                >
+                <span class="calificacion-circle" [ngClass]="getColor(fila[col.campo])">
                   {{ fila[col.campo] }}
                 </span>
               </ng-container>
 
+              <!-- Texto por defecto -->
               <ng-container *ngSwitchDefault>
                 {{ fila[col.campo] }}
               </ng-container>
@@ -132,9 +128,7 @@
       </li>
       <li
         class="page-item"
-        [class.disabled]="
-          pagina >= paginasTotales.length || paginasTotales.length === 0
-        "
+        [class.disabled]="pagina >= paginasTotales.length || paginasTotales.length === 0"
       >
         <a class="page-link" (click)="pagina = pagina + 1">Siguiente</a>
       </li>

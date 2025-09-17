@@ -8,8 +8,12 @@
       <p class="subtitulo">{{ subtitulo }}</p>
     </div>
 
-    <!-- Solo mostrar "Crear" cuando NO estamos en modo selección -->
-    <button class="btn-crear" *ngIf="!modoSeleccion" (click)="crearRestaurante()">
+
+    <button
+      class="btn-crear"
+      *ngIf="!modoSeleccion && !isChef"
+      (click)="crearRestaurante()"
+    >
       Crear Restaurante
     </button>
   </div>

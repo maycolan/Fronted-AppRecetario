@@ -15,7 +15,7 @@ type RestauranteConChefs = Restaurante & { chefs?: ChefLite[] };
 })
 export class RestauranteListarComponent implements OnInit {
   @Input() modoSeleccion = false;
-  @Input() mostrarEncabezado: boolean = true;
+  @Input() mostrarEncabezado: boolean = false;
   @Input() titulo = 'Restaurantes';
   @Input() subtitulo = 'Selecciona el restaurante que deseas administrar';
 
@@ -70,7 +70,7 @@ export class RestauranteListarComponent implements OnInit {
     });
   }
 
-  private get isChef(): boolean {
+  public get isChef(): boolean {
     return this.rol === 'chef';
   }
 

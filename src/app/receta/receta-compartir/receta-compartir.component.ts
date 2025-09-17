@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { RestauranteService } from '../../restaurante/restaurante.service';
@@ -10,10 +10,13 @@ import { Restaurante } from '../../restaurante/restaurante';
   styleUrls: ['./receta-compartir.component.css']
 })
 export class RecetaCompartirComponent implements OnInit {
+  @Input() restaurantes: Restaurante[] = []; 
   recetaId!: number;
   restauranteIdCtx: string | null = null;
   seleccionado: Restaurante | null = null;
   cargando = false;
+
+  restaurantesFiltrados: Restaurante[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -25,6 +28,11 @@ export class RecetaCompartirComponent implements OnInit {
   ngOnInit(): void {
     this.recetaId = Number(this.route.snapshot.paramMap.get('id'));
     this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
+
+    // Filtrar el restaurante actual
+    this.restaurantesFiltrados = this.restaurantes.filter(
+      r => r.id !== this.restauranteIdCtx
+    );
   }
 
   onSeleccionRestaurante(restaurante: Restaurante) {
