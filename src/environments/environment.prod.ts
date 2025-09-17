@@ -1,4 +1,4 @@
 export const environment = {
     production: false,
-    apiUrl: 'http://my-api-url'
+    apiUrl: 'https://misw4201-backend-g10-pruebas-af6090dcd1b3.herokuapp.com/'
   };
