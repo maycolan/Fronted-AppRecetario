@@ -3,14 +3,20 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UsuarioLoginComponent } from './usuario-login/usuario-login.component';
 import { UsuarioRegistroComponent } from './usuario-registro/usuario-registro.component';
+import { PerfilEditarComponent } from './perfil-editar/perfil-editar.component';
+import { EncabezadoAppModule } from '../encabezado-app/encabezado-app.module';
 
 @NgModule({
-  imports: [
-    CommonModule, ReactiveFormsModule
+  imports: [CommonModule, ReactiveFormsModule, EncabezadoAppModule],
+  exports: [
+    UsuarioLoginComponent,
+    UsuarioRegistroComponent,
+    PerfilEditarComponent,
   ],
-  exports: [UsuarioLoginComponent, UsuarioRegistroComponent],
-  declarations: [UsuarioLoginComponent, UsuarioRegistroComponent]
-
+  declarations: [
+    UsuarioLoginComponent,
+    UsuarioRegistroComponent,
+    PerfilEditarComponent,
+  ],
 })
-
-export class UsuarioModule { }
+export class UsuarioModule {}

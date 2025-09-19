@@ -46,6 +46,7 @@ import { RestauranteEditarComponent } from './restaurante/restaurante-editar/res
 import { RestauranteDetalleComponent } from './restaurante/restaurante-detalle/restaurante-detalle.component';
 
 import { RoleGuard } from './auth/role.guard';
+import { PerfilEditarComponent } from './usuario/perfil-editar/perfil-editar.component';
 
 const routes: Routes = [
   // Login / Registro
@@ -61,14 +62,14 @@ const routes: Routes = [
         path: '',
         component: RestauranteListarComponent,
         canActivate: [RoleGuard],
-        data: { expectedRoles: ['admin', 'chef'] }
+        data: { expectedRoles: ['admin', 'chef'] },
       },
       // Crear restaurante (no depende de id)
       {
         path: 'crear',
         component: RestauranteCrearComponent,
         canActivate: [RoleGuard],
-        data: { expectedRoles: ['admin'] }
+        data: { expectedRoles: ['admin'] },
       },
       // Contexto de un restaurante específico
       {
@@ -81,13 +82,13 @@ const routes: Routes = [
             path: 'detalle',
             component: RestauranteDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'editar',
             component: RestauranteEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
 
           // --- Recetas ---
@@ -95,29 +96,29 @@ const routes: Routes = [
             path: 'recetas',
             component: RecetaListaComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['chef', 'admin'] },
           },
           {
             path: 'receta/crear',
             component: RecetaCrearComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin', 'chef'] }
+            data: { expectedRoles: ['admin', 'chef'] },
           },
           {
             path: 'receta/editar/:rid',
             component: RecetaEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin', 'chef'] }
+            data: { expectedRoles: ['admin', 'chef'] },
           },
           {
             path: 'receta/detalle/:rid',
-            component: RecetaDetalleComponent
+            component: RecetaDetalleComponent,
           },
           {
             path: 'receta/compartir/:rid',
             component: RecetaCompartirComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
 
           // --- Menús ---
@@ -125,25 +126,25 @@ const routes: Routes = [
             path: 'menus',
             component: MenuListaComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['chef', 'admin'] },
           },
           {
             path: 'menu/crear',
             component: MenuCrearComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['chef', 'admin'] },
           },
           {
             path: 'menu/detalle/:mid',
             component: MenuDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['chef', 'admin'] },
           },
           {
             path: 'menu/editar/:mid',
             component: MenuEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['chef', 'admin'] },
           },
 
           // --- Ingredientes ---
@@ -151,25 +152,25 @@ const routes: Routes = [
             path: 'ingredientes',
             component: IngredienteListaComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['chef', 'admin'] }
+            data: { expectedRoles: ['chef', 'admin'] },
           },
           {
             path: 'ingrediente/crear',
             component: IngredienteCrearComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'ingrediente/editar/:iid',
             component: IngredienteEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'ingrediente/detalle/:iid',
             component: IngredienteDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin', 'chef'] }
+            data: { expectedRoles: ['admin', 'chef'] },
           },
 
           // --- Proveedores ---
@@ -177,25 +178,25 @@ const routes: Routes = [
             path: 'proveedores',
             component: ProveedorListaComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'proveedor/crear',
             component: ProveedorCrearComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'proveedor/editar/:pid',
             component: ProveedorEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'proveedor/detalle/:pid',
             component: ProveedorDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
 
           // --- Chefs ---
@@ -203,25 +204,25 @@ const routes: Routes = [
             path: 'chefs',
             component: ChefListarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'chef/crear',
             component: ChefCrearComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'chef/editar/:cid',
             component: ChefEditarComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'chef/detalle/:cid',
             component: ChefDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
 
           // --- Reportes ---
@@ -229,21 +230,29 @@ const routes: Routes = [
             path: 'reportes',
             component: ListarReportesComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
+            data: { expectedRoles: ['admin'] },
           },
           {
             path: 'reportecompra/:mid',
             component: ReporteCompraComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] }
-          }
-        ]
-      }
-    ]
+            data: { expectedRoles: ['admin'] },
+          },
+
+          // --- perfil ---
+          {
+            path: 'perfil',
+            component: PerfilEditarComponent,
+            canActivate: [RoleGuard],
+            data: { expectedRoles: ['admin', 'chef'] },
+          },
+        ],
+      },
+    ],
   },
 
   // Fallback
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({
