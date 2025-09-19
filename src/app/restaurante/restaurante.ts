@@ -5,6 +5,7 @@ export class Restaurante {
   telefono: string;
   horario_atencion: string;
   tipo_comida: string;
+  foto: string;
 
   constructor(
     id: string,
@@ -12,7 +13,8 @@ export class Restaurante {
     direccion: string,
     telefono: string,
     horario_atencion: string,
-    tipo_comida: string
+    tipo_comida: string,
+    foto: string
   ) {
     this.id = id;
     this.nombre = nombre;
@@ -20,5 +22,6 @@ export class Restaurante {
     this.telefono = telefono;
     this.horario_atencion = horario_atencion;
     this.tipo_comida = tipo_comida;
+    this.foto = foto
   }
 }

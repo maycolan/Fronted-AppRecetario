@@ -28,10 +28,19 @@
   </div>
 
   <!-- Imagen del restaurante -->
-  <div class="imagen">
-    <!-- Aquí irá la imagen cuando se realicen los cambios en el backend -->
-    <div class="placeholder">Imagen del restaurante</div>
-  </div>
+
+
+      <div
+        class="imagen"
+        *ngIf="imagenPreview"
+      >
+        <img
+          [src]="imagenPreview"
+          alt="Foto del menú"
+          class="img-fluid rounded-3 shadow"
+        />
+      </div>
+
 </div>
 
 <div class="modal fade" id="confirmDeleteModal" tabindex="-1">

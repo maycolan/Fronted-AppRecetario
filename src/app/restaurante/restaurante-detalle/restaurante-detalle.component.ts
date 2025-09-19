@@ -11,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class RestauranteDetalleComponent implements OnInit {
   restaurante: Restaurante | null = null;
+  imagenPreview: string | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -26,6 +27,7 @@ export class RestauranteDetalleComponent implements OnInit {
     this.restauranteService.darRestaurante(idRestaurante).subscribe(
       (restaurante) => {
         this.restaurante = restaurante;
+        this.imagenPreview = restaurante.foto ? `data:image/png;base64,${restaurante.foto}` : null;
       },
       (error) => {
         console.error('Error al cargar el restaurante:', error);

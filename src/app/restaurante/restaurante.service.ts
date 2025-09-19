@@ -21,13 +21,13 @@ export class RestauranteService {
     });
   }
 
-  crearRestaurante(restaurante: Restaurante): Observable<Restaurante> {
+  crearRestaurante(formData: any): Observable<any> {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${sessionStorage.getItem('token')}`,
     });
-    return this.http.post<Restaurante>(
+    return this.http.post<any>(
       `${this.apiUrl}/restaurantes`,
-      restaurante,
+      formData,
       { headers: headers }
     );
   }
@@ -42,15 +42,8 @@ export class RestauranteService {
     );
   }
 
-  editarRestaurante(restaurante: Restaurante): Observable<Restaurante> {
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
-    });
-    return this.http.put<Restaurante>(
-      `${this.apiUrl}/restaurante/${restaurante.id}`,
-      restaurante,
-      { headers: headers }
-    );
+  editarRestaurante(id: number, formData: FormData) {
+    return this.http.put(`${this.apiUrl}/restaurante/${id}`, formData);
   }
 
   eliminarRestaurante(idRestaurante: number): Observable<Restaurante> {
@@ -63,7 +56,7 @@ export class RestauranteService {
     );
   }
 
-    
+
   actualizarChefsRestaurante(idRestaurante: number, chefIds: number[]): Observable<any> {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${sessionStorage.getItem('token')}`,
@@ -85,5 +78,5 @@ export class RestauranteService {
     { headers }
   );
   }
-  
+
 }

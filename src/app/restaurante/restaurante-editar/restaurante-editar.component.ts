@@ -17,6 +17,8 @@ type AccionTabla = { accion: 'editar' | 'eliminar' | 'crear' | 'detalle', datos?
   styleUrls: ['./restaurante-editar.component.css'],
 })
 export class RestauranteEditarComponent implements OnInit {
+  imagenPreview: string | ArrayBuffer | null = null;
+  archivoSeleccionado: File | null = null;
   restaurante!: Restaurante;
   restauranteForm: FormGroup = {} as FormGroup;
 
@@ -72,6 +74,16 @@ export class RestauranteEditarComponent implements OnInit {
           horario_atencion: restaurante.horario_atencion,
           tipo_comida: restaurante.tipo_comida,
         });
+        if (restaurante.foto) {
+          this.imagenPreview = `data:image/png;base64,${restaurante.foto}`;
+          const file = this.base64ToFile(restaurante.foto, 'restaurante.png');
+          this.archivoSeleccionado = file;
+          this.restauranteForm.patchValue({ foto: file });
+        } else {
+          this.imagenPreview = null;
+          this.archivoSeleccionado = null;
+        }
+
 
         // Si el backend devuelve los chefs ya asociados:
         const asociados = (restaurante as any)?.chefs as Chef[] | undefined;
@@ -107,6 +119,15 @@ export class RestauranteEditarComponent implements OnInit {
     );
   }
 
+  private base64ToFile(base64: string, filename: string, mimeType: string = 'image/png'): File {
+    const byteString = atob(base64);
+    const ab = new ArrayBuffer(byteString.length);
+    const ia = new Uint8Array(ab);
+    for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+    return new File([ab], filename, { type: mimeType });
+  }
+
+
   // --- Chips (seleccionados)
   get selectedChefs(): Chef[] {
     const ids = new Set(Array.from(this.selectedChefIds));
@@ -127,7 +148,7 @@ export class RestauranteEditarComponent implements OnInit {
     if (!fila) return;
 
     switch (evt.accion) {
-      case 'editar': 
+      case 'editar':
         if (!this.selectedChefIds.has(Number(fila.id))) {
           this.addChef(fila.id);
           this.toastr.success(`Chef "${fila.nombre}" agregado`, 'Asignación');
@@ -149,8 +170,27 @@ export class RestauranteEditarComponent implements OnInit {
   }
 
   // --- submit ---
-  editarRestaurante(cambioRestaurante: Restaurante): void {
-    this.restauranteService.editarRestaurante(cambioRestaurante).pipe(
+// --- submit ---
+editarRestaurante(): void {
+  const formData = new FormData();
+  formData.append('nombre', this.restauranteForm.get('nombre')?.value || '');
+  formData.append('direccion', this.restauranteForm.get('direccion')?.value || '');
+  formData.append('telefono', this.restauranteForm.get('telefono')?.value || '');
+  formData.append('horario_atencion', this.restauranteForm.get('horario_atencion')?.value || '');
+  formData.append('tipo_comida', this.restauranteForm.get('tipo_comida')?.value || '');
+
+
+  if (this.archivoSeleccionado) {
+    formData.append('foto', this.archivoSeleccionado);
+  } else {
+    formData.append('eliminar_foto', 'true');
+  }
+
+
+    this.restauranteService.editarRestaurante(
+      Number(this.restauranteForm.get('id')?.value),
+      formData
+    ).pipe(
       switchMap(() =>
         this.restauranteService.actualizarChefsRestaurante(
           Number(this.restauranteForm.get('id')?.value),
@@ -179,7 +219,35 @@ export class RestauranteEditarComponent implements OnInit {
     ).subscribe();
   }
 
+
   cancelarRestaurante(): void {
     this.routerPath.navigate(['/restaurantes']);
   }
+
+  manejarArchivo(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  this.procesarArchivo(input.files?.[0]);
+}
+
+manejarDrop(event: DragEvent): void {
+  event.preventDefault();
+  this.procesarArchivo(event.dataTransfer?.files[0]);
+}
+
+permitirDrop(event: DragEvent): void { event.preventDefault(); }
+
+eliminarImagen(): void {
+  this.imagenPreview = null;
+  this.archivoSeleccionado = null;
+}
+
+private procesarArchivo(file?: File): void {
+  if (file) {
+    this.archivoSeleccionado = file;
+    const reader = new FileReader();
+    reader.onload = () => this.imagenPreview = reader.result;
+    reader.readAsDataURL(file);
+  }
+}
+
 }

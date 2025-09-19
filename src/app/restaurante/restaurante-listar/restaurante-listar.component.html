@@ -27,7 +27,14 @@
       [class.seleccionado]="isSeleccionado(restaurante)"
       style="cursor: pointer"
     >
-      <div class="imagen-placeholder"></div>
+      <div class="imagen" *ngIf="restaurante.foto">
+        <img
+          [src]="'data:image/png;base64,' + restaurante.foto"
+          alt="Foto del menú"
+          class="img-fluid rounded-3 shadow"
+        />
+      </div>
+
       <h3 class="nombre">{{ restaurante.nombre }}</h3>
       <p class="direccion">{{ restaurante.direccion }}</p>
     </div>
