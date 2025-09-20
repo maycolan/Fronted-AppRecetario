@@ -27,7 +27,12 @@ export class RestauranteDetalleComponent implements OnInit {
     this.restauranteService.darRestaurante(idRestaurante).subscribe(
       (restaurante) => {
         this.restaurante = restaurante;
-        this.imagenPreview = restaurante.foto ? `data:image/png;base64,${restaurante.foto}` : null;
+
+        this.restauranteService.setRestauranteActual(restaurante);
+
+        this.imagenPreview = restaurante.foto
+          ? `data:image/png;base64,${restaurante.foto}`
+          : null;
       },
       (error) => {
         console.error('Error al cargar el restaurante:', error);
@@ -42,9 +47,8 @@ export class RestauranteDetalleComponent implements OnInit {
   }
 
   verRestaurante(): void {
-  this.routerPath.navigate(['/restaurantes', this.restaurante.id, 'recetas']);
+    this.routerPath.navigate(['/restaurantes', this.restaurante.id, 'recetas']);
   }
-
 
   confirmarBorrado(): void {
     const idRestaurante = parseInt(this.route.snapshot.params['id'], 10);

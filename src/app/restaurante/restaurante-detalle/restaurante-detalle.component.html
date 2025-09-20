@@ -1,8 +1,9 @@
-
 <div class="detalle-restaurante" *ngIf="restaurante">
   <!-- Información del restaurante -->
   <div class="info">
-    <h1 class="nombre">{{ restaurante.nombre }}</h1>
+    <h1 class="nombre" (click)="verRestaurante()">
+      {{ restaurante.nombre }}
+    </h1>
 
     <p><strong>Dirección:</strong> {{ restaurante.direccion }}</p>
 
@@ -22,62 +23,15 @@
       >
         Eliminar
       </button>
-
-      <button class="btn btn-primary" (click)="verRestaurante()">Ver Restaurante</button>
     </div>
   </div>
 
   <!-- Imagen del restaurante -->
-
-
-      <div
-        class="imagen"
-        *ngIf="imagenPreview"
-      >
-        <img
-          [src]="imagenPreview"
-          alt="Foto del menú"
-          class="img-fluid rounded-3 shadow"
-        />
-      </div>
-
-</div>
-
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header bg-purpura text-white">
-        <h5 class="modal-title">Confirmar eliminación</h5>
-        <button
-          type="button"
-          class="btn-close"
-          data-bs-dismiss="modal"
-        ></button>
-      </div>
-
-      <div class="modal-body">
-        ¿Estás seguro de eliminar el restaurante
-        <strong>{{ restaurante?.nombre }}</strong
-        >?
-      </div>
-
-      <div class="modal-footer">
-        <button
-          type="button"
-          class="btn btn-secondary btn-sm"
-          data-bs-dismiss="modal"
-        >
-          Cancelar
-        </button>
-        <button
-          type="button"
-          class="btn btn-purpura btn-sm"
-          data-bs-dismiss="modal"
-          (click)="confirmarBorrado()"
-        >
-          Confirmar
-        </button>
-      </div>
-    </div>
+  <div class="imagen" *ngIf="imagenPreview">
+    <img
+      [src]="imagenPreview"
+      alt="Foto del menú"
+      class="img-fluid rounded-3 shadow"
+    />
   </div>
 </div>

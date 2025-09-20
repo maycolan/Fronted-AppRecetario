@@ -1,6 +1,31 @@
 <app-encabezado></app-encabezado>
 
-<div class="perfil-container animate-fade-in" *ngIf="perfil">
+<!-- Menú superior -->
+<div class="perfil-menu">
+  <button
+    class="menu-btn"
+    [ngClass]="{ 'active-perfil': modo === 'perfil' }"
+    (click)="modo = 'perfil'"
+  >
+    Editar Perfil
+  </button>
+  <button
+    class="menu-btn"
+    [ngClass]="{ 'active-restaurantes': modo === 'restaurantes' }"
+    (click)="modo = 'restaurantes'"
+  >
+    Administrar Restaurantes
+  </button>
+  <button class="menu-btn salir" (click)="cerrarSesion()">Cerrar Sesión</button>
+</div>
+
+
+
+<!-- === PERFIL === -->
+<div
+  class="perfil-container animate-fade-in"
+  *ngIf="perfil && modo === 'perfil'"
+>
   <!-- Encabezado -->
   <div class="perfil-header">
     <h2>Perfil de {{ perfil.usuario }}</h2>
@@ -19,7 +44,6 @@
         <label>Usuario</label>
         <input class="form-control" formControlName="usuario" />
       </div>
-
       <div class="perfil-item">
         <label>Contraseña</label>
         <input class="form-control" formControlName="pwd" type="password" />
@@ -52,4 +76,9 @@
       </button>
     </div>
   </form>
+</div>
+
+<!-- === RESTAURANTES === -->
+<div *ngIf="modo === 'restaurantes'">
+  <app-restaurante-listar></app-restaurante-listar>
 </div>

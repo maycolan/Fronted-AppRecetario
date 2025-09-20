@@ -2,6 +2,7 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { EncabezadoComponent } from './encabezado.component';
 
@@ -11,7 +12,8 @@ describe('EncabezadoComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ EncabezadoComponent ]
+      declarations: [ EncabezadoComponent ],
+      imports: [HttpClientTestingModule]
     })
     .compileComponents();
   }));

@@ -8,7 +8,7 @@ describe('RestauranteService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule], // 👈 necesario porque el servicio usa HttpClient
+      imports: [HttpClientTestingModule],
     });
     service = TestBed.inject(RestauranteService);
   });

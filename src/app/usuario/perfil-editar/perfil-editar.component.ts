@@ -13,8 +13,8 @@ import { Perfil } from '../perfil';
 export class PerfilEditarComponent implements OnInit {
   perfilForm!: FormGroup;
   perfil!: Perfil;
+  modo: 'perfil' | 'restaurantes' = 'perfil';
 
-  // Campos dinámicos para chef
   chefCampos = [
     { label: 'Nombre', control: 'nombre', type: 'text' },
     { label: 'Teléfono', control: 'telefono', type: 'text' },
@@ -41,21 +41,19 @@ export class PerfilEditarComponent implements OnInit {
       especialidad: [''],
       tipo: [''],
     });
-
     this.usuarioService.darPerfil(idUsuario).subscribe({
       next: (perfil) => {
         this.perfil = perfil;
         this.perfilForm.patchValue(perfil);
         this.perfilForm.markAsPristine();
+
+        sessionStorage.setItem('usuario', perfil.usuario);
+
         this.toastrService.success(
           'Información cargada exitosamente',
           'Perfil',
           { closeButton: true }
         );
-      },
-      error: (error) => {
-        console.error('Error al cargar el perfil:', error);
-        this.toastrService.error('No se pudo cargar el perfil', 'Error');
       },
     });
   }
@@ -76,7 +74,6 @@ export class PerfilEditarComponent implements OnInit {
       next: () => {
         this.toastrService.success('Perfil actualizado correctamente', 'Éxito');
         this.perfilForm.markAsPristine();
-        this.router.navigate(['/restaurantes']);
       },
       error: (error) => {
         console.error('Error al actualizar perfil:', error);
@@ -86,6 +83,15 @@ export class PerfilEditarComponent implements OnInit {
   }
 
   cancelar() {
-    this.router.navigate(['/restaurantes']);
+    if (this.perfil) {
+      this.perfilForm.reset(this.perfil);
+      this.perfilForm.markAsPristine();
+      this.toastrService.info('Cambios descartados', 'Perfil');
+    }
+  }
+
+  cerrarSesion() {
+    sessionStorage.clear();
+    this.router.navigate(['/']);
   }
 }

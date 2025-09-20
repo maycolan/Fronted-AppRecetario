@@ -82,7 +82,7 @@ const routes: Routes = [
             path: 'detalle',
             component: RestauranteDetalleComponent,
             canActivate: [RoleGuard],
-            data: { expectedRoles: ['admin'] },
+            data: { expectedRoles: ['admin', 'chef'] },
           },
           {
             path: 'editar',
