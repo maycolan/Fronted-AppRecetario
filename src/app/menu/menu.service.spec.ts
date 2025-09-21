@@ -1,3 +1,4 @@
+// src/app/menu/menu.service.spec.ts
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { MenuService } from './menu.service';
@@ -7,6 +8,8 @@ import { environment } from '../../environments/environment';
 describe('MenuService', () => {
   let service: MenuService;
   let httpMock: HttpTestingController;
+
+  const RID = 2; // restauranteId usado en las pruebas
 
   beforeEach(() => {
     sessionStorage.setItem('token', 'FAKE_TOKEN');
@@ -34,61 +37,59 @@ describe('MenuService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('darMenus debería hacer GET a /menus con headers', () => {
-    service.darMenus().subscribe();
-    const req = httpMock.expectOne(`${environment.apiUrl}/menus`);
+  it('darMenus debería hacer GET a /restaurantes/:rid/menus con headers', () => {
+    service.darMenus(RID).subscribe();
+    const req = httpMock.expectOne(`${environment.apiUrl}/restaurantes/${RID}/menus`);
     expect(req.request.method).toBe('GET');
     expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
     req.flush({ menus: [] });
   });
 
-  it('crearMenuConFoto debería hacer POST a /menus con FormData y headers', () => {
+  it('crearMenuConFoto debería hacer POST a /restaurantes/:rid/menus con FormData y headers', () => {
     const formData = new FormData();
     formData.append('nombre', 'Menú Test');
 
-    service.crearMenuConFoto(formData).subscribe();
-    const req = httpMock.expectOne(`${environment.apiUrl}/menus`);
+    service.crearMenuConFoto(RID, formData).subscribe();
+    const req = httpMock.expectOne(`${environment.apiUrl}/restaurantes/${RID}/menus`);
     expect(req.request.method).toBe('POST');
     expect(req.request.body instanceof FormData).toBeTrue();
     expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
     req.flush({});
   });
 
-  it('darMenu debería hacer GET a /menu/:id con headers', () => {
-    service.darMenu(10).subscribe();
-    const req = httpMock.expectOne(`${environment.apiUrl}/menu/10`);
+  it('darMenu debería hacer GET a /restaurantes/:rid/menu/:id con headers', () => {
+    service.darMenu(RID, 10).subscribe();
+    const req = httpMock.expectOne(`${environment.apiUrl}/restaurantes/${RID}/menu/10`);
     expect(req.request.method).toBe('GET');
     expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
     req.flush({ id: 10, nombre: 'Test' });
   });
 
-  it('crearMenu debería hacer POST a /menus/:idUsuario con headers', () => {
-    const menu = { nombre: 'Nuevo' };
+  it('editarMenu debería hacer PUT a /restaurantes/:rid/menu/:id con FormData y headers', () => {
+    const formData = new FormData();
+    formData.append('nombre', 'Editado');
 
-    service.crearMenu(menu).subscribe();
-    const req = httpMock.expectOne(`${environment.apiUrl}/menus/123`);
-    expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual(menu);
-    expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
-    req.flush({});
-  });
-
-  it('editarMenu debería hacer PUT a /menu/:id con headers', () => {
-    const menu = { id: 5, nombre: 'Editado' };
-
-    service.editarMenu(5, menu).subscribe();
-    const req = httpMock.expectOne(`${environment.apiUrl}/menu/5`);
+    service.editarMenu(RID, 5, formData).subscribe();
+    const req = httpMock.expectOne(`${environment.apiUrl}/restaurantes/${RID}/menu/5`);
     expect(req.request.method).toBe('PUT');
-    expect(req.request.body).toEqual(menu);
+    expect(req.request.body instanceof FormData).toBeTrue();
     expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
     req.flush({});
   });
 
-  it('borrarMenu debería hacer DELETE a /menu/:id con headers', () => {
-    service.borrarMenu(8).subscribe();
-    const req = httpMock.expectOne(`${environment.apiUrl}/menu/8`);
+  it('borrarMenu debería hacer DELETE a /restaurantes/:rid/menu/:id con headers', () => {
+    service.borrarMenu(RID, 8).subscribe();
+    const req = httpMock.expectOne(`${environment.apiUrl}/restaurantes/${RID}/menu/8`);
     expect(req.request.method).toBe('DELETE');
     expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
     req.flush({});
+  });
+
+  it('reporteCompra debería hacer GET a /restaurantes/:rid/reporte-compra/:mid con headers', () => {
+    service.reporteCompra(RID, 11).subscribe();
+    const req = httpMock.expectOne(`${environment.apiUrl}/restaurantes/${RID}/reporte-compra/11`);
+    expect(req.request.method).toBe('GET');
+    expect(req.request.headers.get('Authorization')).toBe(expectedHeaders.get('Authorization'));
+    req.flush({ total: 0, recetas: [] });
   });
 });

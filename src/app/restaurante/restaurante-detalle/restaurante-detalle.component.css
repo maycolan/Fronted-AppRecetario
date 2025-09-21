@@ -1,10 +1,12 @@
 .detalle-restaurante {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem;
-  margin: 2rem auto;
-  max-width: 1100px;
+  justify-content: center;  
+  align-items: center;      
+  gap: 2.5rem;
+  height: 100vh;            
+  padding: 2rem;             
+  max-width: 1200px;
+  margin: 0 auto;           
 }
 
 .detalle-restaurante .info {
@@ -12,13 +14,21 @@
 }
 
 .detalle-restaurante .nombre {
-  font-size: 2rem;
+  font-size: 2.5rem;   /* más grande que antes */
   font-weight: bold;
   margin-bottom: 1rem;
+  cursor: pointer;
+  color: #111;         /* negro elegante */
+  transition: color 0.2s ease;
+}
+
+.detalle-restaurante .nombre:hover {
+  color: #444;         /* gris más claro al pasar el mouse */
+  text-decoration: underline;
 }
 
 .detalle-restaurante p {
-  margin: 0.3rem 0;
+  margin: 0.4rem 0;
   font-size: 1rem;
   color: #333;
 }
@@ -29,7 +39,7 @@
 }
 
 .acciones {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   display: flex;
   gap: 1rem;
 }
@@ -54,7 +64,7 @@
 
 .detalle-restaurante .imagen {
   flex: 1;
-  max-width: 500px;
+  max-width: 550px; 
   border-radius: 12px;
   overflow: hidden;
 }

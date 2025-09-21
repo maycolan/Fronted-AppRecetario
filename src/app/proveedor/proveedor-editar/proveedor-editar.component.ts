@@ -18,6 +18,9 @@ export class ProveedorEditarComponent implements OnInit {
   ingredientesSubForm: FormArray = {} as FormArray;
   listaIngredientes: Ingrediente[];
 
+  // id del restaurante en contexto
+  restauranteIdCtx: string | null = null;
+
   constructor(
     private formBuilder: FormBuilder,
     private router: ActivatedRoute,
@@ -28,9 +31,9 @@ export class ProveedorEditarComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    const idProveedor = parseInt(this.router.snapshot.params['id']);
+    const idProveedor = parseInt(this.router.snapshot.paramMap.get('pid') || '0', 10);
+    this.restauranteIdCtx = this.router.parent?.snapshot.paramMap.get('id') ?? null;
 
-    // Inicializamos el formulario vacío
     this.ingredientesSubForm = this.formBuilder.array([]);
     this.proveedorForm = this.formBuilder.group({
       id: [0],
@@ -43,16 +46,13 @@ export class ProveedorEditarComponent implements OnInit {
       ingredientes: this.ingredientesSubForm,
     });
 
-    // Traemos los ingredientes disponibles
     this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
       this.listaIngredientes = ingredientes;
     });
 
-    // Traemos los datos del proveedor
     this.proveedorService.darProveedor(idProveedor).subscribe((proveedor) => {
       this.proveedor = proveedor;
 
-      // Actualizamos los valores del formulario
       this.proveedorForm.patchValue({
         id: proveedor.id,
         nombre: proveedor.nombre,
@@ -63,7 +63,6 @@ export class ProveedorEditarComponent implements OnInit {
         calificacion: proveedor.calificacion,
       });
 
-      // Limpiamos el FormArray y agregamos los ingredientes
       this.ingredientesSubForm.clear();
       for (const pi of proveedor.ingredientes) {
         this.adicionarElemento(pi.id, pi.ingrediente.id, pi.precio, pi.cantidad);
@@ -72,27 +71,17 @@ export class ProveedorEditarComponent implements OnInit {
   }
 
   editarProveedor(cambioProveedor: Proveedor): void {
-    console.log(cambioProveedor);
     this.proveedorService.editarProveedor(cambioProveedor).subscribe(
       () => {
-        this.toastr.success(
-          'El proveedor ha sido editado exitosamente',
-          'Edición de proveedor'
-        );
+        this.toastr.success('El proveedor ha sido editado exitosamente', 'Edición de proveedor');
         this.proveedorForm.reset();
-        this.routerPath.navigate(['/proveedores']);
+        this.routerPath.navigate(['/restaurantes', this.restauranteIdCtx, 'proveedores']);
       },
       (error) => {
         if (error.statusText === 'UNAUTHORIZED') {
-          this.toastr.error(
-            'Error',
-            'Su sesión ha caducado, por favor vuelva a iniciar sesión.'
-          );
+          this.toastr.error('Error', 'Su sesión ha caducado, por favor vuelva a iniciar sesión.');
         } else if (error.statusText === 'UNPROCESSABLE ENTITY') {
-          this.toastr.error(
-            'Error',
-            'No hemos podido identificarlo, por favor vuelva a iniciar sesión.'
-          );
+          this.toastr.error('Error', 'No hemos podido identificarlo, por favor vuelva a iniciar sesión.');
         } else {
           this.toastr.error('Error', 'Ha ocurrido un error. ' + error.message);
         }
@@ -100,12 +89,7 @@ export class ProveedorEditarComponent implements OnInit {
     );
   }
 
-  adicionarElemento(
-    id: number,
-    idIngrediente: number,
-    precio: number,
-    cantidad: number
-  ): void {
+  adicionarElemento(id: number, idIngrediente: number, precio: number, cantidad: number): void {
     const filaNueva = this.formBuilder.group({
       id: [id],
       precio: [precio ?? null, Validators.required],
@@ -116,7 +100,7 @@ export class ProveedorEditarComponent implements OnInit {
   }
 
   cancelarProveedor(): void {
-    this.routerPath.navigate(['/proveedores']);
+    this.routerPath.navigate(['/restaurantes', this.restauranteIdCtx, 'proveedores']);
   }
 
   adicionarIngrediente(): void {
@@ -134,17 +118,10 @@ export class ProveedorEditarComponent implements OnInit {
   }
 
   getIngredientesDisponibles(index: number): Ingrediente[] {
-  if (!this.listaIngredientes) return [];
-
-  // Ingredientes ya seleccionados en el formulario
-  const seleccionados = this.ingredientesSubForm.controls
-    .map((ctrl, i) => (i !== index ? ctrl.get('idIngrediente')?.value : null))
-    .filter((id) => id !== null);
-
-  // Filtrar los que no están seleccionados
-  return this.listaIngredientes.filter(
-    (ing) => !seleccionados.includes(ing.id)
-  );
-}
-
+    if (!this.listaIngredientes) return [];
+    const seleccionados = this.ingredientesSubForm.controls
+      .map((ctrl, i) => (i !== index ? ctrl.get('idIngrediente')?.value : null))
+      .filter((id) => id !== null);
+    return this.listaIngredientes.filter((ing) => !seleccionados.includes(ing.id));
+  }
 }

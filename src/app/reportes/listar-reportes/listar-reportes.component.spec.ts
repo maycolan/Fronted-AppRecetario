@@ -3,6 +3,8 @@ import { By } from '@angular/platform-browser';
 import { ListarReportesComponent } from './listar-reportes.component';
 import { EncabezadoAppModule } from 'src/app/encabezado-app/encabezado-app.module';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('ListarReportesComponent', () => {
   let component: ListarReportesComponent;
@@ -11,7 +13,10 @@ describe('ListarReportesComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ListarReportesComponent],
-      imports: [EncabezadoAppModule],
+      imports: [EncabezadoAppModule,
+        HttpClientTestingModule,   // 
+        RouterTestingModule        //  
+      ],
       schemas: [NO_ERRORS_SCHEMA], // Ignora los componentes hijos no declarados
     }).compileComponents();
   });

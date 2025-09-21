@@ -1,3 +1,4 @@
+// src/app/menu/menu-crear/menu-crear.component.spec.ts
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -6,7 +7,14 @@ import { of, throwError } from 'rxjs';
 import { MenuCrearComponent } from './menu-crear.component';
 import { MenuService } from '../menu.service';
 import { RecetaService } from 'src/app/receta/receta.service';
-import { EncabezadoComponent } from 'src/app/encabezado-app/encabezado/encabezado.component';
+
+// Usa un stub simple del encabezado para evitar dependencias extras
+import { Component } from '@angular/core';
+@Component({ selector: 'app-encabezado', template: '' })
+class EncabezadoStubComponent {}
+
+import { RouterTestingModule } from '@angular/router/testing';
+import { ActivatedRoute } from '@angular/router';
 
 describe('MenuCrearComponent', () => {
   let component: MenuCrearComponent;
@@ -18,12 +26,23 @@ describe('MenuCrearComponent', () => {
     mockMenuService = jasmine.createSpyObj('MenuService', ['crearMenuConFoto']);
     mockRecetaService = jasmine.createSpyObj('RecetaService', ['darRecetas']);
 
+    // 🔧 Mock de ActivatedRoute con parent/:id para que ngOnInit no haga return
+    const mockActivatedRoute = {
+      parent: { snapshot: { paramMap: new Map([['id', '123']]) } }
+    };
+
     await TestBed.configureTestingModule({
-      declarations: [MenuCrearComponent, EncabezadoComponent],
-      imports: [ReactiveFormsModule, FormsModule, HttpClientTestingModule],
+      declarations: [MenuCrearComponent, EncabezadoStubComponent],
+      imports: [
+        ReactiveFormsModule,
+        FormsModule,
+        HttpClientTestingModule,
+        RouterTestingModule // provee Router/ActivatedRoute infra
+      ],
       providers: [
         { provide: MenuService, useValue: mockMenuService },
-        { provide: RecetaService, useValue: mockRecetaService }
+        { provide: RecetaService, useValue: mockRecetaService },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents();
 
@@ -31,8 +50,8 @@ describe('MenuCrearComponent', () => {
     component = fixture.componentInstance;
 
     mockRecetaService.darRecetas.and.returnValue(of([
-      { id: 1, nombre: 'Receta 1', porcion: 2, preparacion: 'Desc 1', ingredientes: [], duracion: 30 },
-      { id: 2, nombre: 'Receta 2', porcion: 4, preparacion: 'Desc 2', ingredientes: [], duracion: 45 }
+      { id: 1, nombre: 'Receta 1', porcion: 2, preparacion: 'Desc 1', ingredientes: [], duracion: 30 } as any,
+      { id: 2, nombre: 'Receta 2', porcion: 4, preparacion: 'Desc 2', ingredientes: [], duracion: 45 } as any
     ]));
 
     fixture.detectChanges();
@@ -60,8 +79,6 @@ describe('MenuCrearComponent', () => {
     expect(component.recetas.length).toBe(recetasIniciales - 1);
   });
 
-
-
   it('debería resetear el formulario al cancelar', () => {
     component.menuForm.patchValue({
       nombre: 'Test',
@@ -87,8 +104,6 @@ describe('MenuCrearComponent', () => {
     expect(component.errorMessage).toBe('Por favor complete todos los campos obligatorios.');
   });
 
-
-
   it('debería manejar error en el servicio al agregar()', () => {
     component.menuForm.patchValue({
       nombre: 'Menú Error',
@@ -98,7 +113,9 @@ describe('MenuCrearComponent', () => {
     });
     component.recetas.at(0).patchValue({ idReceta: 1, personas: 2 });
 
-    mockMenuService.crearMenuConFoto.and.returnValue(throwError(() => ({ error: { mensaje: 'Error del backend' } })));
+    mockMenuService.crearMenuConFoto.and.returnValue(
+      throwError(() => ({ error: { mensaje: 'Error del backend' } }))
+    );
 
     component.agregar();
 

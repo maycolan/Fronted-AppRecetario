@@ -114,3 +114,9 @@
   border: 1px solid #6c63ff;
   opacity: 0.4;
 }
+
+/* Marca visual cuando está seleccionado en modo selección */
+.restaurante-card.seleccionado {
+  outline: 3px solid #6c63ff33;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}

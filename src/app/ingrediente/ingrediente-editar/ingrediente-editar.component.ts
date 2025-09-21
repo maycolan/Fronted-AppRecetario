@@ -14,7 +14,11 @@ export class IngredienteEditarComponent implements OnInit {
 
   ingrediente: Ingrediente;
   ingredienteForm: FormGroup;
+  // Guardamos objetos con { precio, proveedor, ... } para poder elegir el más barato
   proveedores: any[] = [];
+
+  // id del restaurante en contexto (ruta padre)
+  restauranteIdCtx: string | null = null;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -25,16 +29,21 @@ export class IngredienteEditarComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    const idIngrediente = parseInt(this.router.snapshot.params['id']);
+    // param de ingrediente en las rutas anidadas es :iid
+    const idIngrediente = parseInt(this.router.snapshot.paramMap.get('iid') || '0', 10);
+    // id del restaurante viene del padre :id
+    this.restauranteIdCtx = this.router.parent?.snapshot.paramMap.get('id') ?? null;
+
     this.ingredienteService.darIngrediente(idIngrediente).subscribe((ingrediente) => {
       this.ingrediente = ingrediente;
 
-      // proveedores asociados a este ingrediente
-      this.proveedores = ingrediente.proveedores.map((p: any) => p.proveedor);
+      // Mantén la lista completa para poder acceder a precio y proveedor
+      this.proveedores = ingrediente.proveedores ?? [];
 
       this.ingredienteForm = this.formBuilder.group({
         id: [this.ingrediente.id, []],
         nombre: [this.ingrediente.nombre, [Validators.required, Validators.minLength(2)]],
+        // el backend espera proveedorId cuando se elige proveedor
         proveedorId: [this.ingrediente.mejor_proveedor?.id || null, [Validators.required]]
       });
     });
@@ -44,7 +53,8 @@ export class IngredienteEditarComponent implements OnInit {
     this.ingredienteService.editarIngrediente(ingrediente).subscribe(() => {
       this.toastr.success("Información editada", "Confirmation");
       this.ingredienteForm.reset();
-      this.routerPath.navigate(['/ingredientes/']);
+      // volver a la lista anidada dentro del restaurante
+      this.routerPath.navigate(['/restaurantes', this.restauranteIdCtx, 'ingredientes']);
     },
     error => {
       if (error.statusText === "UNAUTHORIZED") {
@@ -59,17 +69,25 @@ export class IngredienteEditarComponent implements OnInit {
 
   cancelarIngrediente(): void {
     this.ingredienteForm.reset();
-    this.routerPath.navigate(['/ingredientes/']);
+    this.routerPath.navigate(['/restaurantes', this.restauranteIdCtx, 'ingredientes']);
   }
 
   seleccionarMasBarato(): void {
-  if (this.proveedores.length > 0) {
-    const proveedorMasBarato = this.proveedores.reduce((prev, curr) =>
-      prev.precio < curr.precio ? prev : curr
-    );
-    this.ingredienteForm.get('proveedorId')?.setValue(proveedorMasBarato.id);
-    this.toastr.info(`Proveedor más barato seleccionado: ${proveedorMasBarato.nombre}`, "Info");
-  }
-}
+    if (this.proveedores.length > 0) {
+      // cada item tiene forma { precio, proveedor, cantidad, ... }
+      const proveedorMasBarato = this.proveedores.reduce((prev, curr) => {
+        const pPrev = Number(prev?.precio ?? Infinity);
+        const pCurr = Number(curr?.precio ?? Infinity);
+        return pPrev <= pCurr ? prev : curr;
+      });
 
+      const proveedorId = proveedorMasBarato?.proveedor?.id ?? null;
+      const proveedorNombre = proveedorMasBarato?.proveedor?.nombre ?? 'Proveedor';
+
+      if (proveedorId) {
+        this.ingredienteForm.get('proveedorId')?.setValue(proveedorId);
+        this.toastr.info(`Proveedor más barato seleccionado: ${proveedorNombre}`, "Info");
+      }
+    }
+  }
 }

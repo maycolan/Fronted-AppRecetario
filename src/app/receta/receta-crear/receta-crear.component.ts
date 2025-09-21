@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Receta } from '../receta';
 import { RecetaService } from '../receta.service';
@@ -16,60 +16,64 @@ export class RecetaCrearComponent implements OnInit {
 
   recetaForm: FormGroup;
   ingredientesSubForm: FormArray;
-  listaIngredientes: Ingrediente[]
+  listaIngredientes: Ingrediente[];
 
   constructor(
     private formBuilder: FormBuilder,
     private routerPath: Router,
     private toastr: ToastrService,
     private recetaService: RecetaService,
-    private ingredienteService: IngredienteService
+    private ingredienteService: IngredienteService,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit() {
     this.ingredientesSubForm = this.formBuilder.array([
       this.formBuilder.group({
-        id:[""],
+        id: [""],
         cantidad: ["", Validators.required],
         idIngrediente: ["", Validators.required]
-        })
-    ])
+      })
+    ]);
+
     this.recetaForm = this.formBuilder.group({
       nombre: ["", [Validators.required, Validators.minLength(2)]],
       duracion: ["", Validators.required],
-      porcion: ["", Validators.required],
       ingredientes: this.ingredientesSubForm,
       preparacion: ["", [Validators.required, Validators.minLength(2)]]
     });
 
     this.ingredienteService.darIngredientes().subscribe((ingredientes) => {
-      this.listaIngredientes = ingredientes
+      this.listaIngredientes = ingredientes;
     });
   }
 
   crearReceta(nuevaReceta: Receta): void {
-    this.recetaService.crearReceta(nuevaReceta).subscribe((receta) => {
-      this.toastr.success("Confirmation", "Registro creado")
-      this.recetaForm.reset();
-      this.routerPath.navigate(['/recetas/']);
-    },
-    error => {
-      if (error.statusText === "UNAUTHORIZED") {
-        this.toastr.error("Error","Su sesión ha caducado, por favor vuelva a iniciar sesión.")
+    const restauranteId = Number(this.route.parent?.snapshot.paramMap.get('id'));
+    this.recetaService.crearReceta(nuevaReceta, restauranteId).subscribe(
+      () => {
+        this.toastr.success("Confirmation", "Registro creado");
+        this.recetaForm.reset();
+        this.routerPath.navigate(['/restaurantes', restauranteId, 'recetas']);
+      },
+      error => {
+        if (error.statusText === "UNAUTHORIZED") {
+          this.toastr.error("Error","Su sesión ha caducado, por favor vuelva a iniciar sesión.");
+        }
+        else if (error.statusText === "UNPROCESSABLE ENTITY") {
+          this.toastr.error("Error","No hemos podido identificarlo, por favor vuelva a iniciar sesión.");
+        }
+        else {
+          this.toastr.error("Error","Ha ocurrido un error. " + error.message);
+        }
       }
-      else if (error.statusText === "UNPROCESSABLE ENTITY") {
-        this.toastr.error("Error","No hemos podido identificarlo, por favor vuelva a iniciar sesión.")
-      }
-      else {
-        this.toastr.error("Error","Ha ocurrido un error. " + error.message)
-      }
-    })
-
+    );
   }
 
   cancelarReceta(): void {
+    const restauranteId = Number(this.route.parent?.snapshot.paramMap.get('id'));
     this.recetaForm.reset();
-    this.routerPath.navigate(['/recetas/']);
+    this.routerPath.navigate(['/restaurantes', restauranteId, 'recetas']);
   }
 
   adicionarIngrediente(): void {
@@ -77,12 +81,12 @@ export class RecetaCrearComponent implements OnInit {
       id: [""],
       cantidad: ["", Validators.required],
       idIngrediente: ["", Validators.required]
-    })
+    });
 
-    this.ingredientesSubForm.push(filaNueva)
+    this.ingredientesSubForm.push(filaNueva);
   }
 
   eliminarIngrediente(indice: number): void {
-    this.ingredientesSubForm.removeAt(indice)
+    this.ingredientesSubForm.removeAt(indice);
   }
 }

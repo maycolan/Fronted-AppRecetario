@@ -1,10 +1,8 @@
-<app-encabezado></app-encabezado>
-
 <div class="restaurante-container">
 
   <form
     [formGroup]="restauranteForm"
-    (ngSubmit)="!restauranteForm.invalid && crearRestaurante(restauranteForm.value)"
+    (ngSubmit)="!restauranteForm.invalid && crearRestaurante()"
     class="formulario"
   >
     <div class="grid-form">
@@ -101,6 +99,36 @@
         >
           Contenido requerido
         </div>
+      </div>
+    </div>
+
+        <!-- Foto con drag & drop -->
+    <div class="col-12">
+      <label class="form-label">Foto</label>
+      <div class="upload-zone text-center bg-light"
+           [ngClass]="{ 'with-image': imagenPreview }"
+           (drop)="manejarDrop($event)"
+           (dragover)="permitirDrop($event)">
+
+        <!-- Input de archivo (solo si no hay imagen seleccionada) -->
+        <ng-container *ngIf="!imagenPreview; else vistaImagen">
+          <i class="bi bi-cloud-upload fs-1 text-purpura"></i>
+          <p class="mt-2 mb-2">Arrastra y suelta una imagen aquí o</p>
+          <input type="file" (change)="manejarArchivo($event)" hidden #fileInput>
+          <button type="button" class="btn btn-foto" (click)="fileInput.click()">
+            Seleccionar archivo
+          </button>
+        </ng-container>
+
+        <!-- Vista previa de la imagen seleccionada -->
+        <ng-template #vistaImagen>
+          <div class="preview-container animate-fade-in">
+            <a [href]="imagenPreview" target="_blank">
+              <img [src]="imagenPreview" alt="Vista previa" class="img-thumbnail shadow-lg clickable-img">
+            </a>
+            <button type="button" class="btn-remove-img" (click)="eliminarImagen()">✕</button>
+          </div>
+        </ng-template>
       </div>
     </div>
 

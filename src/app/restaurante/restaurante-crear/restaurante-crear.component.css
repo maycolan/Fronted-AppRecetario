@@ -78,3 +78,106 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Sección: Área de foto con drag & drop
+   ========================================================================== */
+.upload-zone {
+  border: 2px dashed #574dcf;
+  background: #fafaff;
+  border-radius: 12px;
+  padding: 2rem;
+  transition: background 0.3s ease, border 0.3s ease;
+}
+.upload-zone:hover {
+  background: #f1f0ff;
+}
+/* Cuando ya hay imagen: quitar borde y fondo */
+.upload-zone.with-image {
+  border: none !important;
+  background: transparent;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Sección: Input de archivo personalizado
+   ========================================================================== */
+input[type="file"]::file-selector-button {
+  background-color: #574dcf;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+input[type="file"]::file-selector-button:hover {
+  background-color: #463cb5;
+}
+
+/* ==========================================================================
+   Sección: Previsualización de imagen y botón eliminar
+   ========================================================================== */
+.preview-container {
+  position: relative;
+  display: inline-block;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.img-thumbnail {
+  border-radius: 12px;
+  max-width: 200px;
+  max-height: 220px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+.img-thumbnail.clickable-img {
+  max-height: 300px;
+  max-width: 100%;
+  cursor: pointer;
+}
+.btn-remove-img {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #dc3545;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: background 0.2s ease;
+}
+.btn-remove-img:hover {
+  background: #b52d39;
+}
+
+.text-purpura {
+  color: #6c63ff;
+}
+::ng-deep .btn-foto {
+  background-color: #6c63ff;
+  border: none;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  gap: 6px;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+::ng-deep .btn-foto:hover,
+::ng-deep .btn-foto:focus,
+::ng-deep .btn-foto:active {
+  background-color: #574dcf !important;
+  color: white !important;
+}

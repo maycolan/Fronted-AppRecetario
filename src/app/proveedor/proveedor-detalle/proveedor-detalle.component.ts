@@ -13,18 +13,21 @@ export class ProveedorDetalleComponent implements OnInit {
   proveedor: Proveedor;
   listaIngredientes: Ingrediente[];
 
+  // (opcional) restaurante en contexto por si lo necesitas
+  restauranteIdCtx: string | null = null;
+
   constructor(
     private proveedorService: ProveedorService,
     private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
-    const idProveedor = parseInt(this.route.snapshot.params['id']);
+    const idProveedor = parseInt(this.route.snapshot.paramMap.get('pid') || '0', 10);
+    this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
 
-    // Obtener proveedor
     this.proveedorService.darProveedor(idProveedor).subscribe((prov) => {
       this.proveedor = prov;
-      this.listaIngredientes = prov.ingredientes.map((i) => i.ingrediente);
+      this.listaIngredientes = (prov.ingredientes || []).map((i) => i.ingrediente);
     });
   }
 

@@ -12,11 +12,10 @@ import { RecetaModule } from './receta/receta.module';
 import { IngredienteModule } from './ingrediente/ingrediente.module';
 import { RecetaIngredienteModule } from './receta-ingrediente/receta-ingrediente.module';
 import { MenuModule } from './menu/menu.module';
-import { Proveedor } from './proveedor/proveedor';
 import { ProveedorModule } from './proveedor/proveedor.module';
-import { ProveedorIngredienteComponent } from './proveedor-ingrediente/proveedor-ingrediente.component';
 import { ReportesModule } from './reportes/reportes.module';
 import { RestauranteModule } from './restaurante/restaurante.module';
+import { ChefModule } from './chef/chef.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -34,6 +33,7 @@ import { RestauranteModule } from './restaurante/restaurante.module';
     ProveedorModule,
     ReportesModule,
     RestauranteModule,
+    ChefModule,
     ToastrModule.forRoot({
       timeOut: 7000,
       positionClass: 'toast-bottom-right',

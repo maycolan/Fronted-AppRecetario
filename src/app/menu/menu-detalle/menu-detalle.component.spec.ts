@@ -1,19 +1,17 @@
+// src/app/menu/menu-detalle/menu-detalle.component.spec.ts
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MenuDetalleComponent } from './menu-detalle.component';
 import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
+
+import { MenuDetalleComponent } from './menu-detalle.component';
 import { MenuService } from '../menu.service';
 import { RecetaService } from 'src/app/receta/receta.service';
 import { Receta } from 'src/app/receta/receta';
 import { TablaAppModule } from 'src/app/tabla-app/tabla-app.module';
-import { Component } from '@angular/core';
 
-
-@Component({
-  selector: 'app-encabezado',
-  template: ''
-})
+@Component({ selector: 'app-encabezado', template: '' })
 class MockEncabezadoComponent {}
 
 describe('MenuDetalleComponent', () => {
@@ -22,18 +20,28 @@ describe('MenuDetalleComponent', () => {
   let mockMenuService: jasmine.SpyObj<MenuService>;
   let mockRecetaService: jasmine.SpyObj<RecetaService>;
   let mockRouter: jasmine.SpyObj<Router>;
-  let mockActivatedRoute: any;
+
+  // IDs que el componente espera encontrar en la ruta
+  const RID = 5;   // restauranteId (viene del parent :id)
+  const MID = 27;  // menuId (viene del snapshot actual :mid)
+
+  // ParamMap muy simple (solo necesitamos .get)
+  const makeParamMap = (obj: Record<string, string>) => ({
+    get: (k: string) => obj[k]
+  } as any);
 
   beforeEach(async () => {
     mockMenuService = jasmine.createSpyObj('MenuService', ['darMenu']);
     mockRecetaService = jasmine.createSpyObj('RecetaService', ['darRecetas']);
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
-    mockActivatedRoute = {
-      snapshot: { paramMap: new Map([['id', '27']]) }
+
+    const mockActivatedRoute = {
+      parent: { snapshot: { paramMap: makeParamMap({ id: String(RID) }) } },
+      snapshot: { paramMap: makeParamMap({ mid: String(MID) }) }
     };
 
     await TestBed.configureTestingModule({
-      declarations: [MenuDetalleComponent, MockEncabezadoComponent ],
+      declarations: [MenuDetalleComponent, MockEncabezadoComponent],
       imports: [ReactiveFormsModule, TablaAppModule],
       providers: [
         FormBuilder,
@@ -54,26 +62,25 @@ describe('MenuDetalleComponent', () => {
 
   it('debería cargar recetas disponibles en ngOnInit', () => {
     const recetasMock: Receta[] = [{ id: 1, nombre: 'Pizza' } as Receta];
+
     mockRecetaService.darRecetas.and.returnValue(of(recetasMock));
-    mockMenuService.darMenu.and.returnValue(of({
-  menu: { autor: { nombre: '' } }
-}));
+    // devolver un menú minimal para que no falle el get
+    mockMenuService.darMenu.and.returnValue(of({ menu: { autor: { nombre: '' }, recetas: [] } }));
 
     component.ngOnInit();
 
-    expect(component.recetasDisponibles).toEqual(recetasMock);
-    expect(mockRecetaService.darRecetas).toHaveBeenCalled();
+    expect(mockRecetaService.darRecetas).toHaveBeenCalledWith(RID);
+    expect(component.recetasDisponibles.length).toBe(1);
+    expect(component.recetasDisponibles[0]).toEqual(recetasMock[0]);
   });
 
-  it('debería manejar error al cargar recetas', () => {
-    mockRecetaService.darRecetas.and.returnValue(throwError(() => 'error'));
-    mockMenuService.darMenu.and.returnValue(of({
-  menu: { autor: { nombre: '' } }
-}));
+  it('debería manejar error al cargar el menú', () => {
+    mockRecetaService.darRecetas.and.returnValue(of([]));
+    mockMenuService.darMenu.and.returnValue(throwError(() => 'error'));
 
     component.ngOnInit();
 
-    expect(component.recetasDisponibles).toEqual([]);
+    expect(component.errorMessage).toBe('No se pudo cargar el menú.');
   });
 
   it('debería cargar datos del menú en el formulario', () => {
@@ -86,6 +93,7 @@ describe('MenuDetalleComponent', () => {
       recetas: [{ id: 1, personas: 4 }],
       foto: 'fakeBase64'
     };
+
     mockRecetaService.darRecetas.and.returnValue(of([]));
     mockMenuService.darMenu.and.returnValue(of({ menu: menuMock }));
 
@@ -96,22 +104,10 @@ describe('MenuDetalleComponent', () => {
     expect(component.recetas.length).toBe(1);
   });
 
-  it('debería manejar error al cargar el menú', () => {
-    mockRecetaService.darRecetas.and.returnValue(of([]));
-    mockMenuService.darMenu.and.returnValue(throwError(() => 'error'));
-
-    component.ngOnInit();
-
-    expect(component.errorMessage).toBe('No se pudo cargar el menú.');
-  });
-
   it('debería preparar datos de recetas para tabla', () => {
     component.recetasDisponibles = [{ id: 1, nombre: 'Pizza' } as Receta];
     component.recetas.push(
-      component['fb'].group({
-        idReceta: [1],
-        personas: [2]
-      })
+      component['fb'].group({ idReceta: [1], personas: [2] })
     );
 
     component.prepararDatosDeRecetasParaTabla();
@@ -121,16 +117,19 @@ describe('MenuDetalleComponent', () => {
   });
 
   it('debería navegar al editar menú cuando manejarAccionReceta recibe "crear"', () => {
-    component.idMenu = 27;
+    // Asegura contexto
+    (component as any).restauranteIdCtx = RID;
+    component.idMenu = MID;
+
     component.manejarAccionReceta({ accion: 'crear', datos: {} });
 
-    expect(mockRouter.navigate).toHaveBeenCalledWith(['/menu', 'editar', 27]);
+    expect(mockRouter.navigate).toHaveBeenCalledWith([
+      '/restaurantes', RID, 'menu', 'editar', MID
+    ]);
   });
 
   it('debería devolver "Receta desconocida" si no encuentra la receta', () => {
     component.recetasDisponibles = [];
-    const nombre = component.obtenerNombreReceta(99);
-
-    expect(nombre).toBe('Receta desconocida');
+    expect(component.obtenerNombreReceta(99)).toBe('Receta desconocida');
   });
 });

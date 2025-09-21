@@ -7,19 +7,25 @@ import { RecetaDetalleComponent } from './receta-detalle/receta-detalle.componen
 import { RecetaCrearComponent } from './receta-crear/receta-crear.component';
 import { RecetaEditarComponent } from './receta-editar/receta-editar.component';
 import { TablaAppModule } from "src/app/tabla-app/tabla-app.module";
+import { RecetaCompartirComponent } from './receta-compartir/receta-compartir.component';
+import { RouterModule } from '@angular/router';
+import { RestauranteModule } from '../restaurante/restaurante.module';
 
 @NgModule({
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    RouterModule,
+    RestauranteModule,
     EncabezadoAppModule,
-    TablaAppModule
+    TablaAppModule,
 ],
   declarations: [
     RecetaListaComponent,
     RecetaDetalleComponent,
     RecetaCrearComponent,
-    RecetaEditarComponent
+    RecetaEditarComponent,
+    RecetaCompartirComponent,
   ],
   exports: [
     RecetaListaComponent,

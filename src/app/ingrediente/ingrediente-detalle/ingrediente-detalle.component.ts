@@ -13,13 +13,18 @@ export class IngredienteDetalleComponent implements OnInit {
   ingrediente!: Ingrediente;
   listaProveedores: ProveedorIngrediente[] = [];
 
+  // (opcional) id del restaurante en contexto si lo necesitas para breadcrumbs, etc.
+  restauranteIdCtx: string | null = null;
+
   constructor(
     private ingredienteService: IngredienteService,
     private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
-    const idIngrediente = parseInt(this.route.snapshot.params['id']);
+    // param de ingrediente es :iid en rutas anidadas
+    const idIngrediente = parseInt(this.route.snapshot.paramMap.get('iid') || '0', 10);
+    this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
 
     this.ingredienteService.darIngrediente(idIngrediente).subscribe((ing) => {
       this.ingrediente = {
@@ -32,7 +37,6 @@ export class IngredienteDetalleComponent implements OnInit {
       this.listaProveedores = ing.proveedores ?? [];
     });
   }
-
 
   getColor(calificacion: number | string | null | undefined): string {
     const n = Number(calificacion);
