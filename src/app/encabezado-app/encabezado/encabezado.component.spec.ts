@@ -17,7 +17,7 @@ describe('EncabezadoComponent', () => {
     })
     .compileComponents();
   }));
-
+ 
   beforeEach(() => {
     fixture = TestBed.createComponent(EncabezadoComponent);
     component = fixture.componentInstance;
