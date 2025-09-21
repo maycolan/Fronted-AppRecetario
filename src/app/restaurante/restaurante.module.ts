@@ -8,6 +8,7 @@ import { TablaAppModule } from '../tabla-app/tabla-app.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RestauranteDetalleComponent } from './restaurante-detalle/restaurante-detalle.component';
 
+
 @NgModule({
   imports: [
     CommonModule,
@@ -15,6 +16,7 @@ import { RestauranteDetalleComponent } from './restaurante-detalle/restaurante-d
     TablaAppModule,
     FormsModule,
     ReactiveFormsModule,
+    TablaAppModule,
   ],
   declarations: [
     RestauranteCrearComponent,
@@ -22,5 +24,8 @@ import { RestauranteDetalleComponent } from './restaurante-detalle/restaurante-d
     RestauranteEditarComponent,
     RestauranteDetalleComponent,
   ],
+  exports: [
+    RestauranteListarComponent,
+  ]
 })
 export class RestauranteModule {}

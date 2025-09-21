@@ -33,8 +33,32 @@
   left: 0;
 }
 
-/* Centrar los links */
 .navbar-nav.mx-auto {
   flex: 1;
   justify-content: center;
 }
+
+.icono-perfil {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%; 
+}
+
+.nombre-restaurante {
+  font-size: 1.5rem; /* más grande */
+  font-weight: 700;  /* bien en negrita */
+  color: #333;       /* color fuerte */
+  text-transform: uppercase; /* opcional, para estilo logo */
+}
+
+
+.nombre-restaurante {
+  font-weight: bold;
+}
+
+
+.nombre-restaurante.clickable {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+

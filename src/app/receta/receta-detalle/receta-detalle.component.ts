@@ -1,8 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Receta } from '../receta';
+import { RecetaService } from '../receta.service';
 
 @Component({
   selector: 'app-receta-detalle',
@@ -11,25 +11,41 @@ import { Receta } from '../receta';
 })
 export class RecetaDetalleComponent implements OnInit {
 
-  @Input() recetaDetalle: Receta
-  factor: number
-  porcionForm: FormGroup
+  recetaDetalle: Receta | null = null;
+  restauranteIdCtx: string | null = null;
+
+  private rol: string = '';
 
   constructor(
-    private formBuilder: FormBuilder,
-    private toastr: ToastrService
-  ) { }
+    private toastr: ToastrService,
+    private route: ActivatedRoute,
+    private recetaService: RecetaService
+  ) {}
 
   ngOnInit() {
-    this.factor = 1
-    this.porcionForm = this.formBuilder.group({
-      porcion: [Number(this.recetaDetalle.porcion), Validators.required]
-      });
-    this.recetaDetalle.preparacion = this.recetaDetalle.preparacion.replace(/\n/g,'<br/>')
-  }
+    this.rol = (sessionStorage.getItem('rol') || '').trim().toLowerCase();
 
-  actualizarFactor(porcion: number):void {
-    this.factor=porcion/this.recetaDetalle.porcion
-  }
+    const recetaId = Number(this.route.snapshot.paramMap.get('rid'));
+    this.restauranteIdCtx = this.route.parent?.snapshot.paramMap.get('id') ?? null;
 
+    if (recetaId && this.restauranteIdCtx) {
+      this.recetaService.darReceta(recetaId, Number(this.restauranteIdCtx)).subscribe(
+        (receta) => {
+          receta.duracion = Number(receta.duracion);
+          receta.ingredientes = receta.ingredientes.map(i => ({
+            ...i,
+            cantidad: Number(i.cantidad)
+          }));
+          this.recetaDetalle = receta;
+          this.recetaDetalle.preparacion = this.recetaDetalle.preparacion.replace(/\n/g, '<br/>');
+        },
+        (error) => {
+          this.toastr.error('Error', 'No se pudo cargar la receta. ' + error.message);
+        }
+      );
+    }
+  }
+  get isAdmin(): boolean {
+    return this.rol === 'admin';
+  }
 }
